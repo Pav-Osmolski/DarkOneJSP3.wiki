@@ -1,1 +1,55 @@
-Welcome to the DarkOneJSP3 wiki!
+![Version](https://img.shields.io/github/v/release/Pav-Osmolski/DarkOneJSP3?display_name=release&style=flat-square)
+![foobar2000](https://img.shields.io/badge/foobar2000-v2.x-1f6feb?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-64--bit-555555?style=flat-square)
+![JScript Panel 3](https://img.shields.io/badge/JScript%20Panel%203-3.8.5-8a2be2?style=flat-square)
+![JSplitter](https://img.shields.io/badge/JSplitter-4.x-7b68ee?style=flat-square)
+
+<p align="center">
+  <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-logo.png" alt="DarkOneJSP3" width="720">
+</p>
+
+# DarkOneJSP3 Wiki
+
+DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foobar2000 theme. It replaces the legacy Panel Stack Splitter architecture with a scripted layout built around **Columns UI**, **JSplitter 4.x** and **JScript Panel 3**.
+
+> [!IMPORTANT]
+> DarkOneJSP3 is an unofficial community continuation. It is not an official release by tedGo, marc2003, Br3tt/Falstaff, dima-lur, Peter Pawlowski or the authors of the third-party components it uses.
+
+## Start here
+
+- **New installation:** [Quick Start](Quick-Start) → [Installation and Upgrading](Installation-and-Upgrading)
+- **Building the layout:** [Layout and Panel Map](Layout-and-Panel-Map)
+- **Customising the theme:** [Configuration Guide](Configuration-Guide)
+- **Problems or errors:** [Troubleshooting](Troubleshooting) and [FAQ](FAQ)
+- **Using the upgraded samples in another theme:** [Enhanced Sample Library](Enhanced-Sample-Library)
+
+## Highlights
+
+- Modern six-controller JSplitter layout with persistent panel settings.
+- Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
+- Consolidated Album Notes with configurable providers, caching, diagnostics, and dedicated MusicBrainz views.
+- Improved playlist scrolling, playlist-manager filtering and queue handling.
+- Configurable 8/10/12/16 ms playlist refresh cadence with custom overrides.
+- Optional scripted Queue Viewer with multi-selection and source-item commands.
+- Optional startup transitions with native-window reveal hardening.
+- Demand-driven rendering, cached title formatting and Direct2D bitmap reuse.
+- Standalone enhanced JScript Panel sample library compatible with older theme entries.
+- Release validation, compatibility-mirror checks and maintenance utilities.
+
+## Current documentation baseline
+
+These wiki pages were prepared for **DarkOneJSP3 v0.9.19**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package and consult [Release History](Release-History) for the most recent documented changes.
+
+## Screenshots
+
+![Main DarkOneJSP3 interface](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-main.jpg)
+
+![Album Notes and InfoStack](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-albumnotes.jpg)
+
+## Project links
+
+- [Repository](https://github.com/Pav-Osmolski/DarkOneJSP3)
+- [Latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest)
+- [Issues](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
+- [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.txt)
+- [Credits and attribution](Credits-and-Attribution)
