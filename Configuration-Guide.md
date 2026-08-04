@@ -998,6 +998,7 @@ Direct property editing is useful for diagnostics, but context menus are the
 supported way to configure normal operation. Principal DarkOneJSP3-managed
 properties include:
 
+```text
 Startup
   DARKONEJSP3.STARTUP.TRANSITION
   DARKONEJSP3.STARTUP.MINIMUM.DELAY
@@ -1066,6 +1067,7 @@ Waveform host
   DarkOneJSP3.DisplayWaveform.BackgroundColour
   DarkOneJSP3.DisplayWaveform.HideWhenStopped
   DarkOneJSP3.DisplayWaveform.NewTrackRevealDelay
+```
 
 ### Performance diagnostics
 

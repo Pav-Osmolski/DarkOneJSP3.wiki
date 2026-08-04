@@ -8,6 +8,7 @@ Capitalisation and hierarchy must match this document.
 
 ## Exact hierarchy and custom titles
 
+```text
 Column
 └─ JSplitter 01                         DOJSP3.Root
    ├─ JSplitter 02                      DOJSP3.Main
@@ -16,7 +17,7 @@ Column
    │  │  ├─ JScript Panel 3 02          DOJSP3.LastfmBio
    │  │  ├─ JScript Panel 3 03          DOJSP3.LastfmInfo
    │  │  ├─ JScript Panel 3 04          DOJSP3.AlbumNotes
-   │  │  ├─ Queue Viewer                   DOJSP3.Queue
+   │  │  ├─ Queue Viewer                DOJSP3.Queue
    │  │  └─ JScript Panel 3 05          DOJSP3.Properties
    │  ├─ JSplitter 04                   DOJSP3.ArtSpectrum
    │  │  ├─ JScript Panel 3 06          DOJSP3.AlbumArt
@@ -29,9 +30,11 @@ Column
       │  ├─ JScript Panel 3 09          DOJSP3.Display
       │  └─ Waveform Minibar (mod)      DOJSP3.Waveform
       └─ JScript Panel 3 10             DOJSP3.ControlsRight
+```
 
 ## JScript Panel 3 script assignments
 
+```text
 01  samples\Smooth Playlist Manager.txt
 02  samples\Last.fm Bio.txt
 03  samples\Last.fm Artist Info + User Info.txt
@@ -42,6 +45,7 @@ Column
 08  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Control Panel - Left.txt
 09  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Display Panel.txt
 10  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Control Panel - Right.txt
+```
 
 ## Optional scripted Queue replacement
 
@@ -58,6 +62,7 @@ those playback-queue mutation functions are not exposed by JScript Panel 3.
 
 ## JSplitter loader and controller assignments
 
+```text
 01  loaders\JSplitter 01 - Root.txt
     controller: jsplitter\01_root.js
 
@@ -75,6 +80,7 @@ those playback-queue mutation functions are not exposed by JScript Panel 3.
 
 06  loaders\JSplitter 06 - Display and Waveform.txt
     controller: jsplitter\06_display_waveform.js
+```
 
 ## Title rules
 
@@ -88,6 +94,7 @@ those playback-queue mutation functions are not exposed by JScript Panel 3.
 
 ## Relationship to the original DarkOne2021 PSS layout
 
+```text
 PSS01 -> JSplitter 01: root main/bottom geometry and shared background
 PSS02 -> JSplitter 02: side columns align to the outer edges of the
          original one-third separator strips; the upper pair share a
@@ -96,6 +103,7 @@ PSS03 -> JSplitter 03: six-panel information stack and tab row
 PSS04 -> JSplitter 04: album artwork and spectrum placement
 PSS05 -> JSplitter 05: bottom controls, Quick Search and separators
 PSS06 -> JSplitter 06: display and waveform placement
+```
 
 The old PSS03 source mentioned a seventh child, but the actual DarkOne2021
 layout and tab row contained six panels. DarkOneJSP3 implements those six

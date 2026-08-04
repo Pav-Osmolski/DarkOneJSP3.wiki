@@ -5,7 +5,7 @@
 ![JSplitter](https://img.shields.io/badge/JSplitter-4.x-7b68ee?style=flat-square)
 
 <p align="center">
-  <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-logo.png" alt="DarkOneJSP3" width="720">
+  <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-social.jpg" alt="DarkOneJSP3">
 </p>
 
 # DarkOneJSP3 Wiki
