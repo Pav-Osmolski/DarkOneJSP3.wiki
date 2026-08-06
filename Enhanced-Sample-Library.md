@@ -22,12 +22,13 @@ The DarkOneJSP3 folder and its Columns UI layout are not required for standalone
 - The neutral `JSP3Enhanced.Reset.Properties` notification and legacy `DarkOneJSP3.Reset.Properties` notification are both supported.
 - `darkonejsp3_reset.js` remains a generated self-contained legacy adapter for saved entries created before the standalone refactor.
 - `enhanced_page_background` is the neutral `_panel` option; `darkonejsp3_page_background` remains a supported alias.
+- The component-local colour helper mirrors the canonical picker behaviour: native methods reported as host objects are supported, picker arguments are normalised to the required signed 32-bit form, returned values are range-checked, and cancellation or native failure is non-destructive.
 
 ## Included enhanced panels
 
 The standalone library provides upgraded implementations used directly by DarkOneJSP3, including:
 
-- Album Art — Enhanced v0.1.0
+- Album Art — Enhanced v0.1.1
 - Album Notes and MusicBrainz metadata panels
 - JS Playlist
 - Smooth Playlist Manager
@@ -41,9 +42,20 @@ The standalone library provides upgraded implementations used directly by DarkOn
 
 Album Art wheel navigation uses an 80 ms trailing debounce. Rapid wheel input updates a pending artwork type but decodes and converts only the final selection after scrolling settles. Keyboard and context-menu choices remain immediate.
 
-Pending wheel work is cancelled when metadata changes or the script unloads. During unload, active normal and blurred Direct2D bitmaps are explicitly disposed.
+Pending wheel work is cancelled when metadata changes or the script unloads. During unload, active normal and blurred Direct2D bitmaps are explicitly disposed. Blurred artwork is generated lazily only when a blur-using layout paints, and repeated blur requests are coalesced into one deferred operation.
 
 Existing compatible panel entries receive the runtime improvement from the shared `samples\js\albumart.js` file. Loading the current `Album Art.txt` entry also updates the displayed sample name and version.
+
+## Rendering and efficiency improvements
+
+The standalone library uses the same rendering and efficiency improvements as DarkOneJSP3:
+
+- **JS Playlist v0.6.1:** caches selection and playback state, reuses visible rows during sequential scrolling, and caches column geometry and group-header measurements.
+- **Smooth Playlist Manager v0.5.6:** avoids querying `PlaylistCount` from the paint path and uses callback-maintained state.
+- **Queue Viewer v0.6.2:** uses constant-time selection lookup and incremental 5 ms scan slices with a 5 ms yield.
+- **Album Art v0.1.1:** retains the 80 ms wheel debounce, adds lazy blur generation and disposes active and pending bitmap resources explicitly.
+
+These changes are automatic and do not require new panel properties. Older compatible entry text continues to import the enhanced shared implementations.
 
 ## DarkOneJSP3 integration
 
@@ -51,7 +63,7 @@ DarkOneJSP3 uses these same standalone samples. Its project-specific code adds l
 
 ## Validation
 
-The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, generic context-menu routing without the colour helper loaded, Album Art wheel behaviour and explicit bitmap disposal.
+The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, generic context-menu routing without the colour helper loaded, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer scan budgets and current Display API usage.
 
 ## Benefits for other themes
 

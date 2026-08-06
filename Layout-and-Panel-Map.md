@@ -114,7 +114,7 @@ panels.
 This panel map is the authoritative setup reference. The full package also
 contains an optional maintainer-exported FCL in DarkOneJSP3\fcl. Importing it
 is not the recommended first method and it remains installation-specific.
-Project tooling and hotfixes do not patch or generate the FCL.
+Project tooling and routine hotfixes do not patch or generate the FCL; it changes only through a deliberate maintainer export.
 
 ---
 

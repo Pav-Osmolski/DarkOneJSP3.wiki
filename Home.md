@@ -32,6 +32,9 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Configurable playlist refresh cadence with custom overrides.
 - Optional scripted Queue Viewer with multi-selection and source-item commands.
 - Debounced Album Art wheel navigation to avoid repeated synchronous image decoding.
+- Cached JS Playlist selection/playback state, reused visible rows and cached column geometry.
+- Direct Dot Matrix sprite rendering, cached InfoStack layout and resize-time control reuse.
+- On-demand Album Art blur generation and shorter incremental Queue Viewer scan slices.
 - Shared bottom-area background and side-divider colours across both JScript Panel and JSplitter hosts.
 - Automatic Display/Waveform host background that follows the shared bottom-area setting.
 - Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.
@@ -39,9 +42,9 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Standalone enhanced JScript Panel sample library compatible with older theme entries.
 - Release validation, compatibility-mirror checks and maintenance utilities.
 
-## Current documentation baseline
+## Supported environment
 
-These Wiki pages are prepared for **DarkOneJSP3 v0.9.29**, tested with **JScript Panel 3.8.5** and **JSplitter 4.1.12**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package and consult [Release History](Release-History) for documented changes.
+This Wiki documents the current stable DarkOneJSP3 feature set and is tested with **JScript Panel 3.8.5** and **JSplitter 4.1.12**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package. Version-by-version changes are kept separately in [Release History](Release-History).
 
 ## Screenshots
 

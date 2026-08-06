@@ -4,13 +4,14 @@
 
 Install these components before building or restoring the layout:
 
-- foobar2000 v2 x64 with Columns UI
-- JScript Panel 3.8.5
-- JSplitter 4.x, tested with 4.1.12
-- Queue Viewer
-- Quick Search Toolbar
-- Enhanced Spectrum Analyser
-- Waveform Minibar (mod)
+- [foobar2000 v2 x64](https://www.foobar2000.org/windows)
+- [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns)
+- [JScript Panel 3.8.5](https://hydrogenaudio.org/index.php/topic,110516.msg1067716.html#msg1067716)
+- [JSplitter 4.x, tested with 4.1.12](https://github.com/dima-lur/jsplitter/releases)
+- [Queue Viewer](https://marc2k3.github.io/component/queue-viewer/)
+- [Quick Search Toolbar](https://www.foobar2000.org/components/view/foo_quicksearch)
+- [Enhanced Spectrum Analyser](https://hydrogenaudio.org/index.php/topic,116014.msg1026710.html#msg1026710)
+- [Waveform Minibar (mod)](https://www.foobar2000.org/components/view/foo_wave_minibar_mod)
 
 DarkOneJSP3 includes customised scripts and JScript Panel samples. It does not
 replace installed component DLLs.
@@ -125,7 +126,7 @@ controller script.
 
 ### Optional FCL convenience
 
-This full package contains a maintainer-exported file at:
+The full package contains a maintainer-exported convenience file at:
 
 ```text
 DarkOneJSP3\fcl\DarkOneJSP3.fcl
@@ -134,8 +135,7 @@ DarkOneJSP3\fcl\DarkOneJSP3.fcl
 Importing it is optional and is not the primary setup method. FCL files contain
 component-instance metadata that can vary between installations. After import,
 verify the complete hierarchy, custom titles and script assignments against
-[Layout and Panel Map](Layout-and-Panel-Map). Project tooling does not patch or generate the FCL,
-and hotfix archives do not include it.
+[Layout and Panel Map](Layout-and-Panel-Map). Project tooling does not patch or generate the FCL; a new copy is included only when the maintainer deliberately exports and replaces the convenience snapshot.
 
 When no FCL is present, or when an imported layout does not match the installed
 components, use the manual layout method above. After confirming either method,
@@ -206,7 +206,7 @@ as the consolidated InfoStack child.
 
 Apply a hotfix only to the baseline named in APPLY_HOTFIX.txt. Hotfix archives
 include every changed documentation file plus changed scripts, metadata and
-validator files. They never replace or delete DarkOneJSP3.fcl.
+validator files. They do not replace or delete `DarkOneJSP3.fcl` unless a release explicitly states that a refreshed maintainer export is included.
 
 Persistent JScript Panel and JSplitter properties are normally retained. If a panel still runs cached script text after an update, reload it or restart foobar2000.
 

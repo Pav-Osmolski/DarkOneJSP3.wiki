@@ -12,7 +12,7 @@ python DarkOneJSP3/tools/validate_release.py .
 
 ## What the validator checks
 
-The v0.9.29 validator covers, among other things:
+The validator covers, among other things:
 
 - required package, documentation, controller, wrapper, sample and bitmap files;
 - build metadata and layout-manifest version agreement;
@@ -27,13 +27,35 @@ The v0.9.29 validator covers, among other things:
 - transparent inherited-background resolution and Display cache consistency;
 - 100 ms visible-state polling and 500 ms reset-command cadence with one continuous poller;
 - divider-only update efficiency and single-application repaint behaviour;
+- end-to-end execution of the real DarkOne Tools popup hierarchy for both bottom-area Custom commands;
+- signed native picker arguments, finite 32-bit return validation, selected-colour persistence, cancellation and failure preservation;
+- contextual picker diagnostics and exactly-once disposal of every generated popup object through success, cancellation and failure paths;
 - runtime write failures, retries, migration and command acknowledgement;
-- Album Art wheel debounce, cancellation and bitmap disposal;
+- Album Art wheel debounce, lazy blur generation, cancellation and bitmap disposal;
+- JS Playlist selection/playback caching, visible-row reuse, cached column geometry and native-call-free row painting;
+- control-panel object reuse during resizing and Display font/value-measurement caching;
+- direct Dot Matrix sprite rendering without mutable composite bitmap rebuilding;
+- Queue Viewer scan budgets, yielding and constant-time selection lookup;
+- InfoStack render-model caching and Playlist Manager paint-path state reuse;
+- real `display_system` call validation against methods exported by `Object_DisplaySystem.js`;
 - compatibility-mirror and generated-adapter synchronisation;
 - playlist rendering, scrolling and refresh-cadence safeguards;
 - Album Notes source, identity, cache and request-state behaviour;
 - documentation headings, links, current version and installation paths;
 - rejection of runtime bridge files, temporary files, backups, empty files and case collisions.
+
+## Native menu and picker validation
+
+The validator exercises the actual `darkOneToolsMenu()` command path instead of
+calling a helper in isolation. Mock popup objects construct the complete nested
+menu, return the live background and divider Custom command IDs, invoke a native
+picker mock and record disposal. The test suite covers successful selection,
+cancellation, unchanged results and thrown native errors, and requires every
+created popup object to be disposed exactly once.
+
+Picker mocks deliberately reject unsigned values outside the native signed
+32-bit range, reproducing the host `Overflow` failure that a permissive ordinary
+JavaScript function would otherwise hide.
 
 ## Runtime files and package hygiene
 
@@ -64,7 +86,7 @@ Routine validation, hardening, hotfixes and tooling must not patch, regenerate o
 DarkOneJSP3/fcl/DarkOneJSP3.fcl
 ```
 
-The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot.
+The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot. FCL changes should be deliberate manual exports rather than validator or maintenance-tool output.
 
 ## Contribution checklist
 
@@ -83,4 +105,4 @@ Before opening a focused pull request:
 - [Validation report](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/VALIDATION_REPORT.txt)
 - [Release validator](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/validate_release.py)
 - [Mirror synchronisation utility](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/sync_mirrors.py)
-- [Contributing guidance](https://github.com/Pav-Osmolski/DarkOneJSP3#contributing)
+- [Issue tracker](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)

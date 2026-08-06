@@ -81,6 +81,12 @@ file under DarkOneJSP3 or the packaged JScript Panel samples folder.
 
 ## 3. Display, controls and InfoStack
 
+### Display runtime error: Object doesn't support property or method `resetRenderedImages`
+
+This indicates a mixture of incompatible or outdated Display files. Install one complete current package, replace both `Config_Global_Script.js` and the Display modules, then restart foobar2000.
+
+The current direct-sprite Display implementation refreshes through `InitColours()` and `setColours()` and no longer exports `resetRenderedImages()`. The validator compares shared Display calls with the methods actually exported by `Object_DisplaySystem.js`.
+
 ### Custom display accent changes Plain Font but not Dot Matrix
 
 Confirm that the display wrapper and its Panel_Display.js and
@@ -133,9 +139,32 @@ two-argument JSplitter form utils.ColourPicker(window_id, default_colour). The
 standard Windows colour dialog should open directly; text entry is only a
 fallback when the native picker cannot be invoked.
 
+### Bottom-area Custom colour closes the menu, does nothing or logs `Overflow`
+
+Install one complete current package and reload all three bottom JScript panels.
+The current implementation opens the native Windows picker through the shared
+colour helper and converts the stored opaque ARGB value to a signed 32-bit
+integer only for the native `utils.ColourPicker()` call. Saved properties,
+runtime-state files and rendering continue to use the established opaque ARGB
+representation.
+
+A mixed installation can therefore fail even when fixed colour modes still
+work. Replace the current control/display wrappers, `Config_Global_Script.js`,
+`DarkOneJSP3\shared\colour_utils.js` and the component-local enhanced-sample
+mirror from the same package. Restart foobar2000 after replacing them.
+
+If the native call throws, the console reports a contextual message such as:
+
+```text
+[DarkOneJSP3] Bottom-area ColourPicker failed: ...
+```
+
+Cancelling the picker or closing it without changing the colour intentionally
+preserves the previous mode and colour.
+
 ### Bottom area colour changes only one panel or do not survive restart
 
-Use one complete v0.9.29-or-later package and restart foobar2000. The three JScript panels should update one another immediately, while the Bottom Controls JSplitter follows through the shared runtime state file within approximately 100 ms.
+Install one complete current package and restart foobar2000. The three JScript panels should update one another immediately, while the Bottom Controls JSplitter follows through the shared runtime state file within approximately 100 ms.
 
 Check that this file exists and changes when a colour is selected:
 
@@ -172,7 +201,9 @@ files.
 
 ### Album Art wheel navigation causes interface lag
 
-Confirm that `samples\js\albumart.js` comes from v0.9.20 or later. The enhanced implementation coalesces rapid wheel input for 80 ms and loads only the final artwork type. Re-import `Album Art.txt` only when you also want the current displayed sample name and metadata.
+Confirm that `samples\js\albumart.js` comes from the same complete current package as the hosting entry. The enhanced implementation coalesces rapid wheel input for 80 ms and loads only the final artwork type. Re-import `Album Art.txt` only when you also want the current displayed sample name and metadata.
+
+Blurred artwork is generated only when a blur-using layout first requests it. A brief first-use delay is preferable to decoding and blurring artwork for layouts that never display the blurred backing. If blur never appears, confirm that `albumart.js` and the hosting entry come from the same complete package.
 
 ## 4. Playlists and queue
 

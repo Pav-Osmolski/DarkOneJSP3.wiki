@@ -6,13 +6,14 @@ This is the shortest supported path to a working DarkOneJSP3 installation. Read 
 
 Install compatible x64 versions of:
 
-- foobar2000 v2 with Columns UI
-- JScript Panel 3.8.5
-- JSplitter 4.x, tested with 4.1.12
-- Queue Viewer
-- Quick Search Toolbar
-- Enhanced Spectrum Analyser
-- Waveform Minibar (mod)
+- [foobar2000 v2 x64](https://www.foobar2000.org/windows)
+- [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns)
+- [JScript Panel 3.8.5](https://hydrogenaudio.org/index.php/topic,110516.msg1067716.html#msg1067716)
+- [JSplitter 4.x, tested with 4.1.12](https://github.com/dima-lur/jsplitter/releases)
+- [Queue Viewer](https://marc2k3.github.io/component/queue-viewer/)
+- [Quick Search Toolbar](https://www.foobar2000.org/components/view/foo_quicksearch)
+- [Enhanced Spectrum Analyser](https://hydrogenaudio.org/index.php/topic,116014.msg1026710.html#msg1026710)
+- [Waveform Minibar (mod)](https://www.foobar2000.org/components/view/foo_wave_minibar_mod)
 
 DarkOneJSP3 supplies scripts and sample files, not third-party component DLLs.
 
@@ -38,7 +39,7 @@ Do not install duplicate copies in both the portable root and a `profile` subdir
 
 ## 4. Create or restore the layout
 
-The recommended method is to build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map). The included FCL is an optional convenience snapshot, not the authoritative setup method.
+The recommended method is to build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map). The package also includes a maintainer-exported FCL as an optional convenience snapshot; it is not the authoritative setup method.
 
 ## 5. Restart and check the console
 

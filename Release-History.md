@@ -1,5 +1,46 @@
 # Release History
 
+## v0.9.37 — Custom colour release hardening
+
+- Consolidated fixed and Custom bottom-area choices through one command dispatcher.
+- Protected the complete DarkOne Tools popup lifecycle with `try/finally`, ensuring every native menu object is disposed exactly once after success, cancellation or failure.
+- Added strict finite integer and signed/unsigned 32-bit return validation.
+- Treated cancellation and unchanged results as non-destructive, preserving the previous mode and colour.
+- Added contextual native-picker diagnostics to shared JScript Panel and JSplitter colour helpers.
+- Made current control-panel entries import the canonical shared colour helper directly while retaining a validated fallback for older saved entry text.
+- Replaced isolated helper tests with an end-to-end runtime test of the real DarkOne Tools hierarchy, command routing, persistence and cleanup.
+
+## v0.9.36 — Signed native colour-picker correction
+
+- Fixed bottom-area Custom colour commands reaching the native picker but failing with `Overflow`.
+- Converted opaque ARGB values to signed 32-bit integers only at the native `utils.ColourPicker()` boundary.
+- Preserved the established opaque ARGB representation for properties, runtime-state serialisation and rendering.
+- Applied the boundary conversion to project helpers, the Enhanced Sample Library mirror and the legacy bottom-area fallback.
+- Added validation that deliberately reproduces native overflow behaviour for out-of-range picker arguments.
+
+## v0.9.32–v0.9.35 — Custom colour picker investigation
+
+Superseded test builds used while diagnosing native picker detection, signatures and popup-menu behaviour. The working correction is documented under v0.9.36.
+
+## v0.9.31 — Display startup hotfix and package refresh
+
+- Fixed the Display panel failing during bottom-area appearance initialisation because shared configuration still called the removed `DisplaySystem.resetRenderedImages()` API.
+- Removed the obsolete call; the direct-sprite Display now refreshes through `InitColours()` and `setColours()`.
+- Added static validation that compares shared `display_system` calls with methods actually exported by `Object_DisplaySystem.js`.
+- Updated the repository screenshots from JPEG to WebP and corrected README asset references and repository layout.
+- Refreshed the maintainer-exported `DarkOneJSP3.fcl` convenience snapshot.
+- Revised the README and static validation checks for the final v0.9.31 package.
+
+## v0.9.30 — Rendering performance and allocation optimisation
+
+- Cached JS Playlist selection and playback state outside the visible-row paint path.
+- Reused visible playlist row objects during sequential scrolling and cached column geometry and group-header measurements.
+- Reused control buttons and the volume knob during resizing, with font recreation only when effective settings change.
+- Replaced mutable Dot Matrix composites with direct source-rectangle draws from cached Direct2D sprite sheets.
+- Added cached InfoStack render state and shorter yielding Queue Viewer source scans.
+- Removed Playlist Manager `PlaylistCount` reads from paint.
+- Deferred Album Art blur generation until requested and added pending-resource cancellation and disposal.
+
 ## v0.9.29 — Release hardening and runtime efficiency
 
 - Applied persisted bottom-area colours before the first panel paint.
@@ -92,4 +133,4 @@ The repository contains the complete project history:
 - [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.txt)
 - [GitHub releases](https://github.com/Pav-Osmolski/DarkOneJSP3/releases)
 
-These Wiki pages are prepared against **v0.9.29**. The GitHub Releases page is the source of truth for later published versions.
+The GitHub Releases page is the source of truth for the current published package and any releases newer than this history page.

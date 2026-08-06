@@ -196,6 +196,8 @@ Transparent / inherit parent resolves uniformly to DarkOne dark grey (`#181818`,
 
 This setting controls both lower vertical divider strips together. Transparent leaves the selected bottom-area background visible in their place. The Quick Search frame and native edit-control interior remain fixed and are not affected.
 
+Selecting **Custom colour...** opens the native Windows colour picker. The chosen colour is shared and persisted in the same way as the fixed modes. Cancelling the picker, closing it without changing the colour, or encountering a native picker failure leaves the existing mode and colour unchanged.
+
 The shared properties are:
 
 ```text
@@ -1136,8 +1138,9 @@ Waveform host
 
 ### Performance diagnostics
 
-The rendering optimisations are enabled by default. Advanced testing options
-are available through each JScript Panel's Configure... property editor:
+The rendering optimisations are enabled by default. They include cached playlist selection/playback state, sequential visible-row reuse, cached column geometry, control-object reuse during resizing, direct Dot Matrix sprite drawing, cached InfoStack layout, shorter Queue Viewer scan slices and lazy Album Art blur generation. These automatic optimisations do not require menu configuration.
+
+Advanced testing options are available through each JScript Panel's Configure... property editor:
 
 - JSPLAYLIST.Enable Render Cache: keeps static visible-row title-format output.
 - JSPLAYLIST.Render Cache Rows: maximum cached playlist rows; default 768,

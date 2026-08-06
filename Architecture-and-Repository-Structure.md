@@ -43,6 +43,26 @@ js_data\darkonejsp3.reset-command.txt
 
 The Bottom Controls host checks reset commands every 500 ms, validates each command ID and age, rebroadcasts the reset within the JSplitter domain, then removes or clears the processed file. Runtime bridge files are user state and are excluded from release archives.
 
+## Colour representation and native picker boundary
+
+DarkOneJSP3 keeps saved and rendered colours in one opaque ARGB representation.
+Native colour-picker methods use host-specific integer conventions, so the
+shared colour helper normalises the current value only at the API boundary:
+
+- JScript Panel receives the 32-bit colour as a signed integer.
+- Returned signed or unsigned values are accepted only when they are finite,
+  whole numbers inside the supported 32-bit range.
+- The result is converted back to the established opaque ARGB form before
+  properties, runtime state or rendering are updated.
+- Cancelling or returning the unchanged value leaves the current mode intact.
+- Native picker exceptions are logged with context and do not modify state.
+
+The DarkOne Tools popup hierarchy is managed as one lifecycle protected by
+`try/finally`, ensuring every native popup object is disposed exactly once after
+selection, cancellation or failure. Current panel entries import the canonical
+shared helper directly; a validated local fallback remains for older saved
+entry text.
+
 ## Principal migration changes
 
 - Panel Stack Splitter title-format scripts became JavaScript controllers.
@@ -55,18 +75,31 @@ The Bottom Controls host checks reset commands every 500 ms, validates each comm
 - Compatibility mirrors have canonical sources and are checked by maintenance tooling.
 - Composite surfaces explicitly resolve inherited colours where native child-window transparency cannot provide a uniform result.
 
+## Rendering and allocation model
+
+The rendering model reduces recurring native calls, temporary object allocation and Direct2D bitmap churn without changing user-facing layout behaviour:
+
+- JS Playlist caches selection and playback state outside the row paint path, reuses visible row objects during sequential scrolling and retains resolved column geometry until layout inputs change.
+- Control panels reuse button and volume-knob objects during resizing instead of reconstructing the complete control system for each size callback.
+- Dot Matrix values draw directly from cached Direct2D sprite sheets rather than rebuilding composite bitmaps whenever time, bitrate or track number changes.
+- InfoStack caches visible tabs, labels, rectangles and resolved colours until configuration or layout invalidates the model.
+- The optional scripted Queue Viewer scans in short 5 ms work slices with a 5 ms yield and uses constant-time visible selection lookup.
+- Album Art creates blurred artwork only when a blur-using layout actually requests it and safely cancels or disposes pending resources.
+
+Shared Display calls are validated against the methods actually exported by `Object_DisplaySystem.js`, preventing stale compatibility calls from surviving refactors.
+
 ## Repository structure
 
 ```text
 assets/
 ├── darkonejsp3-logo.png                    Repository artwork
 ├── darkonejsp3-social.jpg                  Promotional artwork used by the Wiki
-├── darkonejsp3-screenshot-albumnotes.webp  Album Notes and InfoStack screenshot
-└── darkonejsp3-screenshot-main.webp        Main interface screenshot
+├── darkonejsp3-screenshot-albumnotes.webp   Album Notes and InfoStack screenshot
+└── darkonejsp3-screenshot-main.webp         Main interface screenshot
 
 DarkOneJSP3/
 ├── docs/                  Documentation, changelog, credits and guides
-├── fcl/                   Optional maintainer-exported Columns UI layout
+├── fcl/                   Current maintainer-exported Columns UI layout
 ├── images/                DarkOne artwork and display/icon sheets
 ├── jscript/               DarkOne JScript Panel 3 wrappers and modules
 ├── jsplitter/             JSplitter controllers, loaders and shared helpers

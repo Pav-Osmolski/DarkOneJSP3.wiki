@@ -6,11 +6,11 @@ No. It is an unofficial community continuation and does not imply endorsement by
 
 ## Which foobar2000 architecture is required?
 
-DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The v0.9.29 documentation baseline uses **JScript Panel 3.8.5** and **JSplitter 4.1.12**.
+DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup uses **JScript Panel 3.8.5** and **JSplitter 4.1.12**.
 
 ## Should I import the included FCL?
 
-The FCL is optional. The authoritative setup reference is the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible.
+The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible.
 
 ## Does an upgrade require a factory reset?
 
@@ -22,21 +22,44 @@ Not normally. Older saved entries are supported through compatibility helpers an
 
 ## Can the enhanced samples be used by other themes?
 
-Yes. From v0.9.17 onward, the enhanced sample tree is standalone and no longer requires the `DarkOneJSP3` project directory. See [Enhanced Sample Library](Enhanced-Sample-Library).
+Yes. The enhanced sample tree is standalone and does not require the `DarkOneJSP3` project directory. See [Enhanced Sample Library](Enhanced-Sample-Library).
 
 ## Will the sample library overwrite files used by another theme?
 
 It may replace matching files in `foo_jscript_panel3\samples` and `helpers.txt`. Back them up first, especially when another theme includes locally modified versions.
 
+## Why does the Display panel report `resetRenderedImages` is unsupported?
+
+That error indicates mixed or outdated Display files. The current Display system no longer exports `resetRenderedImages()` and refreshes through its current colour and sprite-rendering APIs. Install one complete current package, replace both `Config_Global_Script.js` and the Display modules, then restart foobar2000.
+
 ## Why does Album Art wheel navigation no longer load every intermediate image?
 
 The enhanced Album Art implementation deliberately waits 80 ms after the final wheel event, then loads only the selected artwork type. This prevents rapid wheel movement from synchronously decoding several images and stalling the interface. Keyboard and menu selection remain immediate.
+
+## How is rendering performance optimised?
+
+JS Playlist caches selection and playback state and reuses visible rows, control panels reuse objects while resizing, Dot Matrix values draw directly from cached sprite sheets, InfoStack reuses a cached render model, Queue Viewer scans in short yielding slices, and Album Art creates blurred artwork only when a blur-using layout requests it. These optimisations are automatic.
 
 ## How do the shared bottom-area colours work?
 
 **Bottom area background** is one setting shared by the bottom-left control panel, bottom-right control panel, centre Display panel, Bottom Controls backing and—when Automatic is selected—the Display/Waveform host.
 
 **Bottom area side divider colour** controls both lower vertical divider strips. The Quick Search border and native edit-control background remain independent.
+
+## What happens if I cancel a bottom-area Custom colour picker?
+
+Nothing changes. Cancelling the native picker—or closing it without selecting a
+different colour—preserves the previous mode and custom colour. A failed native
+picker call is also non-destructive and writes a contextual message to the
+foobar2000 console.
+
+## Why can native colour-picker values appear negative in diagnostics?
+
+DarkOneJSP3 stores and renders colours as opaque ARGB values. JScript Panel's
+native `ColourPicker` expects the same 32-bit bit pattern as a signed integer,
+so values with an opaque alpha byte may be negative only while crossing that
+native API boundary. The selected value is normalised back to the established
+opaque ARGB representation before it is stored or rendered.
 
 ## Why does Transparent / inherit parent use `#181818`?
 
