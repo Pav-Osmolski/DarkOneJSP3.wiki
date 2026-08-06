@@ -20,6 +20,29 @@ Column
 
 JSplitter controllers locate child panels by exact `DOJSP3.*` Columns UI custom titles. These titles are runtime identifiers, not decorative labels. Use the complete [Layout and Panel Map](Layout-and-Panel-Map) when creating or repairing the hierarchy.
 
+## Component-host boundary
+
+JScript Panel 3 and JSplitter use separate notification domains. Same-component notifications are used where possible, but they cannot be relied upon to cross between the two hosts.
+
+The shared bottom-area appearance therefore uses:
+
+```text
+js_data\darkonejsp3.bottom-area-state.txt
+```
+
+- The three bottom JScript panels read and apply the file once during initialisation.
+- They use JScript Panel notifications for live panel-to-panel updates.
+- The Bottom Controls JSplitter is the sole continuous state poller, at 100 ms.
+- It relays changed state to the Display/Waveform controller inside the JSplitter domain.
+
+Coordinated factory reset uses a second short-lived bridge:
+
+```text
+js_data\darkonejsp3.reset-command.txt
+```
+
+The Bottom Controls host checks reset commands every 500 ms, validates each command ID and age, rebroadcasts the reset within the JSplitter domain, then removes or clears the processed file. Runtime bridge files are user state and are excluded from release archives.
+
 ## Principal migration changes
 
 - Panel Stack Splitter title-format scripts became JavaScript controllers.
@@ -29,13 +52,15 @@ JSplitter controllers locate child panels by exact `DOJSP3.*` Columns UI custom 
 - GDI resources moved to JScript Panel 3 DirectWrite and Direct2D handling.
 - ActiveX and WScript dependencies were removed.
 - State remains owned by the relevant panel instead of being duplicated in the root controller.
-- Compatibility mirrors have canonical sources and are checked by the maintenance tooling.
+- Compatibility mirrors have canonical sources and are checked by maintenance tooling.
+- Composite surfaces explicitly resolve inherited colours where native child-window transparency cannot provide a uniform result.
 
 ## Repository structure
 
 ```text
 assets/
 ├── darkonejsp3-logo.png                    Repository artwork
+├── darkonejsp3-social.jpg                  Promotional artwork used by the Wiki
 ├── darkonejsp3-screenshot-albumnotes.jpg   Album Notes and InfoStack screenshot
 └── darkonejsp3-screenshot-main.jpg         Main interface screenshot
 

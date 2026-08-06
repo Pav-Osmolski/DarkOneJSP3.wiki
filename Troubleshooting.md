@@ -133,6 +133,30 @@ two-argument JSplitter form utils.ColourPicker(window_id, default_colour). The
 standard Windows colour dialog should open directly; text entry is only a
 fallback when the native picker cannot be invoked.
 
+### Bottom area colour changes only one panel or do not survive restart
+
+Use one complete v0.9.29-or-later package and restart foobar2000. The three JScript panels should update one another immediately, while the Bottom Controls JSplitter follows through the shared runtime state file within approximately 100 ms.
+
+Check that this file exists and changes when a colour is selected:
+
+```text
+js_data\darkonejsp3.bottom-area-state.txt
+```
+
+Do not edit it manually. Check the console for `[DarkOneJSP3] Unable to write...` messages, which include the attempted path and indicate a permission, read-only-directory or security-software problem.
+
+### Bottom area looks mixed when Transparent / inherit parent is selected
+
+The supported implementation resolves the whole composite bottom area to `#181818`. If the left, centre and right surfaces show different colours, the control-panel wrappers, `05_bottom_controls.js`, `06_display_waveform.js` or shared bottom-area helper files are from different releases. Replace them from one complete package and restart foobar2000.
+
+### Bottom area side divider colour does not change
+
+Both lower divider strips are painted by the Bottom Controls JSplitter, not by the JScript panels. Confirm JSplitter 05 loads the supplied Bottom Controls loader and controller, and confirm the shared state file timestamp changes when the menu selection changes.
+
+### Display/Waveform Host background does not follow the bottom area
+
+Right-click the narrow host/spacer and select **Host background → Automatic — Bottom area background**. Fixed Host background choices deliberately ignore later shared bottom-background changes. Automatic is the default for new configurations and appearance resets.
+
 ### Optional button no longer works after a component update
 
 Use Optional buttons > Re-detect command types. If a registered menu path has
@@ -145,6 +169,10 @@ Reload both supplied Control Panel wrappers. JScript Panel 3.8.5 exposes the
 standard information icon through MB_ICONASTERISK in helpers.txt and does not
 define MB_ICONINFORMATION. A remaining error indicates mixed or cached script
 files.
+
+### Album Art wheel navigation causes interface lag
+
+Confirm that `samples\js\albumart.js` comes from v0.9.20 or later. The enhanced implementation coalesces rapid wheel input for 80 ms and loads only the final artwork type. Re-import `Album Art.txt` only when you also want the current displayed sample name and metadata.
 
 ## 4. Playlists and queue
 
@@ -395,10 +423,9 @@ right-click inside the waveform opens the native component's menu instead.
 
 ### Factory reset appears to only reload panels
 
-The reset writes explicit per-panel defaults before reloading each
-participating panel. It covers DarkOneJSP3-managed properties; unrelated
-upstream sample customisation is intentionally preserved. Confirm that
-participating wrappers import the appropriate project or standalone sample reset registry and bridge.
+The reset writes explicit per-panel defaults before reloading each participating panel. It covers DarkOneJSP3-managed properties; unrelated upstream sample customisation is intentionally preserved.
+
+Cross-host reset uses `js_data\darkonejsp3.reset-command.txt`. The Bottom Controls host checks it every 500 ms, rebroadcasts the reset within JSplitter and removes or clears the processed command. Confirm the file can be written and that JSplitter 05 loads the supplied controller. Check the console for reset-command write warnings.
 
 ### Album Notes settings do not fully reset
 

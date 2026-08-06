@@ -170,6 +170,61 @@ volume-write frequency above the protected 16 ms maximum cadence.
 
 DarkOne Tools is available from either control panel and the centre display.
 
+### Appearance
+
+#### Bottom area background
+
+- Transparent / inherit parent
+- Black
+- DarkOne grey (default)
+- DarkOne dark grey
+- Columns UI global background
+- Custom colour... (`#RRGGBB`)
+
+This single setting controls the bottom-left control panel, bottom-right control panel, centre Display panel and the Bottom Controls JSplitter backing behind them.
+
+Transparent / inherit parent resolves uniformly to DarkOne dark grey (`#181818`, `DOJSP3.colours.separator`) across all three JScript panels and both nested JSplitter hosts. Literal no-paint transparency is not used because native JSP3 and JSplitter child windows expose different component backings. Columns UI mode follows the current Columns UI global background and updates when the UI colour changes.
+
+#### Bottom area side divider colour
+
+- Transparent / inherit background
+- Black
+- DarkOne grey
+- DarkOne dark grey (default)
+- Columns UI global background
+- Custom colour... (`#RRGGBB`)
+
+This setting controls both lower vertical divider strips together. Transparent leaves the selected bottom-area background visible in their place. The Quick Search frame and native edit-control interior remain fixed and are not affected.
+
+The shared properties are:
+
+```text
+DARKONEJSP3.BOTTOM.BACKGROUND.MODE
+DARKONEJSP3.BOTTOM.BACKGROUND.CUSTOM.COLOUR
+DARKONEJSP3.BOTTOM.DIVIDER.MODE
+DARKONEJSP3.BOTTOM.DIVIDER.CUSTOM.COLOUR
+```
+
+JScript Panel and JSplitter keep separate notification domains. DarkOneJSP3 mirrors this state through:
+
+```text
+js_data\darkonejsp3.bottom-area-state.txt
+```
+
+The file is generated automatically and should not be edited. Existing state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically.
+
+Each JScript panel reads and applies the shared state once during initialisation, before its first paint, then uses same-component notifications for live panel-to-panel updates. Divider-only changes update menu properties without rebuilding JScript button or Display rendering resources.
+
+Only the Bottom Controls JSplitter polls the state file, at 100 ms, to bridge the component hosts. Failed writes are logged with the target path and retried once.
+
+Factory reset uses a second short-lived runtime file:
+
+```text
+js_data\darkonejsp3.reset-command.txt
+```
+
+The same Bottom Controls timer checks that command every 500 ms, consumes it, removes or clears the processed file and rebroadcasts the reset notification to all JSplitter controllers.
+
 Fonts
 - Control-panel labels
 - Display captions
@@ -273,6 +328,8 @@ Selection mode
 - Follow selected track (playlist)
 
 Configure...
+
+Mouse-wheel artwork selection uses an 80 ms trailing debounce. Rapid wheel input loads only the final artwork type after scrolling settles, avoiding repeated image decoding and Direct2D conversion. Keyboard and context-menu selection remain immediate.
 
 ### Album Art/Spectrum side dividers
 
@@ -773,22 +830,26 @@ Right-click the narrow JSplitter host/spacer around the waveform, not the
 Waveform Minibar child itself.
 
 Host background
+- Automatic - Bottom area background (default)
 - Transparent / inherit parent
 - Black
-- DarkOne grey: RGB 32, 32, 32 (default)
+- DarkOne grey: RGB 32, 32, 32
 - DarkOne dark grey: RGB 24, 24, 24
 - Columns UI global background
 - Custom colour...
+
+Automatic follows the effective shared Bottom area background. When that shared setting is Transparent / inherit parent, Automatic resolves it to the uniform DarkOne dark grey parent tone (`#181818`) rather than exposing the host's native backing. Existing explicitly selected fixed Host background modes remain fixed; the fixed Transparent choice uses the same resolved tone.
+
+The Bottom Controls host remains the sole runtime-state poller and relays changed state within the JSplitter domain, so Display/Waveform does not add another poller.
 
 Other controls:
 - Force blank waveform when playback stops
 - New-track reveal delay
 - Reset waveform-area settings
 
-The host background paints the 20-pixel spacer and the area exposed while
-Waveform Minibar is hidden. The default reveal delay is 200 ms and suppresses a
-previous track's cached waveform while the new waveform becomes available.
-Try 300-500 ms on slower storage or with uncached tracks.
+Waveform blanking and reveal delay are behaviour settings. Host background and custom colour are appearance settings, so the coordinated reset scopes do not alter one another.
+
+The host background paints the 20-pixel spacer and the area exposed while Waveform Minibar is hidden. The default reveal delay is 200 ms and suppresses a previous track's cached waveform while the new waveform becomes available. Try 300-500 ms on slower storage or with uncached tracks.
 
 For a continuous background, configure Waveform Minibar itself to use matching
 played and unplayed background RGB values, disable Transparent background and
@@ -1010,6 +1071,10 @@ Display
   DARKONEJSP3.DISPLAY.ACCENT.CUSTOM.COLOUR
 
 Control appearance
+  DARKONEJSP3.BOTTOM.BACKGROUND.MODE
+  DARKONEJSP3.BOTTOM.BACKGROUND.CUSTOM.COLOUR
+  DARKONEJSP3.BOTTOM.DIVIDER.MODE
+  DARKONEJSP3.BOTTOM.DIVIDER.CUSTOM.COLOUR
   DARKONEJSP3.VOLUME.DRAG.REFRESH.MODE
   DARKONEJSP3.BUTTON.ROUNDNESS
   Buttons appearance preset
@@ -1094,10 +1159,11 @@ Menu path: DarkOne Tools > Reset DarkOneJSP3
 Reset this panel restores DarkOneJSP3-managed properties belonging to the panel
 where the menu was opened.
 
-Reset appearance settings... broadcasts appearance defaults to every
-participating DarkOneJSP3 JScript Panel and JSplitter controller.
+Reset appearance settings... broadcasts appearance defaults to every participating DarkOneJSP3 JScript Panel and JSplitter controller.
 
-Reset behaviour settings... broadcasts behaviour defaults.
+Reset behaviour settings... broadcasts behaviour defaults. Waveform blanking and reveal delay belong to this scope; Host background belongs to appearance.
+
+Because JScript Panel and JSplitter are separate component hosts, coordinated reset writes a short-lived command under `js_data`. The Bottom Controls host validates and relays it to the JSplitter controllers, then acknowledges the command by removing or clearing the file.
 
 Reset all DarkOneJSP3 settings... restores both groups. Multi-panel resets show
 a confirmation prompt.

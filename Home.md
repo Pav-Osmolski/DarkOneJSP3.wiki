@@ -2,7 +2,7 @@
 ![foobar2000](https://img.shields.io/badge/foobar2000-v2.x-1f6feb?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-64--bit-555555?style=flat-square)
 ![JScript Panel 3](https://img.shields.io/badge/JScript%20Panel%203-3.8.5-8a2be2?style=flat-square)
-![JSplitter](https://img.shields.io/badge/JSplitter-4.x-7b68ee?style=flat-square)
+![JSplitter](https://img.shields.io/badge/JSplitter-4.1.12-7b68ee?style=flat-square)
 
 <p align="center">
   <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-social.jpg" alt="DarkOneJSP3">
@@ -27,18 +27,21 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 - Modern six-controller JSplitter layout with persistent panel settings.
 - Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
-- Consolidated Album Notes with configurable providers, caching, diagnostics, and dedicated MusicBrainz views.
+- Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
 - Improved playlist scrolling, playlist-manager filtering and queue handling.
-- Configurable 8/10/12/16 ms playlist refresh cadence with custom overrides.
+- Configurable playlist refresh cadence with custom overrides.
 - Optional scripted Queue Viewer with multi-selection and source-item commands.
-- Optional startup transitions with native-window reveal hardening.
-- Demand-driven rendering, cached title formatting and Direct2D bitmap reuse.
+- Debounced Album Art wheel navigation to avoid repeated synchronous image decoding.
+- Shared bottom-area background and side-divider colours across both JScript Panel and JSplitter hosts.
+- Automatic Display/Waveform host background that follows the shared bottom-area setting.
+- Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.
+- Cross-host coordinated factory reset with runtime-state hardening.
 - Standalone enhanced JScript Panel sample library compatible with older theme entries.
 - Release validation, compatibility-mirror checks and maintenance utilities.
 
 ## Current documentation baseline
 
-These wiki pages were prepared for **DarkOneJSP3 v0.9.19**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package and consult [Release History](Release-History) for the most recent documented changes.
+These Wiki pages are prepared for **DarkOneJSP3 v0.9.29**, tested with **JScript Panel 3.8.5** and **JSplitter 4.1.12**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package and consult [Release History](Release-History) for documented changes.
 
 ## Screenshots
 

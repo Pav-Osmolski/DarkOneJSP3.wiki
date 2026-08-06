@@ -6,7 +6,7 @@ No. It is an unofficial community continuation and does not imply endorsement by
 
 ## Which foobar2000 architecture is required?
 
-DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. A live v0.9.19 installation was confirmed with foobar2000 2.25.10 x64 portable, JScript Panel 3.8.5 and JSplitter 4.1.12.
+DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The v0.9.29 documentation baseline uses **JScript Panel 3.8.5** and **JSplitter 4.1.12**.
 
 ## Should I import the included FCL?
 
@@ -18,7 +18,7 @@ Normally, no. Persistent JScript Panel and JSplitter properties are retained. Us
 
 ## Do I need to re-import the JScript Panel entries after upgrading?
 
-Not normally. Older saved entries are supported through compatibility helpers and reset adapters. Re-importing the supplied entries is useful when you want the newest entry metadata and import structure.
+Not normally. Older saved entries are supported through compatibility helpers and reset adapters. Re-importing supplied entries is useful when you want the newest displayed sample metadata and import structure.
 
 ## Can the enhanced samples be used by other themes?
 
@@ -27,6 +27,28 @@ Yes. From v0.9.17 onward, the enhanced sample tree is standalone and no longer r
 ## Will the sample library overwrite files used by another theme?
 
 It may replace matching files in `foo_jscript_panel3\samples` and `helpers.txt`. Back them up first, especially when another theme includes locally modified versions.
+
+## Why does Album Art wheel navigation no longer load every intermediate image?
+
+The enhanced Album Art implementation deliberately waits 80 ms after the final wheel event, then loads only the selected artwork type. This prevents rapid wheel movement from synchronously decoding several images and stalling the interface. Keyboard and menu selection remain immediate.
+
+## How do the shared bottom-area colours work?
+
+**Bottom area background** is one setting shared by the bottom-left control panel, bottom-right control panel, centre Display panel, Bottom Controls backing and—when Automatic is selected—the Display/Waveform host.
+
+**Bottom area side divider colour** controls both lower vertical divider strips. The Quick Search border and native edit-control background remain independent.
+
+## Why does Transparent / inherit parent use `#181818`?
+
+JScript Panel and JSplitter child windows expose different native backings when they literally paint nothing. DarkOneJSP3 therefore resolves the composite bottom area's inherited colour to `DOJSP3.colours.separator` (`#181818`) across every participating surface, producing a uniform result.
+
+## What does Automatic mean for the Display/Waveform Host background?
+
+Automatic follows the effective shared Bottom area background. It is the default for new configurations and appearance resets. Existing explicitly stored fixed Host background modes remain fixed until Automatic is selected.
+
+## What are the files in `js_data` beginning with `darkonejsp3.`?
+
+`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.reset-command.txt` is a short-lived command bridge used during coordinated factory reset. They are generated at runtime, excluded from releases and should not be edited manually.
 
 ## Which Queue Viewer should I use?
 
@@ -50,11 +72,11 @@ With Startup set to **Off**, native Columns UI or JSplitter backing surfaces may
 
 ## Why does JS Playlist use more CPU at 8 ms?
 
-An 8 ms refresh interval targets very smooth animation but performs more frequent work. Select 10, 12 or 16 ms from the playlist settings when lower CPU usage is more important.
+An 8 ms refresh interval targets very smooth animation but performs more frequent work. Select 10, 12 or 16 ms when lower CPU usage is more important.
 
 ## Why can’t I find a setting mentioned in the guide?
 
-Right-click location matters. Playlist rows, empty panel areas, scrollbars, the volume knob, the centre display and the InfoStack tab strip expose different menus. See the [Configuration Guide](Configuration-Guide).
+Right-click location matters. Playlist rows, empty panel areas, scrollbars, the volume knob, centre display, narrow waveform host and InfoStack tab strip expose different menus. See the [Configuration Guide](Configuration-Guide).
 
 ## What should I include in a bug report?
 

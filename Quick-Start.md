@@ -8,7 +8,7 @@ Install compatible x64 versions of:
 
 - foobar2000 v2 with Columns UI
 - JScript Panel 3.8.5
-- JSplitter 4.x
+- JSplitter 4.x, tested with 4.1.12
 - Queue Viewer
 - Quick Search Toolbar
 - Enhanced Spectrum Analyser

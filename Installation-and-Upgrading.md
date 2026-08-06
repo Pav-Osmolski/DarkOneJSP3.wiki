@@ -6,7 +6,7 @@ Install these components before building or restoring the layout:
 
 - foobar2000 v2 x64 with Columns UI
 - JScript Panel 3.8.5
-- JSplitter 4.x
+- JSplitter 4.x, tested with 4.1.12
 - Queue Viewer
 - Quick Search Toolbar
 - Enhanced Spectrum Analyser
@@ -208,9 +208,9 @@ Apply a hotfix only to the baseline named in APPLY_HOTFIX.txt. Hotfix archives
 include every changed documentation file plus changed scripts, metadata and
 validator files. They never replace or delete DarkOneJSP3.fcl.
 
-Persistent JScript Panel and JSplitter properties are normally retained. If a
-panel still runs cached script text after an update, reload it or restart
-foobar2000.
+Persistent JScript Panel and JSplitter properties are normally retained. If a panel still runs cached script text after an update, reload it or restart foobar2000.
+
+Shared bottom-area state is stored under `js_data` and is retained across upgrades. Older state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically. Runtime state and reset-command files are generated locally and are not included in release archives.
 
 ## 7. Rollback
 
