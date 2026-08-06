@@ -61,8 +61,8 @@ The Bottom Controls host checks reset commands every 500 ms, validates each comm
 assets/
 ├── darkonejsp3-logo.png                    Repository artwork
 ├── darkonejsp3-social.jpg                  Promotional artwork used by the Wiki
-├── darkonejsp3-screenshot-albumnotes.jpg   Album Notes and InfoStack screenshot
-└── darkonejsp3-screenshot-main.jpg         Main interface screenshot
+├── darkonejsp3-screenshot-albumnotes.webp  Album Notes and InfoStack screenshot
+└── darkonejsp3-screenshot-main.webp        Main interface screenshot
 
 DarkOneJSP3/
 ├── docs/                  Documentation, changelog, credits and guides

@@ -45,9 +45,9 @@ These Wiki pages are prepared for **DarkOneJSP3 v0.9.29**, tested with **JScript
 
 ## Screenshots
 
-![Main DarkOneJSP3 interface](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-main.jpg)
+![Main DarkOneJSP3 interface](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-main.webp)
 
-![Album Notes and InfoStack](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-albumnotes.jpg)
+![Album Notes and InfoStack](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-albumnotes.webp)
 
 ## Project links
 
