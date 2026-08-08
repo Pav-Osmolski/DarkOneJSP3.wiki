@@ -132,40 +132,46 @@ The full package contains a maintainer-exported convenience file at:
 DarkOneJSP3\fcl\DarkOneJSP3.fcl
 ```
 
-Importing it is optional and is not the primary setup method. FCL files contain
-component-instance metadata that can vary between installations. After import,
-verify the complete hierarchy, custom titles and script assignments against
-[Layout and Panel Map](Layout-and-Panel-Map). Project tooling does not patch or generate the FCL; a new copy is included only when the maintainer deliberately exports and replaces the convenience snapshot.
+Importing it is optional and is not the primary setup method. The bundled FCL
+contains two saved layouts: `DarkOneJSP3` is the default and uses the scripted
+Queue Viewer, while `DarkOneJSP3 Native Queue` uses the separate native Queue
+Viewer component.
+
+FCL files contain component-instance metadata that can vary between
+installations. After import, verify the complete hierarchy, custom titles and
+script assignments against [Layout and Panel Map](Layout-and-Panel-Map). Project
+tooling does not patch or generate the FCL; a new copy is included only when the
+maintainer deliberately exports and replaces the convenience snapshot.
 
 When no FCL is present, or when an imported layout does not match the installed
 components, use the manual layout method above. After confirming either method,
 export a fresh local FCL for backup.
 
-### Recommended queue panel
+### Recommended scripted queue panel
 
-Use the native Queue Viewer component as the fifth child of DOJSP3.InfoStack
-and give it the exact custom title:
+Use a JScript Panel 3 instance as the fifth child of `DOJSP3.InfoStack`, give it
+the exact custom title:
 
 ```text
 DOJSP3.Queue
 ```
 
-The native component provides complete playback-queue editing, including
-adding, removing and reordering entries.
-
-### Optional scripted queue fallback
-
-A JScript Panel 3 fallback is supplied at:
+and load:
 
 ```text
 DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt
 ```
 
-It provides DarkOne styling, multi-selection, keyboard navigation and safe
-commands for the source playlist items. JScript Panel 3 no longer exposes the
-playback-queue mutation functions required for scripted add, remove, reorder or
-clear operations, so this fallback is not a complete queue editor. Its custom
-title must still be DOJSP3.Queue.
+This is the recommended DarkOneJSP3 queue implementation. `DOJSP3.Root` uses
+JSplitter to enumerate and modify the playback queue directly, while the
+JScript Panel supplies DarkOne styling, multi-selection, keyboard navigation,
+source-item commands and writable controls for remove, multi-remove, clear,
+move up/down and move to top/bottom.
+
+### Optional native Queue Viewer alternative
+
+The separate native Queue Viewer component remains supported as an
+interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
 
 ### Required Album Notes title
 
@@ -182,15 +188,18 @@ as the consolidated InfoStack child.
 1. Restart foobar2000.
 2. Confirm that all six InfoStack tabs can be selected.
 3. Confirm that Album Notes opens without a child-panel error.
-4. Confirm that DOJSP3.Queue contains the native Queue Viewer component, or
-   deliberately uses the optional DarkOneJSP3 scripted fallback.
-5. Confirm that both upper dividers (Black by default) and the lower dividers
+4. Confirm that `DOJSP3.Queue` is a JScript Panel 3 instance loading the
+   DarkOneJSP3 Queue Viewer wrapper, unless you deliberately chose the optional
+   native Queue Viewer alternative.
+5. When the scripted viewer contains queue entries, confirm its right-click
+   menu exposes remove and reorder commands.
+6. Confirm that both upper dividers (Black by default) and the lower dividers
    align.
-6. Confirm that the display and waveform occupy the lower centre area.
-7. Set Quick Search Toolbar to Frame style: None and RGB 30, 30, 30.
-8. Configure Waveform Minibar as described in [Configuration Guide](Configuration-Guide).
-9. Open the foobar2000 console and check for [DarkOneJSP3] errors.
-10. Export a working FCL for your own backup.
+7. Confirm that the display and waveform occupy the lower centre area.
+8. Set Quick Search Toolbar to Frame style: None and RGB 30, 30, 30.
+9. Configure Waveform Minibar as described in [Configuration Guide](Configuration-Guide).
+10. Open the foobar2000 console and check for [DarkOneJSP3] errors.
+11. Export a working FCL for your own backup.
 
 ## 6. Upgrading and hotfixes
 

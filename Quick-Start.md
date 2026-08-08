@@ -39,7 +39,7 @@ Do not install duplicate copies in both the portable root and a `profile` subdir
 
 ## 4. Create or restore the layout
 
-The recommended method is to build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map). The package also includes a maintainer-exported FCL as an optional convenience snapshot; it is not the authoritative setup method.
+The recommended method is to build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map). The package also includes a maintainer-exported FCL as an optional convenience snapshot; it is not the authoritative setup method. The FCL contains the default `DarkOneJSP3` scripted-queue layout and a `DarkOneJSP3 Native Queue` layout.
 
 ## 5. Restart and check the console
 
@@ -47,10 +47,11 @@ After restarting foobar2000:
 
 1. Confirm all six InfoStack tabs work.
 2. Confirm Album Notes loads without a child-panel error.
-3. Confirm the queue uses the native Queue Viewer or the deliberate scripted fallback.
-4. Confirm the display, waveform, dividers and bottom controls align.
-5. Open **View → Console** and check for JavaScript or `[DarkOneJSP3]` errors.
-6. Export a fresh local FCL once the setup is confirmed.
+3. Confirm `DOJSP3.Queue` loads `DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt`.
+4. Right-click a queue entry and confirm the writable remove and reorder commands are available when the queue is non-empty.
+5. Confirm the display, waveform, dividers and bottom controls align.
+6. Open **View → Console** and check for JavaScript or `[DarkOneJSP3]` errors.
+7. Export a fresh local FCL once the setup is confirmed.
 
 ## Next steps
 

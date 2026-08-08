@@ -30,11 +30,11 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
 - Improved playlist scrolling, playlist-manager filtering and queue handling.
 - Configurable playlist refresh cadence with custom overrides.
-- Optional scripted Queue Viewer with multi-selection and source-item commands.
+- Recommended scripted Queue Viewer with direct JSplitter queue enumeration and writable remove, multi-remove, clear and reorder controls.
 - Debounced Album Art wheel navigation to avoid repeated synchronous image decoding.
 - Cached JS Playlist selection/playback state, reused visible rows and cached column geometry.
 - Direct Dot Matrix sprite rendering, cached InfoStack layout and resize-time control reuse.
-- On-demand Album Art blur generation and shorter incremental Queue Viewer scan slices.
+- On-demand Album Art blur generation plus a bounded standalone Queue Viewer fallback scanner.
 - Shared bottom-area background and side-divider colours across both JScript Panel and JSplitter hosts.
 - Automatic Display/Waveform host background that follows the shared bottom-area setting.
 - Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.

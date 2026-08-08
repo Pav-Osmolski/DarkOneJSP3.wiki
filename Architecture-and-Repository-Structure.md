@@ -43,6 +43,37 @@ js_data\darkonejsp3.reset-command.txt
 
 The Bottom Controls host checks reset commands every 500 ms, validates each command ID and age, rebroadcasts the reset within the JSplitter domain, then removes or clears the processed file. Runtime bridge files are user state and are excluded from release archives.
 
+## Playback Queue bridge
+
+The recommended scripted Queue Viewer uses a separate bidirectional bridge owned
+by the always-running `DOJSP3.Root` controller:
+
+```text
+js_data\darkonejsp3.queue-state.json
+js_data\darkonejsp3.queue-command.json
+js_data\darkonejsp3.queue-command-result.json
+```
+
+JSplitter publishes `plman.GetPlaybackQueueContents()` directly, so the project
+Queue Viewer receives only real queue entries rather than discovering them by
+scanning every playlist row. The state advertises whether mutation is writable
+and which operations are supported.
+
+The JScript Panel writes generation-bound commands for remove, multi-remove,
+clear and reorder operations. `DOJSP3.Root` validates the active session and
+queue generation before applying them through JSplitter, then republishes the
+authoritative queue and acknowledges the command. Stale commands are rejected
+rather than applied to a changed queue. Duplicate occurrences are addressed by
+queue position. Before a reorder flushes the native playback queue, the bridge
+snapshots each entry's playlist source coordinates and handle. Playlist-backed
+entries are rebuilt with their source association intact, while entries whose
+original playlist source has disappeared are restored safely by handle.
+
+The generic Enhanced Sample Library Queue Viewer does not depend on these files.
+Outside DarkOneJSP3 it remains read-only and uses its bounded
+`%queue_indexes%` fallback scanner. Runtime bridge files are generated state and
+are excluded from release archives.
+
 ## Colour representation and native picker boundary
 
 DarkOneJSP3 keeps saved and rendered colours in one opaque ARGB representation.
@@ -83,7 +114,7 @@ The rendering model reduces recurring native calls, temporary object allocation 
 - Control panels reuse button and volume-knob objects during resizing instead of reconstructing the complete control system for each size callback.
 - Dot Matrix values draw directly from cached Direct2D sprite sheets rather than rebuilding composite bitmaps whenever time, bitrate or track number changes.
 - InfoStack caches visible tabs, labels, rectangles and resolved colours until configuration or layout invalidates the model.
-- The optional scripted Queue Viewer scans in short 5 ms work slices with a 5 ms yield and uses constant-time visible selection lookup.
+- The recommended project Queue Viewer enumerates and mutates the queue through the direct JSplitter bridge; the standalone sample retains bounded incremental scanning, early completion for non-empty queues and constant-time visible selection lookup.
 - Album Art creates blurred artwork only when a blur-using layout actually requests it and safely cancels or disposes pending resources.
 
 Shared Display calls are validated against the methods actually exported by `Object_DisplaySystem.js`, preventing stale compatibility calls from surviving refactors.

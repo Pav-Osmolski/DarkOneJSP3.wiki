@@ -10,7 +10,7 @@ DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup 
 
 ## Should I import the included FCL?
 
-The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible.
+The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains both the default `DarkOneJSP3` scripted-queue layout and a `DarkOneJSP3 Native Queue` layout.
 
 ## Does an upgrade require a factory reset?
 
@@ -38,7 +38,7 @@ The enhanced Album Art implementation deliberately waits 80 ms after the final w
 
 ## How is rendering performance optimised?
 
-JS Playlist caches selection and playback state and reuses visible rows, control panels reuse objects while resizing, Dot Matrix values draw directly from cached sprite sheets, InfoStack reuses a cached render model, Queue Viewer scans in short yielding slices, and Album Art creates blurred artwork only when a blur-using layout requests it. These optimisations are automatic.
+JS Playlist caches selection and playback state and reuses visible rows, control panels reuse objects while resizing, Dot Matrix values draw directly from cached sprite sheets, InfoStack reuses a cached render model, the project Queue Viewer uses direct JSplitter queue enumeration instead of playlist-wide discovery, and Album Art creates blurred artwork only when a blur-using layout requests it. The standalone Queue Viewer retains bounded yielding scans. These optimisations are automatic.
 
 ## How do the shared bottom-area colours work?
 
@@ -71,11 +71,11 @@ Automatic follows the effective shared Bottom area background. It is the default
 
 ## What are the files in `js_data` beginning with `darkonejsp3.`?
 
-`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.reset-command.txt` is a short-lived command bridge used during coordinated factory reset. They are generated at runtime, excluded from releases and should not be edited manually.
+`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.reset-command.txt` is a short-lived factory-reset bridge. The queue bridge additionally uses `darkonejsp3.queue-state.json`, `darkonejsp3.queue-command.json` and `darkonejsp3.queue-command-result.json` for direct enumeration and writable queue commands. These files are generated at runtime, excluded from releases and should not be edited manually.
 
 ## Which Queue Viewer should I use?
 
-The native Queue Viewer component is recommended because it can add, remove, reorder and clear queue entries. The scripted fallback provides DarkOne styling, selection, navigation and source-item commands, but JScript Panel 3 does not expose the mutation APIs needed for complete queue editing.
+Use the DarkOneJSP3 scripted Queue Viewer. It is the recommended implementation because its JScript Panel UI uses the always-running JSplitter root as a direct, writable queue bridge, providing fast enumeration plus remove, multi-remove, clear and reorder controls. The separate native Queue Viewer remains a supported alternative for users who prefer its native interface. The generic Enhanced Sample Library Queue Viewer stays read-only when used outside DarkOneJSP3 because the project bridge is not present.
 
 ## Why does Album Notes report an AllMusic HTTP 403?
 

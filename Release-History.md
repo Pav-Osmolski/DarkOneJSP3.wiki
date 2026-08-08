@@ -1,5 +1,54 @@
 # Release History
 
+## v1.0.3 — Queue bridge and release hardening
+
+- Acknowledged and removed processed queue command files so the 25 ms JSplitter poll does not repeatedly reread an already-consumed command payload.
+- Added bounded retry for failed queue-state publication and made the Queue Viewer wait for the generation acknowledged by an accepted mutation result before consuming bridge state.
+- Expanded reorder regression coverage across all four Move variants using mixed playlist-backed and detached entries, including adjacent and non-adjacent multi-selection.
+- Restored Queue Viewer to Requirements and documented both the default `DarkOneJSP3` scripted-queue layout and the alternative `DarkOneJSP3 Native Queue` layout included in the bundled FCL.
+- Removed redundant timer/font/queue-state parameters and aligned current documentation and validation with the hardened queue bridge.
+
+## v1.0.2 — Queue reorder playlist-source API correction
+
+- Fixed the remaining Move regression that converted playlist-backed queue entries into detached handle-backed entries, causing Queue Viewer title formatting to fall back to filenames and JS Playlist queue-position badges to disappear.
+- Corrected the JSplitter root to validate playlist sources with the SMP-derived `plman.PlaylistItemCount()` API; v1.0.1 had incorrectly used the JScript Panel-style `GetPlaylistItemCount()` call, whose caught failure forced the detached fallback path.
+- Strengthened validation so the JSplitter runtime mock exposes the real count API and explicitly verifies playlist-backed queue reconstruction uses `AddPlaylistItemToPlaybackQueue()`.
+
+## v1.0.1 — Queue reorder source-association hotfix
+
+- Attempted to fix queue Move operations rebuilding from live playback-queue wrappers after the destructive flush had invalidated their playlist-source fields; the fix remained incomplete because its JSplitter playlist-count guard used the wrong API name.
+- Snapshot playlist/item coordinates and handles before the flush, then restore playlist-backed entries with their source association intact and detached entries by handle.
+- Intended to preserve Queue Viewer title formatting and JS Playlist queue-position badges after reordering.
+- Added regression coverage that invalidates the live wrapper source fields at flush time and verifies the rebuilt queue retains playlist-backed source coordinates.
+
+## v1.0.0 — Writable scripted Queue Viewer milestone
+
+- Promoted the DarkOneJSP3 scripted Queue Viewer to the recommended `DOJSP3.Queue` implementation; the separate native component remains an optional alternative.
+- Extended the direct queue bridge into a versioned bidirectional state/command/result protocol owned by `DOJSP3.Root`.
+- Added queue-position-safe remove, multi-remove and clear operations plus Move up/down and Move to top/bottom.
+- Added Delete-key removal, multi-selection-aware reordering and preservation of duplicate queued occurrences and detached queue handles.
+- Bound mutations to the active bridge session and generation so stale commands are rejected rather than applied to a changed queue.
+- Kept the standalone Enhanced Sample Library Queue Viewer read-only and independent from the project bridge.
+- Expanded validation for the writable producer/consumer path, all mutation operations, stale commands, duplicate entries, detached entries and standalone fallback behaviour.
+
+## v0.9.40 — Direct scripted Queue Viewer bridge
+
+- Added a project-only JSplitter bridge that publishes `plman.GetPlaybackQueueContents()` directly to the scripted Queue Viewer.
+- Removed playlist-wide `%queue_indexes%` discovery from normal DarkOneJSP3 queue use while retaining the standalone incremental scanner as an automatic fallback.
+- Preserved queue entries whose original playlist source disappears and added protection for queue-callback ordering races.
+- Added `%queue_total%` early completion to non-empty standalone fallback scans.
+
+## v0.9.39 — Scripted Queue Viewer scan optimisation
+
+- Added targeted refreshes for queue removals and playback advance instead of repeating complete discovery scans.
+- Removed redundant full-playlist handle-list allocation, reduced scheduler yield time and prioritised likely source playlists.
+- Published fallback scan results progressively and added safe recovery when playlist topology or cached queue sources change.
+
+## v0.9.38 — Stopped-volume display label fix
+
+- Kept `TIME` / `TIME REMAINING` inactive when volume changes while playback is stopped, so only `VOLUME` receives the temporary highlight.
+- Preserved the existing playing-state behaviour and added regression coverage for both time display modes.
+
 ## v0.9.37 — Custom colour release hardening
 
 - Consolidated fixed and Custom bottom-area choices through one command dispatcher.
