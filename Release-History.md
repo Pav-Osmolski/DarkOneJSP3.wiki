@@ -1,5 +1,13 @@
 # Release History
 
+## v1.0.4 — Remembered Custom colour selection and picker separation
+
+- Separated selecting the remembered **Custom colour** mode from editing the stored colour through **Set custom colour...**.
+- Fixed switching from a fixed preset back to Custom so the remembered colour is reapplied immediately without requiring an RGB/HSL change in the native picker.
+- Applied the behaviour consistently to bottom-area colours, Display accent, InfoStack colours, upper side dividers, Display/Waveform host and enhanced standalone JScript Panel page backgrounds.
+- Preserved non-destructive cancellation/failure behaviour and added regression coverage for remembered-colour restoration without invoking the picker.
+- Refreshed the bundled maintainer-exported FCL and current documentation.
+
 ## v1.0.3 — Queue bridge and release hardening
 
 - Acknowledged and removed processed queue command files so the 25 ms JSplitter poll does not repeatedly reread an already-consumed command payload.

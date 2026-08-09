@@ -46,12 +46,13 @@ JS Playlist caches selection and playback state and reuses visible rows, control
 
 **Bottom area side divider colour** controls both lower vertical divider strips. The Quick Search border and native edit-control background remain independent.
 
-## What happens if I cancel a bottom-area Custom colour picker?
+## How do Custom colour and Set custom colour... work?
 
-Nothing changes. Cancelling the native picker—or closing it without selecting a
-different colour—preserves the previous mode and custom colour. A failed native
-picker call is also non-destructive and writes a contextual message to the
-foobar2000 console.
+**Custom colour** is a normal mode choice and immediately reapplies the last
+stored custom value. **Set custom colour...** opens the native picker to replace
+that stored value. Cancelling the picker, accepting it without changing the
+colour, or encountering a picker failure is non-destructive and preserves the
+existing mode and stored colour.
 
 ## Why can native colour-picker values appear negative in diagnostics?
 

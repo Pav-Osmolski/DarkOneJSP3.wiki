@@ -103,7 +103,8 @@ package. The current menu is:
 ```text
 Display accent colour > Default - DarkOne blue
 Display accent colour > Columns UI selected-item background
-Display accent colour > Custom colour... (#RRGGBB)
+Display accent colour > Custom colour (#RRGGBB)
+  Display accent colour > Set custom colour...
 ```
 
 ### Fonts look thinner than DarkOne2021
@@ -132,14 +133,14 @@ now follows the automatic font base scale; a manually fixed area does not.
 This is intentional. Tab font colour controls normal inactive labels. The active
 label remains white and a hovered label remains grey.
 
-### InfoStack Custom colour opens a text-entry field
+### InfoStack Set custom colour... opens a text-entry field
 
 Reload JSplitter 03 from the supplied controller. The implementation uses the
 two-argument JSplitter form utils.ColourPicker(window_id, default_colour). The
 standard Windows colour dialog should open directly; text entry is only a
 fallback when the native picker cannot be invoked.
 
-### Bottom-area Custom colour closes the menu, does nothing or logs `Overflow`
+### Bottom-area Set custom colour... closes the menu, does nothing or logs `Overflow`
 
 Install one complete current package and reload all three bottom JScript panels.
 The current implementation opens the native Windows picker through the shared
@@ -160,7 +161,9 @@ If the native call throws, the console reports a contextual message such as:
 ```
 
 Cancelling the picker or closing it without changing the colour intentionally
-preserves the previous mode and colour.
+preserves the previous mode and colour. Selecting **Custom colour** itself does
+not open the picker; it immediately reapplies the remembered custom value. Use
+**Set custom colour...** only when editing that stored value.
 
 ### Bottom area colour changes only one panel or do not survive restart
 
