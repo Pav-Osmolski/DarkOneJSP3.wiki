@@ -52,6 +52,7 @@ Existing compatible panel entries receive the runtime improvement from the share
 The standalone library uses the same rendering and efficiency improvements as DarkOneJSP3:
 
 - **JS Playlist:** caches selection and playback state, reuses visible rows during sequential scrolling, and caches column geometry and group-header measurements.
+  When DarkOneJSP3 Quick Search is running, JS Playlist also consumes its small runtime bridge to expose **Search for same** for enabled tags. Standalone JS Playlist use remains independent and shows no Quick Search menu when that bridge is absent.
 - **Smooth Playlist Manager:** avoids querying `PlaylistCount` from the paint path and uses callback-maintained state.
 - **Queue Viewer:** uses constant-time selection lookup, short yielding scan slices, targeted refreshes for common queue changes and `%queue_total%` early completion when a non-empty queue is discovered.
 - **Album Art:** retains the 80 ms wheel debounce, adds lazy blur generation and disposes active and pending bitmap resources explicitly.

@@ -25,11 +25,11 @@ Column
    │  └─ JScript Panel 3 08             DOJSP3.Playlist
    └─ JSplitter 05                      DOJSP3.Controls
       ├─ JScript Panel 3 09             DOJSP3.ControlsLeft
-      ├─ Quick Search Toolbar           DOJSP3.QuickSearch
+      ├─ JScript Panel 3 10             DOJSP3.QuickSearch
       ├─ JSplitter 06                   DOJSP3.DisplayStack
-      │  ├─ JScript Panel 3 10          DOJSP3.Display
+      │  ├─ JScript Panel 3 11          DOJSP3.Display
       │  └─ Waveform Minibar (mod)      DOJSP3.Waveform
-      └─ JScript Panel 3 11             DOJSP3.ControlsRight
+      └─ JScript Panel 3 12             DOJSP3.ControlsRight
 ```
 
 ## JScript Panel 3 script assignments
@@ -44,8 +44,9 @@ Column
 07  samples\Album Art.txt
 08  samples\JS Playlist.txt
 09  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Control Panel - Left.txt
-10  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Display Panel.txt
-11  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Control Panel - Right.txt
+10  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Quick Search.txt
+11  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Display Panel.txt
+12  <profile>\DarkOneJSP3\jscript\DarkOneJSP3 - Control Panel - Right.txt
 ```
 
 The project Queue Viewer wrapper is the recommended editable queue
@@ -112,8 +113,8 @@ panels.
 
 This panel map is the authoritative setup reference. The full package also
 contains an optional maintainer-exported FCL in DarkOneJSP3\fcl with the
-default `DarkOneJSP3` scripted-queue layout and the alternative `DarkOneJSP3
-Native Queue` layout. Importing the FCL is not the recommended first method and
+default `DarkOneJSP3` scripted Queue Viewer + scripted Quick Search layout and the alternative
+`DarkOneJSP3 Native` layout using the native Queue Viewer and Quick Search Toolbar. Importing the FCL is not the recommended first method and
 it remains installation-specific. Project tooling and routine hotfixes do not
 patch or generate the FCL; it changes only through a deliberate maintainer
 export.

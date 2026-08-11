@@ -36,6 +36,7 @@ The validator covers, among other things:
 - control-panel object reuse during resizing and Display font/value-measurement caching;
 - direct Dot Matrix sprite rendering without mutable composite bitmap rebuilding;
 - direct Queue Viewer state publication and writable command serialisation, processed-command acknowledgement/removal, bounded failed-publication retry, acknowledged-generation waiting, single/multi removal, clear, all four reorder variants across mixed playlist-backed/detached queues, stale-generation rejection, duplicate occurrences, pre-flush playlist-source snapshot preservation, plus standalone fallback scan budgets and read-only behaviour;
+- scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - real `display_system` call validation against methods exported by `Object_DisplaySystem.js`;
 - compatibility-mirror and generated-adapter synchronisation;
@@ -67,6 +68,8 @@ js_data\darkonejsp3.reset-command.txt
 js_data\darkonejsp3.queue-state.json
 js_data\darkonejsp3.queue-command.json
 js_data\darkonejsp3.queue-command-result.json
+js_data\darkonejsp3.quicksearch-layout-command.txt
+js_data\darkonejsp3.quicksearch-context-tags.json
 ```
 
 The repository `.gitignore` and validator both enforce this boundary.
@@ -89,7 +92,7 @@ Routine validation, hardening, hotfixes and tooling must not patch, regenerate o
 DarkOneJSP3/fcl/DarkOneJSP3.fcl
 ```
 
-The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot containing the default `DarkOneJSP3` scripted-queue layout and the alternative `DarkOneJSP3 Native Queue` layout. FCL changes should be deliberate manual exports rather than validator or maintenance-tool output.
+The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot containing `DarkOneJSP3` with the scripted Queue Viewer and scripted Quick Search, plus `DarkOneJSP3 Native` with the native Queue Viewer and Quick Search Toolbar. FCL changes should be deliberate manual exports rather than validator or maintenance-tool output.
 
 ## Contribution checklist
 

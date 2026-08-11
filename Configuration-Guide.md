@@ -199,7 +199,7 @@ Transparent / inherit parent resolves uniformly to DarkOne dark grey (`#181818`,
 - Custom colour (`#RRGGBB`)
 - Set custom colour...
 
-This setting controls both lower vertical divider strips together. Transparent leaves the selected bottom-area background visible in their place. The Quick Search frame and native edit-control interior remain fixed and are not affected.
+This setting controls both lower vertical divider strips together. Transparent leaves the selected bottom-area background visible in their place. Quick Search has independent frame and normal/error background settings and is not affected by this divider-colour setting.
 
 For both menus, selecting **Custom colour** immediately reapplies the remembered custom value. **Set custom colour...** opens the native Windows colour picker and, when a different colour is accepted, stores it and selects Custom. Cancelling the picker, leaving it unchanged, or encountering a native picker failure is non-destructive.
 
@@ -859,17 +859,66 @@ The separate native Queue Viewer component remains supported as an
 interchangeable `DOJSP3.Queue` child. Users who prefer its native interface may
 continue to use it with the same custom title.
 
-## 9. Quick Search Toolbar and waveform area
+## 9. Quick Search and waveform area
 
-### Quick Search Toolbar
+### Quick Search
 
-JSplitter paints the DarkOne frame. Configure the native toolbar as follows:
-- Frame style: None
-- Normal background: RGB 30, 30, 30
-- Custom icon: DarkOneJSP3\images\QS.bmp
+The recommended `DOJSP3.QuickSearch` child is a JScript Panel 3 instance loading:
 
-Grey or Sunken native frames create a double border. Other Quick Search
-commands and search-history behaviour belong to the native component.
+```text
+DarkOneJSP3\jscript\DarkOneJSP3 - Quick Search.txt
+```
+
+Right-click the search control to configure it.
+
+**Search in**
+- Media library
+- Current playlist
+- Current playlist (inline)
+- All playlists
+
+**Match**
+- Match all
+- Match any
+- Exact
+- Prefix
+- Extended
+
+**Results**
+- Standard results playlist
+- New playlist
+- New autoplaylist — Media library only
+
+The Results choice is persistent. **Results → Lock type** protects only the
+reusable Standard results playlist. Recommended defaults disable adding,
+removing, reordering, replacing and renaming while still allowing the playlist
+itself to be deleted. Quick Search temporarily releases only its own lock when
+refreshing generated results.
+
+**Appearance**
+- Height: Automatic, 1 line, 2 lines — default
+- Width: 20–100%; default 44%
+- Font size: Automatic, fixed 8–48 px, or automatic base scale 50–200%
+- Show placeholder text
+- Built-in scalable icon
+- Custom PNG when `DarkOneJSP3\images\quicksearch.png` exists
+- Optional source/result status indicator
+- Default or Custom normal/error text and background colours
+- Frame: None, Grey or Sunken
+
+Automatic height uses all available lower-left space. Fixed 1-line and 2-line
+modes are preferred sizes that shrink safely when the foobar2000 window is too
+short. Automatic font sizing follows the Columns UI font and responsive DarkOne
+scale; fixed fonts are reduced only when required to fit the available height.
+
+The optional transparent PNG keeps its aspect ratio and scales within the icon
+cell. The filename/path is intentionally fixed; there is no file-picker or
+custom-path setting.
+
+History, favourites, custom tags, Autosearch, autocomplete and **Search for
+same** are available from the same menu. Search for same entries are integrated
+with JS Playlist - Enhanced. A JScript Panel script cannot register the native
+global commands exposed by the original Quick Search Toolbar component.
 
 ### Waveform host
 
@@ -1175,6 +1224,18 @@ Playlist Manager
   SMOOTH.PLAYLIST.MANAGER.SCROLL.STATE.V2
   SMOOTH.Enable Performance Profiling
 
+Quick Search
+  DARKONEJSP3.QUICKSEARCH.SOURCE
+  DARKONEJSP3.QUICKSEARCH.MATCH
+  DARKONEJSP3.QUICKSEARCH.RESULT.MODE
+  DARKONEJSP3.QUICKSEARCH.TARGET.PLAYLIST
+  DARKONEJSP3.QUICKSEARCH.RESULT.STANDARD.LOCK.MASK
+  DARKONEJSP3.QUICKSEARCH.LAYOUT.LINES
+  DARKONEJSP3.QUICKSEARCH.LAYOUT.WIDTH.PERCENT
+  DARKONEJSP3.QUICKSEARCH.FONT.SIZE
+  DARKONEJSP3.QUICKSEARCH.FONT.AUTO.SCALE
+  DARKONEJSP3.QUICKSEARCH.SHOW.PLACEHOLDER
+
 Waveform host
   DarkOneJSP3.DisplayWaveform.BackgroundMode
   DarkOneJSP3.DisplayWaveform.BackgroundColour
@@ -1228,7 +1289,10 @@ performance-diagnostic options. Playlist Manager also resets those behaviour set
 width, row height and alternating-row option belong to appearance. Full reset
 additionally clears its saved scroll anchors. InfoStack appearance reset
 restores the automatic font base scale to 100%, DarkOne dark grey page backing
-and Black upper side dividers.
+and Black upper side dividers. Quick Search honours the same reset scopes:
+appearance resets sizing, font, icon, frame and colours; behaviour resets search
+and result preferences. Tag definitions, history and favourites survive scoped
+resets and are cleared only by the panel's explicit complete reset.
 
 ---
 

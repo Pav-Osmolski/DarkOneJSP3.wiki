@@ -133,9 +133,9 @@ DarkOneJSP3\fcl\DarkOneJSP3.fcl
 ```
 
 Importing it is optional and is not the primary setup method. The bundled FCL
-contains two saved layouts: `DarkOneJSP3` is the default and uses the scripted
-Queue Viewer, while `DarkOneJSP3 Native Queue` uses the separate native Queue
-Viewer component.
+contains two saved layouts: `DarkOneJSP3` uses the scripted Queue Viewer and
+scripted JScript Panel 3 Quick Search, while `DarkOneJSP3 Native` uses the
+native Queue Viewer and Quick Search Toolbar components.
 
 FCL files contain component-instance metadata that can vary between
 installations. After import, verify the complete hierarchy, custom titles and
@@ -173,6 +173,17 @@ move up/down and move to top/bottom.
 The separate native Queue Viewer component remains supported as an
 interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
 
+### Recommended scripted Quick Search
+
+Use a JScript Panel 3 instance titled exactly `DOJSP3.QuickSearch` and load:
+
+```text
+DarkOneJSP3\jscript\DarkOneJSP3 - Quick Search.txt
+```
+
+JScript Panel handles the search UI and result behaviour; `DOJSP3.Controls`
+uses JSplitter only for the parent-owned responsive width and height slot.
+
 ### Required Album Notes title
 
 The fourth child of DOJSP3.InfoStack must:
@@ -196,7 +207,7 @@ as the consolidated InfoStack child.
 6. Confirm that both upper dividers (Black by default) and the lower dividers
    align.
 7. Confirm that the display and waveform occupy the lower centre area.
-8. Set Quick Search Toolbar to Frame style: None and RGB 30, 30, 30.
+8. Confirm `DOJSP3.QuickSearch` loads the scripted Quick Search wrapper and resizes without overlapping the controls above.
 9. Configure Waveform Minibar as described in [Configuration Guide](Configuration-Guide).
 10. Open the foobar2000 console and check for [DarkOneJSP3] errors.
 11. Export a working FCL for your own backup.

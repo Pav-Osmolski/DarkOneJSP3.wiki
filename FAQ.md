@@ -10,7 +10,7 @@ DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup 
 
 ## Should I import the included FCL?
 
-The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains both the default `DarkOneJSP3` scripted-queue layout and a `DarkOneJSP3 Native Queue` layout.
+The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains `DarkOneJSP3` with the scripted Queue Viewer and scripted Quick Search, plus `DarkOneJSP3 Native` with the native Queue Viewer and Quick Search Toolbar components.
 
 ## Does an upgrade require a factory reset?
 
@@ -44,7 +44,7 @@ JS Playlist caches selection and playback state and reuses visible rows, control
 
 **Bottom area background** is one setting shared by the bottom-left control panel, bottom-right control panel, centre Display panel, Bottom Controls backing and—when Automatic is selected—the Display/Waveform host.
 
-**Bottom area side divider colour** controls both lower vertical divider strips. The Quick Search border and native edit-control background remain independent.
+**Bottom area side divider colour** controls both lower vertical divider strips. The scripted Quick Search uses its own configurable normal/error background and frame settings.
 
 ## How do Custom colour and Set custom colour... work?
 

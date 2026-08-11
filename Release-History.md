@@ -1,5 +1,32 @@
 # Release History
 
+## v1.0.5 — Scripted Quick Search and release hardening
+
+### Quick Search v0.1.14
+
+- Added the recommended JScript Panel 3 Quick Search implementation, with JSplitter used only for parent-owned responsive width/height geometry.
+- Added Media library, Current playlist, inline Current playlist and All playlists sources; Match all/any, Exact, Prefix and Extended modes; Autosearch, autocomplete, history, favourites, custom tags and JS Playlist **Search for same** integration.
+- Added persistent Standard results, New playlist and New autoplaylist modes. Standard results can use native playlist locks; the recommended default disables adding, removing, reordering, replacing and renaming while leaving playlist deletion available.
+- Added Automatic, 1-line and 2-line responsive heights with 2 lines as default, configurable width, responsive/fixed font sizing, automatic font base scale and resize-safe layout that cannot overlap the controls above.
+- Added the scalable built-in search icon and optional transparent `DarkOneJSP3\images\quicksearch.png`; Custom PNG is available only when that fixed file exists, with no file picker or external helper process.
+- Added placeholder visibility, optional status indicator, frame modes and configurable normal/error colours using the remembered **Custom colour** / **Set custom colour...** interaction model.
+- Corrected variable-height caret and selection rendering, focus-loss ghost carets and cleared-text restoration on blur; hardened auto-Extended state, inline-result invalidation, image disposal/reload and malformed persisted settings.
+- Corrected **Append search text to new playlist name** so it affects only New playlist/autoplaylist output. The reusable Standard target now always keeps its exact configured name.
+- Corrected valid zero-match Standard searches so the reusable results playlist is cleared and remains locked instead of retaining stale tracks from the previous query.
+- Corrected Extended-query and autoplaylist validation paths to use the JSP3 3.x `IMetadbHandleList.GetQueryItems()` API instead of the removed legacy `fb.GetQueryItems()` call.
+- Hardened Standard-results lock ownership using persistent playlist GUID plus expected-mask identity, including safe refresh, target changes, allowed renames, deletion and reset without claiming unrelated JScript Panel locks.
+- Separated Appearance, Behaviour and complete Quick Search reset scopes so scoped factory resets preserve unrelated settings and user Tag/history/favourite data.
+- Added permanent runtime/static regression coverage for Results persistence, Standard lock ownership/refresh, reset scopes, responsive sizing, fixed-path PNG handling and the JS Playlist context bridge.
+
+### Release integration
+
+- Promoted `DOJSP3.QuickSearch` in the documented panel map to JScript Panel 3 using `DarkOneJSP3 - Quick Search.txt`.
+- Updated current FCL documentation for the two maintained presets: `DarkOneJSP3` uses the scripted Queue Viewer and scripted Quick Search, while `DarkOneJSP3 Native` uses the native Queue Viewer and Quick Search Toolbar.
+- Retained Queue Viewer and Quick Search Toolbar in Requirements because the bundled native preset uses both native components.
+- Removed redundant JSP3-owned Quick Search settings from the JSplitter reset registry; the parent retains only the layout geometry it actually owns.
+- Added Quick Search runtime bridge files to package-hygiene/`.gitignore` enforcement and advanced JS Playlist - Enhanced to 0.6.2 for conditional **Search for same** integration.
+- Advanced the release validator to 0.10.1 and added Quick Search 0.1.14 to build metadata and required-path validation.
+
 ## v1.0.4 — Remembered Custom colour selection and picker separation
 
 - Separated selecting the remembered **Custom colour** mode from editing the stored colour through **Set custom colour...**.
