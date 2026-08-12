@@ -147,7 +147,7 @@ When no FCL is present, or when an imported layout does not match the installed
 components, use the manual layout method above. After confirming either method,
 export a fresh local FCL for backup.
 
-### Recommended scripted queue panel
+### Scripted queue panel
 
 Use a JScript Panel 3 instance as the fifth child of `DOJSP3.InfoStack`, give it
 the exact custom title:
@@ -173,7 +173,7 @@ move up/down and move to top/bottom.
 The separate native Queue Viewer component remains supported as an
 interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
 
-### Recommended scripted Quick Search
+### Scripted Quick Search
 
 Use a JScript Panel 3 instance titled exactly `DOJSP3.QuickSearch` and load:
 

@@ -114,11 +114,11 @@ font is Arial Black with DirectWrite Black/900 weight.
 
 ### Information page background does not match the tab strip
 
-Right-click inside Biography, Last.fm, Album Notes, Properties or the
-recommended scripted Queue Viewer and open Page background colour. Choose Transparent /
-inherit parent to reveal the InfoStack backing colour, Columns UI global
-background to follow the active Columns UI background colour, or select an
-explicit colour for that page. Each JScript Panel page remembers its own value.
+Right-click inside Biography, Last.fm, Album Notes, Properties or the scripted
+Queue Viewer and open Page background colour. Choose Transparent / inherit
+parent to reveal the InfoStack backing colour, Columns UI global background to
+follow the active Columns UI background colour, or select an explicit colour
+for that page. Each JScript Panel page remembers its own value.
 The native Queue Viewer and Playlists page use their own component or panel
 appearance settings.
 
@@ -287,9 +287,9 @@ and load the DarkOneJSP3 wrapper rather than the generic sample entry:
 
 ### Scripted Queue editing commands are missing or disabled
 
-The recommended DarkOneJSP3 wrapper enables queue mutation only after it has
-received a writable state from `DOJSP3.Root`. Right-click a queue entry and
-check for **Remove item from queue**, **Move up/down**, **Move to top/bottom**
+The DarkOneJSP3 wrapper enables queue mutation only after it has received a
+writable state from `DOJSP3.Root`. Right-click a queue entry and check for
+**Remove item from queue**, **Move up/down**, **Move to top/bottom**
 and **Clear playback queue**.
 
 If those commands are absent, confirm that the panel is loading the project
@@ -480,12 +480,11 @@ invoke that object's action instead.
 
 ### Page background colour is missing from Queue
 
-The recommended scripted Queue Viewer is a JScript Panel and should expose the
-shared **Page background colour** menu. If it does not, confirm that
-`DOJSP3.Queue` is loading
-`DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt` rather than the optional
-native Queue Viewer component. The native alternative uses its own
-component-owned appearance controls.
+The scripted Queue Viewer is a JScript Panel and should expose the shared
+**Page background colour** menu. If it does not, confirm that `DOJSP3.Queue`
+is loading `DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt` rather than
+the optional native Queue Viewer component. The native alternative uses its
+own component-owned appearance controls.
 
 ### Waveform host settings do not appear
 

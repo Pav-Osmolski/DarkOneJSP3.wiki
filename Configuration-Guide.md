@@ -38,8 +38,8 @@ Available when the panel contains text, list or display objects:
 
 ### Page background colour
 
-Available on Biography, Last.fm, Album Notes, Properties and the recommended
-scripted Queue Viewer. Each panel instance stores its choice independently.
+Available on Biography, Last.fm, Album Notes, Properties and the scripted
+Queue Viewer. Each panel instance stores its choice independently.
 
 Choices:
 - Transparent / inherit parent
@@ -769,7 +769,7 @@ Configure... from the shared page controls in section 1.
 
 ## 8. Queue Viewer
 
-### Scripted Queue Viewer (recommended)
+### Scripted Queue Viewer
 
 Use a JScript Panel 3 instance with the exact custom title:
 
@@ -863,7 +863,7 @@ continue to use it with the same custom title.
 
 ### Quick Search
 
-The recommended `DOJSP3.QuickSearch` child is a JScript Panel 3 instance loading:
+The `DOJSP3.QuickSearch` child is a JScript Panel 3 instance loading:
 
 ```text
 DarkOneJSP3\jscript\DarkOneJSP3 - Quick Search.txt

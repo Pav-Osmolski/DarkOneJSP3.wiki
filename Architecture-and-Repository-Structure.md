@@ -45,8 +45,8 @@ The Bottom Controls host checks reset commands every 500 ms, validates each comm
 
 ## Playback Queue bridge
 
-The recommended scripted Queue Viewer uses a separate bidirectional bridge owned
-by the always-running `DOJSP3.Root` controller:
+The scripted Queue Viewer uses a separate bidirectional bridge owned by the
+always-running `DOJSP3.Root` controller:
 
 ```text
 js_data\darkonejsp3.queue-state.json
@@ -114,7 +114,7 @@ The rendering model reduces recurring native calls, temporary object allocation 
 - Control panels reuse button and volume-knob objects during resizing instead of reconstructing the complete control system for each size callback.
 - Dot Matrix values draw directly from cached Direct2D sprite sheets rather than rebuilding composite bitmaps whenever time, bitrate or track number changes.
 - InfoStack caches visible tabs, labels, rectangles and resolved colours until configuration or layout invalidates the model.
-- The recommended project Queue Viewer enumerates and mutates the queue through the direct JSplitter bridge; the standalone sample retains bounded incremental scanning, early completion for non-empty queues and constant-time visible selection lookup.
+- The scripted Queue Viewer enumerates and mutates the queue through the direct JSplitter bridge; the standalone sample retains bounded incremental scanning, early completion for non-empty queues and constant-time visible selection lookup.
 - Album Art creates blurred artwork only when a blur-using layout actually requests it and safely cancels or disposes pending resources.
 
 Shared Display calls are validated against the methods actually exported by `Object_DisplaySystem.js`, preventing stale compatibility calls from surviving refactors.
