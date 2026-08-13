@@ -1,5 +1,17 @@
 # Release History
 
+## v1.0.6 — Layout/Spectrum controls and shared Quick Search backgrounds
+
+- Added persistent internal **LAYOUT** (`DarkOneJSP3/Layout/Toggle`) and **SPECTRUM** (`DarkOneJSP3/Visualiser/Toggle`) optional-button commands.
+- Added standard and alternate upper layouts. Alternate hides InfoStack, moves ArtSpectrum left and expands Playlist; when Spectrum is also hidden, ArtSpectrum can use a full-height square-leading width for 1:1 Album Art.
+- Corrected view transitions to apply final geometry synchronously without the transient Album Art edge flash seen in test builds.
+- Standard layout retains both upper side dividers with or without Spectrum; alternate layout draws only the right ArtSpectrum divider.
+- Added Album Art **Panel sizing**: **Fit square inside panel** or **Fill panel height (crop sides)**.
+- Advanced Quick Search to **v0.1.15** and standardised Normal/Error backgrounds on the shared DarkOneJSP3 palette, including **Transparent / inherit parent** and live Bottom-area colour inheritance; Error retains its dark-red Default.
+- Hardened the view-command bridge so malformed or expired command files are acknowledged instead of being reread indefinitely.
+- Expanded runtime/static regression coverage for view geometry, divider state, synchronous transitions, Album Art square sizing, Quick Search background inheritance and view-command cleanup.
+- Advanced Album Art - Enhanced to **v0.1.2**, Main Columns to **v0.7.38** and the release validator to **v0.10.2**.
+
 ## v1.0.5 — Scripted Quick Search and release hardening
 
 ### Quick Search v0.1.14

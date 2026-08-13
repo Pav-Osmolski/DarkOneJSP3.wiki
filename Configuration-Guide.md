@@ -99,6 +99,19 @@ Additional commands:
 Optional-button settings are retained when a button is hidden. Labels are
 limited to ten characters so they remain within the intended button area.
 
+DarkOneJSP3 internal view commands:
+
+- **LAYOUT** — `DarkOneJSP3/Layout/Toggle` toggles the upper area between
+  `InfoStack | ArtSpectrum | Playlist` and `ArtSpectrum | Playlist`.
+- **SPECTRUM** — `DarkOneJSP3/Visualiser/Toggle` shows or hides
+  `DOJSP3.Spectrum`; Album Art receives the complete ArtSpectrum host when it
+  is hidden.
+
+These commands are entered through **Edit buttons**. Command style can be left
+at `0`; DarkOneJSP3 detects and caches them as internal style `4` commands.
+Both view states persist and Behaviour reset restores the standard layout with
+Spectrum visible.
+
 ### Button appearance
 
 Button roundness is available on both control panels:
@@ -315,6 +328,9 @@ Album Art commands:
 - Crop (focus on centre)
 - Crop (focus on top)
 - Full
+- Panel sizing:
+  - Fit square inside panel — default
+  - Fill panel height (crop sides)
 - Show hover tooltip
 - Open containing folder
 - Google image search
@@ -356,6 +372,10 @@ Choices:
 **Custom colour** reapplies the remembered value immediately; **Set custom colour...** opens the native picker. One setting controls both upper dividers. Transparent removes their explicit
 fill while preserving width and alignment. The lower control-panel dividers
 are unaffected.
+
+In the standard main layout both upper side dividers remain visible whether
+Spectrum is shown or hidden. The alternate LAYOUT view starts ArtSpectrum at
+the left edge, so only its right divider is drawn.
 
 ### Enhanced Spectrum Analyser
 
@@ -903,7 +923,11 @@ refreshing generated results.
 - Built-in scalable icon
 - Custom PNG when `DarkOneJSP3\images\quicksearch.png` exists
 - Optional source/result status indicator
-- Default or Custom normal/error text and background colours
+- Normal/Error foreground colours: Default or Custom
+- Normal background: Transparent / inherit parent, Black, DarkOne grey,
+  DarkOne dark grey, Columns UI global background or Custom
+- Error background: existing dark-red Default plus the same shared background
+  palette
 - Frame: None, Grey or Sunken
 
 Automatic height uses all available lower-left space. Fixed 1-line and 2-line
@@ -914,6 +938,11 @@ scale; fixed fonts are reduced only when required to fit the available height.
 The optional transparent PNG keeps its aspect ratio and scales within the icon
 cell. The filename/path is intentionally fixed; there is no file-picker or
 custom-path setting.
+
+**Transparent / inherit parent** for either background follows the effective
+shared Bottom area background, including live preset, Columns UI and Custom
+changes. Error background retains its dedicated dark-red Default as a separate
+choice.
 
 History, favourites, custom tags, Autosearch, autocomplete and **Search for
 same** are available from the same menu. Search for same entries are integrated

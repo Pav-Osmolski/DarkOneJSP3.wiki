@@ -491,6 +491,27 @@ own component-owned appearance controls.
 Right-click the narrow JSplitter spacer around the Waveform Minibar child. A
 right-click inside the waveform opens the native component's menu instead.
 
+### LAYOUT or SPECTRUM optional button does nothing
+
+Open **Optional buttons > Edit buttons** and verify the command string is
+`DarkOneJSP3/Layout/Toggle` or `DarkOneJSP3/Visualiser/Toggle`. Command style
+may be left at `0`; the control panel detects these as internal style `4`
+commands after first use. Reload the control panel and JSplitter controllers if
+files were replaced while foobar2000 remained open.
+
+### Quick Search inherited background does not follow Bottom area colour
+
+Set **Normal background** or **Error background** to **Transparent / inherit
+parent**. This mode follows the effective shared Bottom area backing colour;
+fixed presets and Custom remain independent. Reload Quick Search if scripts
+were replaced while foobar2000 remained open.
+
+### Album Art becomes too small when Spectrum is hidden
+
+Right-click Album Art > **Panel sizing** and select **Fill panel height (crop
+sides)** if you prefer a full-height 1:1 square at narrow widths. **Fit square
+inside panel** remains the non-cropping default.
+
 ## 8. Factory reset
 
 ### Factory reset appears to only reload panels

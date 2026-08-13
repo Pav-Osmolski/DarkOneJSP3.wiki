@@ -43,6 +43,8 @@ The standalone library provides upgraded implementations used directly by DarkOn
 
 Album Art wheel navigation uses an 80 ms trailing debounce. Rapid wheel input updates a pending artwork type but decodes and converts only the final selection after scrolling settles. Keyboard and context-menu choices remain immediate.
 
+Album Art also provides **Panel sizing** with **Fit square inside panel** and **Fill panel height (crop sides)**. The latter keeps a 1:1 square based on panel height and allows horizontal clipping when the host becomes narrower than the artwork square.
+
 Pending wheel work is cancelled when metadata changes or the script unloads. During unload, active normal and blurred Direct2D bitmaps are explicitly disposed. Blurred artwork is generated lazily only when a blur-using layout paints, and repeated blur requests are coalesced into one deferred operation.
 
 Existing compatible panel entries receive the runtime improvement from the shared `samples\js\albumart.js` file. Loading the current `Album Art.txt` entry also updates the displayed sample name and version.

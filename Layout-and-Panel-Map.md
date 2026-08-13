@@ -81,6 +81,24 @@ interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
     controller: jsplitter\06_display_waveform.js
 ```
 
+## Runtime view modes
+
+The optional control-panel buttons can invoke two DarkOneJSP3 internal commands:
+
+- `DarkOneJSP3/Layout/Toggle` — typically labelled **LAYOUT**. Standard mode
+  shows `InfoStack | ArtSpectrum | Playlist`; alternate mode hides InfoStack,
+  moves ArtSpectrum to the left and gives Playlist the remaining width.
+- `DarkOneJSP3/Visualiser/Toggle` — typically labelled **SPECTRUM**. This
+  shows or hides `DOJSP3.Spectrum`; when hidden, Album Art receives the full
+  ArtSpectrum host.
+
+When alternate mode and art-only mode are combined, ArtSpectrum uses a
+square-leading width based on the available main-area height so Album Art can
+remain 1:1 while Playlist consumes the remaining width. Standard mode retains
+both upper side dividers; alternate mode draws only the right ArtSpectrum
+divider. Layout changes are applied synchronously to avoid exposing
+intermediate panel geometry.
+
 ## Title rules
 
 - Visible InfoStack tab text can be renamed without changing the DOJSP3.* title.
