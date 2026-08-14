@@ -37,7 +37,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Cached JS Playlist selection/playback state, reused visible rows and cached column geometry.
 - Direct Dot Matrix sprite rendering, cached InfoStack layout and resize-time control reuse.
 - On-demand Album Art blur generation plus a bounded standalone Queue Viewer fallback scanner.
-- Shared bottom-area background and side-divider colours across both JScript Panel and JSplitter hosts.
+- Synchronised bottom-area background and side-divider colours across JScript Panel and JSplitter hosts.
 - Automatic Display/Waveform host background that follows the shared bottom-area setting.
 - Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.
 - Cross-host coordinated factory reset with runtime-state hardening.

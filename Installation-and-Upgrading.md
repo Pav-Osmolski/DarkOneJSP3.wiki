@@ -184,6 +184,29 @@ DarkOneJSP3\jscript\DarkOneJSP3 - Quick Search.txt
 JScript Panel handles the search UI and result behaviour; `DOJSP3.Controls`
 uses JSplitter only for the parent-owned responsive width and height slot.
 
+### Waveform Minibar component preferences
+
+Waveform Minibar stores its own component preferences; they are not restored by
+the bundled Columns UI FCL. Configure **Preferences > Tools > Waveform Minibar
+(mod)** locally after installing or importing the layout.
+
+For the DarkOneJSP3 reference appearance, use:
+
+- **Use custom colors:** enabled
+- **Played Fill:** RGB 191, 198, 255 (`#BFC6FF`)
+- **Played RMS:** RGB 128, 140, 255 (`#808CFF`)
+- **Unplayed Fill:** RGB 223, 223, 223 (`#DFDFDF`)
+- **Unplayed RMS:** RGB 191, 191, 191 (`#BFBFBF`)
+- **Background (played/unplayed):** RGB 32, 32, 32 (`#202020`) as the opaque fallback
+- **Cursor:** RGB 0, 122, 217 (`#007AD9`)
+- **Track to prefer when showing waveform:** Playing, blank when stopped
+- **Draw window border:** disabled
+- **Transparent background (requires Columns UI):** enabled
+
+With Transparent background enabled, DarkOneJSP3 opts `DOJSP3.Waveform` into
+JSplitter pseudo-transparency so the resolved DisplayStack/Bottom-area backing
+shows through instead of the native component's opaque fallback colour.
+
 ### Required Album Notes title
 
 The fourth child of DOJSP3.InfoStack must:
@@ -208,7 +231,7 @@ as the consolidated InfoStack child.
    align.
 7. Confirm that the display and waveform occupy the lower centre area.
 8. Confirm `DOJSP3.QuickSearch` loads the scripted Quick Search wrapper and resizes without overlapping the controls above.
-9. Configure Waveform Minibar as described in [Configuration Guide](Configuration-Guide).
+9. Confirm Waveform Minibar uses the component preferences documented above.
 10. Open the foobar2000 console and check for [DarkOneJSP3] errors.
 11. Export a working FCL for your own backup.
 
@@ -230,7 +253,7 @@ validator files. They do not replace or delete `DarkOneJSP3.fcl` unless a releas
 
 Persistent JScript Panel and JSplitter properties are normally retained. If a panel still runs cached script text after an update, reload it or restart foobar2000.
 
-Shared bottom-area state is stored under `js_data` and is retained across upgrades. Older state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically. Runtime state and reset-command files are generated locally and are not included in release archives.
+Shared bottom-area state is stored under `js_data` and is retained across upgrades. Older state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically. Runtime state/command files are generated locally and are not included in release archives.
 
 ## 7. Rollback
 

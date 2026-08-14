@@ -167,12 +167,18 @@ not open the picker; it immediately reapplies the remembered custom value. Use
 
 ### Bottom area colour changes only one panel or do not survive restart
 
-Install one complete current package and restart foobar2000. The three JScript panels should update one another immediately, while the Bottom Controls JSplitter follows through the shared runtime state file within approximately 100 ms.
+Install one complete current package and restart foobar2000. Live Bottom-area colour changes should now remain on the old colour very briefly and then switch together across the participating JSP3 and JSplitter surfaces. The coordination target is approximately 50 ms; the 100 ms canonical state path remains only as the startup/recovery fallback.
 
-Check that this file exists and changes when a colour is selected:
+Check that the canonical state file changes when a colour is selected:
 
 ```text
 js_data\darkonejsp3.bottom-area-state.txt
+```
+
+During a live change, DarkOneJSP3 may also create the short-lived coordination marker:
+
+```text
+js_data\darkonejsp3.bottom-area-command.txt
 ```
 
 Do not edit it manually. Check the console for `[DarkOneJSP3] Unable to write...` messages, which include the attempted path and indicate a permission, read-only-directory or security-software problem.
@@ -331,10 +337,13 @@ context menu. The fixed path is intentional; there is no custom-path dialog.
 
 ### Waveform background does not match the host
 
-Choose the required Host background from the narrow JSplitter spacer menu.
-Waveform Minibar paints its own child window, so disable its Transparent
-background, set both custom background swatches to the same explicit RGB value
-and disable Draw window border. The default host colour is RGB 32, 32, 32.
+Choose the required Host background from the narrow JSplitter spacer menu. In
+Waveform Minibar preferences, enable **Transparent background (requires Columns
+UI)** and disable **Draw window border**. DarkOneJSP3 enables JSplitter
+`SupportPseudoTransparency` for `DOJSP3.Waveform`, so the resolved host backing
+should show through instead of black. If it remains opaque, reload
+`DOJSP3.DisplayStack` or restart foobar2000 and confirm the supplied JSplitter 06
+controller is loaded.
 
 ### The waveform host menu cannot be found
 

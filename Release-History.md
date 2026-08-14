@@ -1,5 +1,22 @@
 # Release History
 
+## v1.0.8 — Waveform Minibar pseudo-transparency integration
+
+- Enabled JSplitter `SupportPseudoTransparency` for the native `DOJSP3.Waveform` child so Waveform Minibar's **Transparent background** option reveals the resolved `DOJSP3.DisplayStack` backing instead of falling back to black.
+- Preserved the existing Waveform host background modes and synchronised Bottom-area colour updates; pseudo-transparency affects only the native child backing and does not replace Waveform Minibar's component-owned waveform colours.
+- Added installation guidance for Waveform Minibar preferences that are not restored by the bundled FCL, including the reference DarkOneJSP3 custom colours, transparent background, border and playback-blanking settings.
+- Replaced obsolete configuration/troubleshooting advice that recommended disabling native transparency and manually matching background swatches.
+- Added regression coverage for the Waveform pseudo-transparency host opt-in and advanced the release validator to **v0.10.4**.
+
+## v1.0.7 — Synchronised Bottom-area colour commits
+
+- Reworked Bottom area background and side-divider changes into one coordinated visual commit so participating JSP3 and JSplitter surfaces switch together rather than exposing a staggered update.
+- Added a shared 50 ms apply target and short-lived `js_data\darkonejsp3.bottom-area-command.txt` marker; Bottom Controls uses a lightweight 25 ms existence check for active commits while the 100 ms canonical state path remains the startup/recovery fallback.
+- Hardened fallback ordering so canonical state cannot repaint early while a commit is pending, and rapid successive selections supersede older pending commits without flashing intermediate colours.
+- Extended the coordinated apply path to inherited Quick Search backgrounds and Automatic Display/Waveform backing.
+- Added package-hygiene and regression coverage for coordinated timing, rapid supersession, inherited consumers and fallback behaviour.
+- Advanced Quick Search to **v0.1.16**, Bottom area appearance to **v0.2.14**, the shared JSplitter protocol module to **v0.2.2** and the release validator to **v0.10.3**.
+
 ## v1.0.6 — Layout/Spectrum controls and shared Quick Search backgrounds
 
 - Added persistent internal **LAYOUT** (`DarkOneJSP3/Layout/Toggle`) and **SPECTRUM** (`DarkOneJSP3/Visualiser/Toggle`) optional-button commands.

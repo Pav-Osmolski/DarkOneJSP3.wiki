@@ -24,16 +24,19 @@ JSplitter controllers locate child panels by exact `DOJSP3.*` Columns UI custom 
 
 JScript Panel 3 and JSplitter use separate notification domains. Same-component notifications are used where possible, but they cannot be relied upon to cross between the two hosts.
 
-The shared bottom-area appearance therefore uses:
+The shared bottom-area appearance therefore uses a canonical state file plus a short-lived coordinated commit marker:
 
 ```text
 js_data\darkonejsp3.bottom-area-state.txt
+js_data\darkonejsp3.bottom-area-command.txt
 ```
 
-- The three bottom JScript panels read and apply the file once during initialisation.
-- They use JScript Panel notifications for live panel-to-panel updates.
-- The Bottom Controls JSplitter is the sole continuous state poller, at 100 ms.
-- It relays changed state to the Display/Waveform controller inside the JSplitter domain.
+- The three bottom JScript panels read the canonical state once during initialisation.
+- Live changes are staged against one shared apply timestamp so JSP3 and JSplitter surfaces repaint together.
+- Bottom Controls is the sole cross-host polling owner: it checks for an active commit marker every 25 ms and retains the 100 ms canonical state check as the startup/recovery path.
+- It relays the same coordinated commit to Display/Waveform inside the JSplitter domain.
+- `DOJSP3.DisplayStack` opts the native `DOJSP3.Waveform` child into JSplitter pseudo-transparency so Waveform Minibar can reveal the resolved host backing.
+- Rapid successive selections supersede older pending commits instead of flashing intermediate colours.
 
 Coordinated factory reset uses a second short-lived bridge:
 

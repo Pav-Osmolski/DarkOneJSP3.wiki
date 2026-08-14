@@ -233,9 +233,9 @@ js_data\darkonejsp3.bottom-area-state.txt
 
 The file is generated automatically and should not be edited. Existing state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically.
 
-Each JScript panel reads and applies the shared state once during initialisation, before its first paint, then uses same-component notifications for live panel-to-panel updates. Divider-only changes update menu properties without rebuilding JScript button or Display rendering resources.
+Each JScript panel reads and applies the shared state once during initialisation, before its first paint. Live changes use a coordinated visual commit so the participating JScript Panel and JSplitter surfaces switch together instead of repainting in sequence. Divider-only changes still avoid rebuilding JScript button or Display rendering resources.
 
-Only the Bottom Controls JSplitter polls the state file, at 100 ms, to bridge the component hosts. Failed writes are logged with the target path and retried once.
+A short-lived `js_data\darkonejsp3.bottom-area-command.txt` marker carries one shared apply timestamp. Bottom Controls checks for active commits every 25 ms and relays the same target time inside the JSplitter domain. The 100 ms canonical state-file check remains as the startup/recovery fallback and defers to any pending coordinated commit. Failed canonical-state writes are logged with the target path and retried once.
 
 Factory reset uses a second short-lived runtime file:
 
@@ -977,10 +977,13 @@ Waveform blanking and reveal delay are behaviour settings. Host background and c
 
 The host background paints the 20-pixel spacer and the area exposed while Waveform Minibar is hidden. The default reveal delay is 200 ms and suppresses a previous track's cached waveform while the new waveform becomes available. Try 300-500 ms on slower storage or with uncached tracks.
 
-For a continuous background, configure Waveform Minibar itself to use matching
-played and unplayed background RGB values, disable Transparent background and
-disable Draw window border. Native child-window transparency does not reliably
-composite with the JSplitter Direct2D host.
+For a continuous background, enable Waveform Minibar's **Transparent background
+(requires Columns UI)** option and disable **Draw window border**. DarkOneJSP3
+enables JSplitter pseudo-transparency for `DOJSP3.Waveform`, allowing the native
+child to reveal the resolved DisplayStack backing, including Automatic Bottom-area
+colours. The component's played/unplayed waveform colours remain component-owned
+settings; see [Installation and Upgrading](Installation-and-Upgrading) for the
+reference DarkOneJSP3 values.
 
 ## 10. Album Notes and online sources
 

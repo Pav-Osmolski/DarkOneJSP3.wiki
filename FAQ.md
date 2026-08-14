@@ -44,7 +44,7 @@ JS Playlist caches selection and playback state and reuses visible rows, control
 
 **Bottom area background** is one setting shared by the bottom-left control panel, bottom-right control panel, centre Display panel, Bottom Controls backing and—when Automatic is selected—the Display/Waveform host.
 
-**Bottom area side divider colour** controls both lower vertical divider strips. The scripted Quick Search uses its own configurable normal/error background and frame settings.
+**Bottom area side divider colour** controls both lower vertical divider strips. Live background/divider changes are coordinated across the separate JSP3 and JSplitter hosts so the visible surfaces switch together. The scripted Quick Search uses its own configurable normal/error background and frame settings.
 
 ## How do Custom colour and Set custom colour... work?
 
@@ -72,7 +72,7 @@ Automatic follows the effective shared Bottom area background. It is the default
 
 ## What are the files in `js_data` beginning with `darkonejsp3.`?
 
-`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.reset-command.txt` is a short-lived factory-reset bridge. The queue bridge additionally uses `darkonejsp3.queue-state.json`, `darkonejsp3.queue-command.json` and `darkonejsp3.queue-command-result.json` for direct enumeration and writable queue commands. These files are generated at runtime, excluded from releases and should not be edited manually.
+`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.bottom-area-command.txt` is the short-lived coordinated colour-commit marker. `darkonejsp3.reset-command.txt` is the factory-reset bridge. The queue bridge additionally uses `darkonejsp3.queue-state.json`, `darkonejsp3.queue-command.json` and `darkonejsp3.queue-command-result.json` for direct enumeration and writable queue commands. These files are generated at runtime, excluded from releases and should not be edited manually.
 
 ## Which Queue Viewer should I use?
 
