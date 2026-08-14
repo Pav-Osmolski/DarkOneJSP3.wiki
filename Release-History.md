@@ -1,5 +1,11 @@
 # Release History
 
+## v1.0.10 — JS Playlist fractional viewport culling fix
+
+- Fixed JS Playlist demand-driven row culling at fractional free/smooth-scroll offsets, which could leave a visible blank strip at the bottom of the playlist at particular panel heights.
+- The loader now instantiates the additional bottom row only when it actually intersects the viewport, without changing full-row scrollbar or paging semantics.
+- Added permanent regression coverage for fractional viewport boundaries and advanced JS Playlist to 0.6.4.
+
 ## v1.0.9 — JScript Panel 3 API and resource hardening
 
 - Audited the DarkOneJSP3 JScript Panel 3 scripts against the supplied JSP3 3.8.5 documentation/API reference and added permanent host/API guards to the release validator.

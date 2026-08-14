@@ -38,6 +38,7 @@ The validator covers, among other things:
 - persistent LAYOUT/SPECTRUM view commands, standard/alternate divider rules, synchronous transition ordering and Album Art square-sizing geometry;
 - stale/malformed view-command acknowledgement and runtime-file package hygiene;
 - JS Playlist selection/playback caching, visible-row reuse, cached column geometry and native-call-free row painting;
+- JS Playlist fractional viewport-culling coverage so free/smooth scrolling always loads every row intersecting the visible panel without changing full-row scrollbar semantics;
 - control-panel object reuse during resizing and Display font/value-measurement caching;
 - direct Dot Matrix sprite rendering without mutable composite bitmap rebuilding;
 - direct Queue Viewer state publication and writable command serialisation, processed-command acknowledgement/removal, bounded failed-publication retry, acknowledged-generation waiting, single/multi removal, clear, all four reorder variants across mixed playlist-backed/detached queues, stale-generation rejection, duplicate occurrences, pre-flush playlist-source snapshot preservation, plus standalone fallback scan budgets and read-only behaviour;
