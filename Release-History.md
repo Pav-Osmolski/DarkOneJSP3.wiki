@@ -1,5 +1,15 @@
 # Release History
 
+## v1.0.9 — JScript Panel 3 API and resource hardening
+
+- Audited the DarkOneJSP3 JScript Panel 3 scripts against the supplied JSP3 3.8.5 documentation/API reference and added permanent host/API guards to the release validator.
+- Hardened JS Playlist native resource lifetime: regenerated top-bar, header, scrollbar, playlist-manager and settings images dispose their previous `IJSImage` resources before replacement, with current UI images released on unload.
+- Explicitly disposed temporary playlist/selection `IMetadbHandleList` objects used by JS Playlist drag/drop, selection-count and duration paths.
+- Removed unreliable `typeof == function` checks around JSP3 native `Find()`, `GetItem()` and `Dispose()` methods; selective render-cache invalidation now calls native methods directly under exception handling and disposes temporary handles.
+- Applied the same image-replacement cleanup to the shared Smooth scrollbar, corrected the DirectWrite Fonts sample to use `on_font_changed()`, and hardened Quick Search/optional-menu disposal.
+- Added static guards for legacy `fb.GetQueryItems()`, JSplitter/SMP-only `plman.PlaylistItemCount()`, JSP3 `FillSolidRect()` use, invalid font callbacks, chained temporary playlist lists and native wrapper method-type checks.
+- Advanced JS Playlist to **v0.6.3**, Smooth Playlist Manager to **v0.5.7**, Quick Search to **v0.1.17**, performance helpers to **v0.1.5**, playlist render cache to **v0.1.1** and the release validator to **v0.10.5**.
+
 ## v1.0.8 — Waveform Minibar pseudo-transparency integration
 
 - Enabled JSplitter `SupportPseudoTransparency` for the native `DOJSP3.Waveform` child so Waveform Minibar's **Transparent background** option reveals the resolved `DOJSP3.DisplayStack` backing instead of falling back to black.

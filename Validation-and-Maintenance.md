@@ -18,6 +18,9 @@ The validator covers, among other things:
 - build metadata and layout-manifest version agreement;
 - exact custom titles and layout-manifest source resolution;
 - local `@import` resolution, JavaScript syntax and combined preprocessor execution order;
+- JSP3 3.8.5 host/API guards rejecting legacy or cross-host calls such as `fb.GetQueryItems()`, JSplitter/SMP-only `plman.PlaylistItemCount()`, JSP3 `FillSolidRect()` use and invalid `on_fonts_changed()` callbacks;
+- native JSP3 wrapper usage without unreliable JavaScript `typeof == function` gates for `Dispose()`, `Find()` or `GetItem()`, plus explicit disposal opportunities for temporary playlist handle lists;
+- JS Playlist/Smooth native image replacement and unload cleanup so repeatedly generated `IJSImage` resources do not accumulate across font, colour or resize changes;
 - Python maintenance-tool compilation;
 - standalone enhanced-sample staging without the DarkOneJSP3 directory;
 - current and legacy reset protocol behaviour and malformed-scope rejection;
