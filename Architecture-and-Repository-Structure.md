@@ -128,8 +128,9 @@ Shared Display calls are validated against the methods actually exported by `Obj
 assets/
 ├── darkonejsp3-logo.png                    Repository artwork
 ├── darkonejsp3-social.jpg                  Promotional artwork used by the Wiki
-├── darkonejsp3-screenshot-albumnotes.webp   Album Notes and InfoStack screenshot
-└── darkonejsp3-screenshot-main.webp         Main interface screenshot
+├── darkonejsp3-screenshot-albumnotes.webp  Album Notes and InfoStack screenshot
+├── darkonejsp3-screenshot-main.webp        Main interface screenshot
+└── darkonejsp3-screenshot-wide.webp        Wide interface screenshot
 
 DarkOneJSP3/
 ├── docs/                  Documentation, changelog, credits and guides

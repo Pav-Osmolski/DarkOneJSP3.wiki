@@ -52,6 +52,8 @@ This Wiki documents the current stable DarkOneJSP3 feature set and is tested wit
 
 ![Main DarkOneJSP3 interface](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-main.webp)
 
+![Wide DarkOneJSP3 interface](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-wide.webp)
+
 ![Album Notes and InfoStack](https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-screenshot-albumnotes.webp)
 
 ## Project links
