@@ -106,11 +106,14 @@ DarkOneJSP3 internal view commands:
 - **SPECTRUM** — `DarkOneJSP3/Visualiser/Toggle` shows or hides
   `DOJSP3.Spectrum`; Album Art receives the complete ArtSpectrum host when it
   is hidden.
+- **INFOSTACK** — `DarkOneJSP3/InfoStack/Menu` opens the InfoStack
+  navigation/configuration menu aligned with the clicked optional button. It
+  remains available when the visual tab strip is hidden.
 
 These commands are entered through **Edit buttons**. Command style can be left
 at `0`; DarkOneJSP3 detects and caches them as internal style `4` commands.
-Both view states persist and Behaviour reset restores the standard layout with
-Spectrum visible.
+The two view states persist and Behaviour reset restores the standard layout
+with Spectrum visible. Appearance reset restores the InfoStack tab strip.
 
 ### Button appearance
 
@@ -386,12 +389,11 @@ range, colours and rendering through the native component menu.
 
 ## 4. InfoStack tab strip
 
-Right-click empty space on the tab row beneath the left information area.
-The complete menu is described below.
+Right-click empty space on the tab row beneath the left information area, or
+open the same menu from an optional button configured with
+`DarkOneJSP3/InfoStack/Menu`.
 
-### Select tab
-
-Select any currently visible page:
+The visible pages appear directly at the top of the menu for quick selection:
 - Playlists
 - Biography
 - Last.fm
@@ -399,11 +401,23 @@ Select any currently visible page:
 - Queue
 - Properties
 
-### Visible tabs
+### Show tab strip
+
+Show or hide the InfoStack tab row itself. When hidden, the active information
+page expands to use the full InfoStack height; an optional INFOSTACK button
+remains available for page selection and configuration. The previous automatic
+or fixed Tab area setting is retained and restored when the strip is shown again.
+
+### Tab settings
+
+Groups the tab-specific settings below so page selection remains the focus of
+the top-level menu.
+
+#### Visible tabs
 
 Show or hide pages independently. The final visible tab cannot be hidden.
 
-### Tab titles
+#### Tab titles
 
 - Rename each page label
 - Use Title Case defaults
@@ -415,7 +429,7 @@ A visible label does not change the child's required DOJSP3.* custom title.
 Default labels are Playlists, Biography, Last.fm, Album Notes, Queue and
 Properties.
 
-### Tab font size
+#### Tab font size
 
 - Automatic tab font size
 - Set fixed tab font size...
@@ -426,24 +440,29 @@ Automatic base scale ranges from 50% to 200%; the default is 100%. A fixed font
 size bypasses responsive calculation. Enter 0 in the fixed-size dialog to
 return to automatic sizing.
 
-### Tab font colour
+#### Tab font colour
 
 - Default - DarkOne blue: #298FCC
 - Columns UI selected-item background
 - Custom colour (#RRGGBB)
 - Set custom colour...
 
-**Custom colour** reapplies the remembered value immediately; **Set custom colour...** opens the native picker. This affects normal inactive labels. The active label remains white and the
-hovered label remains grey.
+**Custom colour** reapplies the remembered value immediately; **Set custom
+colour...** opens the native picker. This affects normal inactive labels. The
+active label remains white and the hovered label remains grey.
 
-### Tab area
+#### Tab area
 
 - Automatic height (follows tab font sizing)
 - Set fixed tab area height...
 
 Enter 0 in the fixed-height dialog to restore automatic height.
 
-### InfoStack backing colour
+### Appearance
+
+Groups the InfoStack backing and side-divider colour controls.
+
+#### InfoStack backing colour
 
 Controls the JSplitter backing behind the information pages and tab strip:
 - Transparent / inherit parent
@@ -454,9 +473,10 @@ Controls the JSplitter backing behind the information pages and tab strip:
 - Custom colour (#RRGGBB)
 - Set custom colour...
 
-**Custom colour** reapplies the remembered value immediately; **Set custom colour...** opens the native picker.
+**Custom colour** reapplies the remembered value immediately; **Set custom
+colour...** opens the native picker.
 
-### Side divider colour
+#### Side divider colour
 
 Uses the shared upper-divider menu described in section 3.
 

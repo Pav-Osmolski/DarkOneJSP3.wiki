@@ -1,5 +1,13 @@
 # Release History
 
+## v1.0.11 — InfoStack navigation button and optional tab strip
+
+- Added `DarkOneJSP3/InfoStack/Menu` for an optional **INFOSTACK** control button that opens the shared InfoStack navigation/configuration menu aligned with the clicked button.
+- Moved the six page choices directly to the top level and grouped configuration under **Tab settings**, **Appearance** and **Startup**.
+- Added persistent **Show tab strip** control; when hidden, the active page fills the InfoStack host and the configured tab-area height is preserved for restoration. Appearance reset restores the strip.
+- Extended the existing v1 view-command bridge with an optional normalised horizontal anchor while retaining compatibility with existing LAYOUT/SPECTRUM payloads.
+- Added regression coverage for menu structure, hidden-strip layout, reset behaviour, command detection and anchor propagation; InfoStack is now 0.6.29, the view bridge 0.1.1 and the release validator 0.10.7.
+
 ## v1.0.10 — JS Playlist fractional viewport culling fix
 
 - Fixed JS Playlist demand-driven row culling at fractional free/smooth-scroll offsets, which could leave a visible blank strip at the bottom of the playlist at particular panel heights.
