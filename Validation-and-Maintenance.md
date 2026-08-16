@@ -45,6 +45,7 @@ The validator covers, among other things:
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - InfoStack optional-button local popup ownership, state snapshot and selected-action bridge behaviour;
+- rejection of the obsolete notification-triggered InfoStack popup path, change-driven menu-state snapshot writes and newest-first DarkOne-owned JSplitter version histories;
 - real `display_system` call validation against methods exported by `Object_DisplaySystem.js`;
 - compatibility-mirror and generated-adapter synchronisation;
 - playlist rendering, scrolling and refresh-cadence safeguards;
@@ -78,6 +79,7 @@ js_data\darkonejsp3.queue-command.json
 js_data\darkonejsp3.queue-command-result.json
 js_data\darkonejsp3.quicksearch-layout-command.txt
 js_data\darkonejsp3.view-command.txt
+js_data\darkonejsp3.infostack-menu-state.json
 js_data\darkonejsp3.quicksearch-context-tags.json
 ```
 

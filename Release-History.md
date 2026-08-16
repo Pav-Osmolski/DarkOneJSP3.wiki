@@ -1,5 +1,13 @@
 # Release History
 
+## v1.0.13 — Second-pass hardening and source-history cleanup
+
+- Removed the obsolete notification-triggered `infostack-menu` popup fallback, so legacy/manual view-command payloads can no longer recreate the cross-panel popup-dismissal path fixed in v1.0.12. Button-opened popups remain locally owned and only selected `infostack-action:<id>` commands cross the bridge.
+- Made the runtime InfoStack menu-state snapshot change-driven so unchanged resizes, cancelled menus and already-published action paths do not rewrite the state file redundantly.
+- Hoisted immutable INFOSTACK colour-menu descriptors out of popup construction and removed unused InfoStack/root protocol aliases without changing menu IDs, saved properties or LAYOUT/SPECTRUM behaviour.
+- Normalised DarkOne-owned JSplitter source histories to explicit newest-first ordering while preserving upstream enhanced-sample provenance comments.
+- Expanded hardening coverage for local popup ownership, ignored legacy popup commands, snapshot write coalescing and version-history ordering; InfoStack is now 0.6.31, the InfoStack bridge helper 0.1.2 and the release validator 0.10.9.
+
 ## v1.0.12 — InfoStack optional-button popup ownership fix
 
 - Fixed the optional **INFOSTACK** button causing brief Waveform Minibar flicker and Enhanced Spectrum Analyser pauses when its popup/submenus were dismissed.
