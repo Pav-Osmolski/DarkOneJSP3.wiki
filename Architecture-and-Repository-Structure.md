@@ -155,6 +155,8 @@ user-components-x64/
 
 The standalone sample implementations and their reusable runtime utilities live inside the JScript Panel component tree. DarkOneJSP3 adds layout coordination, InfoStack integration, project-specific controls and coordinated factory resets on top of the same samples.
 
+The optional INFOSTACK button keeps popup ownership inside its invoking JScript Panel. InfoStack publishes a lightweight runtime-only menu-state snapshot under `js_data`, and the control panel sends only the selected menu action through the established view-command bridge after the popup closes.
+
 ## Further reading
 
 - [Migration from DarkOne2021](Migration-from-DarkOne2021)

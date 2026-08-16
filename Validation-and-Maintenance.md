@@ -44,6 +44,7 @@ The validator covers, among other things:
 - direct Queue Viewer state publication and writable command serialisation, processed-command acknowledgement/removal, bounded failed-publication retry, acknowledged-generation waiting, single/multi removal, clear, all four reorder variants across mixed playlist-backed/detached queues, stale-generation rejection, duplicate occurrences, pre-flush playlist-source snapshot preservation, plus standalone fallback scan budgets and read-only behaviour;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
+- InfoStack optional-button local popup ownership, state snapshot and selected-action bridge behaviour;
 - real `display_system` call validation against methods exported by `Object_DisplaySystem.js`;
 - compatibility-mirror and generated-adapter synchronisation;
 - playlist rendering, scrolling and refresh-cadence safeguards;

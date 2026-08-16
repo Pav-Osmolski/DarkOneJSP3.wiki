@@ -107,8 +107,11 @@ DarkOneJSP3 internal view commands:
   `DOJSP3.Spectrum`; Album Art receives the complete ArtSpectrum host when it
   is hidden.
 - **INFOSTACK** — `DarkOneJSP3/InfoStack/Menu` opens the InfoStack
-  navigation/configuration menu aligned with the clicked optional button. It
-  remains available when the visual tab strip is hidden.
+  navigation/configuration menu aligned with the clicked optional button. The
+  popup is owned by the invoking control panel and only the selected action is
+  forwarded to InfoStack after it closes, avoiding disturbance to neighbouring
+  native visualiser/waveform panels. It remains available when the visual tab
+  strip is hidden.
 
 These commands are entered through **Edit buttons**. Command style can be left
 at `0`; DarkOneJSP3 detects and caches them as internal style `4` commands.

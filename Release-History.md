@@ -1,5 +1,13 @@
 # Release History
 
+## v1.0.12 — InfoStack optional-button popup ownership fix
+
+- Fixed the optional **INFOSTACK** button causing brief Waveform Minibar flicker and Enhanced Spectrum Analyser pauses when its popup/submenus were dismissed.
+- The button-opened InfoStack popup is now owned locally by the invoking JScript Panel control panel, matching the existing hamburger/OPEN/PB. ORDER menu ownership model; only the selected action is forwarded to InfoStack after the popup closes.
+- Added a runtime-only InfoStack menu-state snapshot so the local popup retains current page labels, visibility/check states, colour modes and Startup values without opening a cross-panel modal menu.
+- Kept the normal InfoStack tab-strip right-click menu unchanged and retained backward compatibility with legacy InfoStack menu bridge payloads and existing LAYOUT/SPECTRUM commands.
+- Added regression coverage for local popup ownership, state serialisation and selected-action transport; InfoStack is now 0.6.30, the view bridge 0.1.2 and the release validator 0.10.8.
+
 ## v1.0.11 — InfoStack navigation button and optional tab strip
 
 - Added `DarkOneJSP3/InfoStack/Menu` for an optional **INFOSTACK** control button that opens the shared InfoStack navigation/configuration menu aligned with the clicked button.
