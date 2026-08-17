@@ -83,7 +83,7 @@ interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
 
 ## Runtime view modes
 
-The optional control-panel buttons can invoke two DarkOneJSP3 internal commands:
+The optional control-panel buttons can invoke these DarkOneJSP3 internal commands:
 
 - `DarkOneJSP3/Layout/Toggle` — typically labelled **LAYOUT**. Standard mode
   shows `InfoStack | ArtSpectrum | Playlist`; alternate mode hides InfoStack,
@@ -91,6 +91,11 @@ The optional control-panel buttons can invoke two DarkOneJSP3 internal commands:
 - `DarkOneJSP3/Visualiser/Toggle` — typically labelled **SPECTRUM**. This
   shows or hides `DOJSP3.Spectrum`; when hidden, Album Art receives the full
   ArtSpectrum host.
+- `DarkOneJSP3/InfoStack/Menu` — typically labelled **INFOSTACK**. This opens
+  the locally owned InfoStack navigation/configuration popup.
+- `DarkOneJSP3/Tools/Menu` — typically labelled **TOOLS**. This opens the
+  locally owned DarkOne Tools popup and is its sole launcher. The popup includes
+  the shared button appearance settings used by both control panels.
 
 When alternate mode and art-only mode are combined, ArtSpectrum uses a
 square-leading width based on the available main-area height so Album Art can

@@ -30,9 +30,14 @@ The validator covers, among other things:
 - transparent inherited-background resolution and Display cache consistency;
 - coordinated Bottom-area commits with a 25 ms command-marker check, shared 50 ms apply target, 100 ms canonical-state fallback and 500 ms reset-command cadence under one cross-host polling owner;
 - divider-only update efficiency and single-application repaint behaviour;
-- end-to-end execution of the real DarkOne Tools popup hierarchy for both bottom-area Custom commands;
+- end-to-end execution of the real DarkOne Tools popup through the optional
+  `DarkOneJSP3/Tools/Menu` button command, including top-level order,
+  descriptive button-style labels, unique IDs, shared style/depth/roundness
+  propagation, malformed-property defaults and both bottom-area Custom commands;
 - signed native picker arguments, finite 32-bit return validation, selected-colour persistence, cancellation and failure preservation;
-- contextual picker diagnostics and exactly-once disposal of every generated popup object through success, cancellation and failure paths;
+- contextual picker diagnostics and exactly-once disposal of every generated
+  popup object through success, cancellation, partial construction and failure
+  paths;
 - runtime write failures, retries, migration and command acknowledgement;
 - Album Art wheel debounce, lazy blur generation, cancellation and bitmap disposal;
 - persistent LAYOUT/SPECTRUM view commands, standard/alternate divider rules, synchronous transition ordering and Album Art square-sizing geometry;
@@ -45,6 +50,9 @@ The validator covers, among other things:
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - InfoStack optional-button local popup ownership, state snapshot and selected-action bridge behaviour;
+- TOOLS sole-launcher enforcement: control-panel context menus retain only
+  panel-specific Optional buttons and the Display context menu retains only its
+  Display settings;
 - rejection of the obsolete notification-triggered InfoStack popup path, change-driven menu-state snapshot writes and newest-first DarkOne-owned JSplitter version histories;
 - real `display_system` call validation against methods exported by `Object_DisplaySystem.js`;
 - compatibility-mirror and generated-adapter synchronisation;
@@ -57,10 +65,12 @@ The validator covers, among other things:
 
 The validator exercises the actual `darkOneToolsMenu()` command path instead of
 calling a helper in isolation. Mock popup objects construct the complete nested
-menu, return the live background and divider Custom command IDs, invoke a native
+menu, verify command-ID uniqueness and shared button-setting notifications,
+return the live background and divider Custom command IDs, invoke a native
 picker mock and record disposal. The test suite covers successful selection,
-cancellation, unchanged results and thrown native errors, and requires every
-created popup object to be disposed exactly once.
+cancellation, malformed saved values, partial construction, unchanged results
+and thrown native errors, and requires every created popup object to be disposed
+exactly once.
 
 Picker mocks deliberately reject unsigned values outside the native signed
 32-bit range, reproducing the host `Overflow` failure that a permissive ordinary

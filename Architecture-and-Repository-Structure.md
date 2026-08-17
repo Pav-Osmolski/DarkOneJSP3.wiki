@@ -91,11 +91,13 @@ shared colour helper normalises the current value only at the API boundary:
 - Cancelling or returning the unchanged value leaves the current mode intact.
 - Native picker exceptions are logged with context and do not modify state.
 
-The DarkOne Tools popup hierarchy is managed as one lifecycle protected by
-`try/finally`, ensuring every native popup object is disposed exactly once after
-selection, cancellation or failure. Current panel entries import the canonical
-shared helper directly; a validated local fallback remains for older saved
-entry text.
+The optional **TOOLS** button owns the DarkOne Tools popup locally in whichever
+control panel invokes it; it is the sole launcher, so cross-panel popup ownership
+and duplicate context-menu entry points are avoided. Its complete hierarchy is
+managed as one lifecycle protected by `try/finally`, ensuring every native popup
+object is disposed exactly once after selection, cancellation, partial
+construction or failure. Current panel entries import the canonical shared
+helper directly; a validated local fallback remains for older saved entry text.
 
 ## Principal migration changes
 

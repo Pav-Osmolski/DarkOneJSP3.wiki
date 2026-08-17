@@ -232,8 +232,10 @@ as the consolidated InfoStack child.
 7. Confirm that the display and waveform occupy the lower centre area.
 8. Confirm `DOJSP3.QuickSearch` loads the scripted Quick Search wrapper and resizes without overlapping the controls above.
 9. Confirm Waveform Minibar uses the component preferences documented above.
-10. Open the foobar2000 console and check for [DarkOneJSP3] errors.
-11. Export a working FCL for your own backup.
+10. Configure an optional **TOOLS** control-panel button with
+    `DarkOneJSP3/Tools/Menu` and confirm the popup opens beneath it.
+11. Open the foobar2000 console and check for [DarkOneJSP3] errors.
+12. Export a working FCL for your own backup.
 
 ## 6. Upgrading and hotfixes
 

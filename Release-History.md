@@ -1,5 +1,14 @@
 # Release History
 
+## v1.0.14 — TOOLS launcher and shared button appearance consolidation
+
+- Added the optional `DarkOneJSP3/Tools/Menu` command, normally labelled **TOOLS**. The popup is owned locally by the invoking left or right JScript control panel and opens beneath the clicked button.
+- Made TOOLS the sole DarkOne Tools launcher. Removed duplicate entries from both control-panel context menus and the centre Display context menu; control-panel right-click menus now retain only their panel-specific **Optional buttons**.
+- Moved shared **Button style**, **Button depth** and **Button roundness** controls into a top-level **Buttons** submenu immediately after **Appearance**, preserving saved property values and synchronising both control panels.
+- Renamed the five style choices without changing stored values: **Standard**, **Thick**, **Round**, **Round (Alt)** and **Round (Alt + Narrow)**.
+- Centralised style/depth normalisation and hardened native popup cleanup for partial construction failures in the optional, Display and DarkOne Tools menu paths.
+- Expanded static and runtime coverage for local ownership, sole-launcher rules, hierarchy/order, unique IDs, shared-setting batches, malformed saved values and cleanup. Advanced the left control panel to **3.0.29**, right control panel and Display to **3.0.34**, optional-button menu integration to **0.1.2** and the release validator to **0.10.10**.
+
 ## v1.0.13 — Second-pass hardening and source-history cleanup
 
 - Removed the obsolete notification-triggered `infostack-menu` popup fallback, so legacy/manual view-command payloads can no longer recreate the cross-panel popup-dismissal path fixed in v1.0.12. Button-opened popups remain locally owned and only selected `infostack-action:<id>` commands cross the bridge.
