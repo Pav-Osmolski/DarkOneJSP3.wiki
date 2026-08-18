@@ -1,5 +1,12 @@
 # Release History
 
+## v1.0.15 — Release validation and manifest streamlining
+
+- Reduced the layout manifest to durable release contracts rather than duplicating validator implementation details and test-presence flags.
+- Isolated manifest validation in a focused module, cached immutable source reads and removed dead code, duplicate import resolution and redundant wrapper-only parsing.
+- Batched JavaScript syntax validation through one Node process while retaining the complete behavioural regression suite and existing release safeguards.
+- Advanced the release validator to **0.10.12**.
+
 ## v1.0.14 — TOOLS launcher and shared button appearance consolidation
 
 - Added the optional `DarkOneJSP3/Tools/Menu` command, normally labelled **TOOLS**. The popup is owned locally by the invoking left or right JScript control panel and opens beneath the clicked button.
