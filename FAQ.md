@@ -10,7 +10,7 @@ DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup 
 
 ## Should I import the included FCL?
 
-The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains `DarkOneJSP3` with the scripted Queue Viewer and scripted Quick Search, plus `DarkOneJSP3 Native` with the native Queue Viewer and Quick Search Toolbar components.
+The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains one `DarkOneJSP3` layout using the scripted Queue Viewer and scripted Quick Search.
 
 ## Does an upgrade require a factory reset?
 
@@ -76,7 +76,7 @@ Automatic follows the effective shared Bottom area background. It is the default
 
 ## Which Queue Viewer should I use?
 
-Use the DarkOneJSP3 scripted Queue Viewer. It is the recommended implementation because its JScript Panel UI uses the always-running JSplitter root as a direct, writable queue bridge, providing fast enumeration plus remove, multi-remove, clear and reorder controls. The separate native Queue Viewer remains a supported alternative for users who prefer its native interface. The generic Enhanced Sample Library Queue Viewer stays read-only when used outside DarkOneJSP3 because the project bridge is not present.
+Use the DarkOneJSP3 scripted Queue Viewer. Its JScript Panel UI uses the always-running JSplitter root as a direct, writable queue bridge, providing fast enumeration plus remove, multi-remove, clear and reorder controls. The generic Enhanced Sample Library Queue Viewer stays read-only when used outside DarkOneJSP3 because the project bridge is not present.
 
 ## Why does Album Notes report an AllMusic HTTP 403?
 

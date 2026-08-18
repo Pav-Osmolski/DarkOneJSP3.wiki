@@ -8,8 +8,6 @@ Install these components before building or restoring the layout:
 - [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns)
 - [JScript Panel 3.8.5](https://hydrogenaudio.org/index.php/topic,110516.msg1067716.html#msg1067716)
 - [JSplitter 4.x, tested with 4.1.12](https://github.com/dima-lur/jsplitter/releases)
-- [Queue Viewer](https://marc2k3.github.io/component/queue-viewer/)
-- [Quick Search Toolbar](https://www.foobar2000.org/components/view/foo_quicksearch)
 - [Enhanced Spectrum Analyser](https://hydrogenaudio.org/index.php/topic,116014.msg1026710.html#msg1026710)
 - [Waveform Minibar (mod)](https://www.foobar2000.org/components/view/foo_wave_minibar_mod)
 
@@ -133,9 +131,8 @@ DarkOneJSP3\fcl\DarkOneJSP3.fcl
 ```
 
 Importing it is optional and is not the primary setup method. The bundled FCL
-contains two saved layouts: `DarkOneJSP3` uses the scripted Queue Viewer and
-scripted JScript Panel 3 Quick Search, while `DarkOneJSP3 Native` uses the
-native Queue Viewer and Quick Search Toolbar components.
+contains one saved layout, `DarkOneJSP3`, using the scripted Queue Viewer and
+scripted JScript Panel 3 Quick Search.
 
 FCL files contain component-instance metadata that can vary between
 installations. After import, verify the complete hierarchy, custom titles and
@@ -167,11 +164,6 @@ JSplitter to enumerate and modify the playback queue directly, while the
 JScript Panel supplies DarkOne styling, multi-selection, keyboard navigation,
 source-item commands and writable controls for remove, multi-remove, clear,
 move up/down and move to top/bottom.
-
-### Optional native Queue Viewer alternative
-
-The separate native Queue Viewer component remains supported as an
-interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
 
 ### Scripted Quick Search
 
@@ -223,8 +215,7 @@ as the consolidated InfoStack child.
 2. Confirm that all six InfoStack tabs can be selected.
 3. Confirm that Album Notes opens without a child-panel error.
 4. Confirm that `DOJSP3.Queue` is a JScript Panel 3 instance loading the
-   DarkOneJSP3 Queue Viewer wrapper, unless you deliberately chose the optional
-   native Queue Viewer alternative.
+   DarkOneJSP3 Queue Viewer wrapper.
 5. When the scripted viewer contains queue entries, confirm its right-click
    menu exposes remove and reorder commands.
 6. Confirm that both upper dividers (Black by default) and the lower dividers

@@ -59,6 +59,9 @@ The validator covers, among other things:
 - playlist rendering, scrolling and refresh-cadence safeguards;
 - Album Notes source, identity, cache and request-state behaviour;
 - documentation headings, links, current version and installation paths;
+- one-layout FCL metadata requiring the scripted queue and search panels;
+- rejection of obsolete external queue/search dependency and alternate-layout
+  references throughout distributed text, source and metadata files;
 - rejection of runtime bridge files, temporary files, backups, empty files and case collisions.
 
 ## Native menu and picker validation
@@ -113,7 +116,7 @@ Routine validation, hardening, hotfixes and tooling must not patch, regenerate o
 DarkOneJSP3/fcl/DarkOneJSP3.fcl
 ```
 
-The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot containing `DarkOneJSP3` with the scripted Queue Viewer and scripted Quick Search, plus `DarkOneJSP3 Native` with the native Queue Viewer and Quick Search Toolbar. FCL changes should be deliberate manual exports rather than validator or maintenance-tool output.
+The layout map is authoritative. The included FCL is an optional maintainer-exported convenience snapshot containing one `DarkOneJSP3` layout using the scripted Queue Viewer and scripted Quick Search. FCL changes should be deliberate manual exports rather than validator or maintenance-tool output.
 
 ## Contribution checklist
 

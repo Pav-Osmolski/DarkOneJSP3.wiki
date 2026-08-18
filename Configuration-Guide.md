@@ -53,8 +53,7 @@ Choices:
 Selecting **Custom colour** immediately reapplies the remembered custom value. Use **Set custom colour...** to edit that stored value with the native picker.
 
 Transparent / inherit parent reveals the InfoStack backing colour. Columns UI
-global background follows the active Columns UI background colour. The optional
-native Queue Viewer component does not use this JScript Panel menu.
+global background follows the active Columns UI background colour.
 
 ### Selection mode
 
@@ -908,12 +907,6 @@ allows a non-empty discovery scan to stop as soon as every queue position has
 been found. An empty queue still requires a complete fallback scan because
 JScript Panel 3 exposes no direct queue enumeration API.
 
-### Optional native Queue Viewer
-
-The separate native Queue Viewer component remains supported as an
-interchangeable `DOJSP3.Queue` child. Users who prefer its native interface may
-continue to use it with the same custom title.
-
 ## 9. Quick Search and waveform area
 
 ### Quick Search
@@ -981,8 +974,8 @@ choice.
 
 History, favourites, custom tags, Autosearch, autocomplete and **Search for
 same** are available from the same menu. Search for same entries are integrated
-with JS Playlist - Enhanced. A JScript Panel script cannot register the native
-global commands exposed by the original Quick Search Toolbar component.
+with JS Playlist - Enhanced. The scripted implementation keeps search behaviour
+and configuration within the DarkOneJSP3 panel.
 
 ### Waveform host
 

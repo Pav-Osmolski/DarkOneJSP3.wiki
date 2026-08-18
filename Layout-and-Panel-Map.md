@@ -54,11 +54,6 @@ implementation. Its JScript Panel UI talks to the always-running `DOJSP3.Root`
 through a versioned file-backed bridge; JSplitter owns authoritative queue
 enumeration and mutation.
 
-## Optional native Queue replacement
-
-The separate native Queue Viewer component remains supported as an
-interchangeable `DOJSP3.Queue` child for users who prefer its native interface.
-
 ## JSplitter loader and controller assignments
 
 ```text
@@ -111,8 +106,6 @@ intermediate panel geometry.
 - `DOJSP3.Queue` should load the DarkOneJSP3 Queue Viewer wrapper for the
   recommended editable queue implementation.
 - The generic standalone sample is intentionally read-only outside the project.
-- The optional native Queue Viewer may replace `DOJSP3.Queue` without changing
-  the custom title.
 - Do not duplicate a DOJSP3.* title elsewhere in the same layout hierarchy.
 
 ## Relationship to the original DarkOne2021 PSS layout
@@ -135,12 +128,11 @@ panels.
 ## FCL note
 
 This panel map is the authoritative setup reference. The full package also
-contains an optional maintainer-exported FCL in DarkOneJSP3\fcl with the
-default `DarkOneJSP3` scripted Queue Viewer + scripted Quick Search layout and the alternative
-`DarkOneJSP3 Native` layout using the native Queue Viewer and Quick Search Toolbar. Importing the FCL is not the recommended first method and
-it remains installation-specific. Project tooling and routine hotfixes do not
-patch or generate the FCL; it changes only through a deliberate maintainer
-export.
+contains an optional maintainer-exported FCL in DarkOneJSP3\fcl with one
+`DarkOneJSP3` layout using the scripted Queue Viewer and scripted Quick Search.
+Importing the FCL is not the recommended first method and it remains
+installation-specific. Project tooling and routine hotfixes do not patch or
+generate the FCL; it changes only through a deliberate maintainer export.
 
 ---
 

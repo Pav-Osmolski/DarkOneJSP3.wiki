@@ -7,7 +7,10 @@
 - Moved shared **Button style**, **Button depth** and **Button roundness** controls into a top-level **Buttons** submenu immediately after **Appearance**, preserving saved property values and synchronising both control panels.
 - Renamed the five style choices without changing stored values: **Standard**, **Thick**, **Round**, **Round (Alt)** and **Round (Alt + Narrow)**.
 - Centralised style/depth normalisation and hardened native popup cleanup for partial construction failures in the optional, Display and DarkOne Tools menu paths.
-- Expanded static and runtime coverage for local ownership, sole-launcher rules, hierarchy/order, unique IDs, shared-setting batches, malformed saved values and cleanup. Advanced the left control panel to **3.0.29**, right control panel and Display to **3.0.34**, optional-button menu integration to **0.1.2** and the release validator to **0.10.10**.
+- Consolidated the bundled FCL to one **DarkOneJSP3** layout using the scripted Queue Viewer and scripted JScript Panel 3 Quick Search panels.
+- Removed superseded external queue/search requirements and aligned the README, package guides, Wiki, manifest and validation policy with the integrated scripted implementations.
+- Added validation that rejects obsolete dependency, alternate-layout and component-reference drift throughout current distributed text, source and metadata files while preserving historical release and migration-reference material verbatim.
+- Expanded static and runtime coverage for local ownership, sole-launcher rules, hierarchy/order, unique IDs, shared-setting batches, malformed saved values and cleanup. Advanced the left control panel to **3.0.29**, right control panel and Display to **3.0.34**, optional-button menu integration to **0.1.2** and the release validator to **0.10.11**.
 
 ## v1.0.13 — Second-pass hardening and source-history cleanup
 
