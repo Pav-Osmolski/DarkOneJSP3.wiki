@@ -10,6 +10,20 @@ From the package or repository root containing both `DarkOneJSP3` and `user-comp
 python DarkOneJSP3/tools/validate_release.py .
 ```
 
+## Validator structure
+
+The Python checks are separated by responsibility:
+
+- `package_checks.py` handles package hygiene, metadata, namespaces and required paths;
+- `manifest_checks.py` validates the durable public layout contracts;
+- `documentation_checks.py` verifies current documentation, headings, links and menu coverage;
+- `source_contract_checks.py` protects runtime APIs, reset ownership and feature invariants;
+- `performance_checks.py` contains rendering, allocation and hot-path safeguards;
+- `static_checks.py` is the small orchestrator for those focused modules; and
+- `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
+
+Behavioural JavaScript tests are grouped by subsystem under `validation/js`. A shared harness executes every registered suite in its own VM context with a named failure and bounded timeout. Syntax and behavioural validation therefore require only two Node processes while preserving isolation between tests.
+
 ## What the validator checks
 
 The validator covers, among other things:
@@ -17,11 +31,12 @@ The validator covers, among other things:
 - required package, documentation, controller, wrapper, sample and bitmap files;
 - build metadata, durable layout-manifest contracts and version agreement;
 - exact custom titles and layout-manifest source resolution;
-- local `@import` resolution plus batched JavaScript syntax and combined preprocessor execution-order checks;
+- local `@import` resolution, batched JavaScript syntax, combined preprocessor
+  execution-order checks and one isolated behavioural-suite harness;
 - JSP3 3.8.5 host/API guards rejecting legacy or cross-host calls such as `fb.GetQueryItems()`, JSplitter/SMP-only `plman.PlaylistItemCount()`, JSP3 `FillSolidRect()` use and invalid `on_fonts_changed()` callbacks;
 - native JSP3 wrapper usage without unreliable JavaScript `typeof == function` gates for `Dispose()`, `Find()` or `GetItem()`, plus explicit disposal opportunities for temporary playlist handle lists;
 - JS Playlist/Smooth native image replacement and unload cleanup so repeatedly generated `IJSImage` resources do not accumulate across font, colour or resize changes;
-- Python maintenance-tool compilation;
+- in-process Python maintenance-tool compilation;
 - standalone enhanced-sample staging without the DarkOneJSP3 directory;
 - current and legacy reset protocol behaviour and malformed-scope rejection;
 - isolated JScript Panel and JSplitter reset propagation through the command bridge;

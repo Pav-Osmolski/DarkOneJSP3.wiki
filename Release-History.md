@@ -3,9 +3,10 @@
 ## v1.0.15 — Release validation and manifest streamlining
 
 - Reduced the layout manifest to durable release contracts rather than duplicating validator implementation details and test-presence flags.
-- Isolated manifest validation in a focused module, cached immutable source reads and removed dead code, duplicate import resolution and redundant wrapper-only parsing.
-- Batched JavaScript syntax validation through one Node process while retaining the complete behavioural regression suite and existing release safeguards.
-- Advanced the release validator to **0.10.12**.
+- Split static validation into focused package, manifest, documentation, source-contract and performance modules behind a small orchestrator, with immutable source reads cached across them.
+- Extracted all 31 behavioural JavaScript suites into five grouped modules and a shared harness providing isolated VM contexts, named failures and bounded timeouts.
+- Reduced validation to two Node processes by batching syntax and behavioural execution separately. Removed dead code, duplicate import resolution, redundant wrapper-only parsing and nine Python compilation subprocesses while retaining the complete regression suite and release safeguards.
+- Advanced the release validator to **0.10.13**.
 
 ## v1.0.14 — TOOLS launcher and shared button appearance consolidation
 
