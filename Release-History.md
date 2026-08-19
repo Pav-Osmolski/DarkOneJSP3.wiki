@@ -1,5 +1,12 @@
 # Release History
 
+## v1.0.16 — TOOLS Startup and Utilities consolidation
+
+- Moved **Startup** from both InfoStack menu surfaces into **TOOLS**, immediately below **High-DPI / scaling**. `DOJSP3.Root` remains the sole property owner and now exchanges dedicated menu state and selected actions through the established view-command bridge.
+- Preserved the InfoStack startup-readiness handshake while removing obsolete Startup configuration state, menu construction and relay code from InfoStack.
+- Added a bottom-positioned **Utilities** submenu containing renderer status, the three folder shortcuts, panel properties, script configuration and panel reload commands.
+- Advanced Control Left to **3.0.30**, Control Right to **3.0.35**, InfoStack to **0.6.32**, the root startup controller to **0.7.38**, DarkOne Tools, the InfoStack bridge helper and the view bridge to **0.2.0**, and the release validator to **0.10.14**.
+
 ## v1.0.15 — Release validation and manifest streamlining
 
 - Reduced the layout manifest to durable release contracts rather than duplicating validator implementation details and test-presence flags.

@@ -50,7 +50,9 @@ After restarting foobar2000:
 5. Confirm `DOJSP3.QuickSearch` is a JScript Panel 3 instance loading `DarkOneJSP3 - Quick Search.txt`.
 6. Confirm the display, waveform, dividers and bottom controls align.
 7. Configure an optional **TOOLS** button with `DarkOneJSP3/Tools/Menu` and
-   confirm the DarkOne Tools popup opens beneath the clicked button.
+   confirm the DarkOne Tools popup opens beneath the clicked button. Verify that
+   **Startup** appears below **High-DPI / scaling** and **Utilities** is the last
+   top-level item.
 8. Open **View → Console** and check for JavaScript or `[DarkOneJSP3]` errors.
 9. Export a fresh local FCL once the setup is confirmed.
 

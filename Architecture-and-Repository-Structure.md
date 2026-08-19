@@ -96,8 +96,11 @@ control panel invokes it; it is the sole launcher, so cross-panel popup ownershi
 and duplicate context-menu entry points are avoided. Its complete hierarchy is
 managed as one lifecycle protected by `try/finally`, ensuring every native popup
 object is disposed exactly once after selection, cancellation, partial
-construction or failure. Current panel entries import the canonical shared
-helper directly; a validated local fallback remains for older saved entry text.
+construction or failure. Startup is presented there through a dedicated bridge:
+the root JSplitter publishes its authoritative state and receives only the
+selected set, preview or restore action. Current panel entries import the
+canonical shared helper directly; a validated local fallback remains for older
+saved entry text.
 
 ## Principal migration changes
 
@@ -158,6 +161,11 @@ user-components-x64/
 The standalone sample implementations and their reusable runtime utilities live inside the JScript Panel component tree. DarkOneJSP3 adds layout coordination, InfoStack integration, project-specific controls and coordinated factory resets on top of the same samples.
 
 The optional INFOSTACK button keeps popup ownership inside its invoking JScript Panel. InfoStack publishes a lightweight runtime-only menu-state snapshot under `js_data`, and the control panel sends only the selected menu action through the established view-command bridge after the popup closes.
+
+Startup configuration is independent of that InfoStack snapshot. `DOJSP3.Root`
+publishes a dedicated runtime-only state file for TOOLS and remains the sole
+owner of the transition and timing properties. InfoStack retains only its
+startup-readiness handshake.
 
 ## Further reading
 

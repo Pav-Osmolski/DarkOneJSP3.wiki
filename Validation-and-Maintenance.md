@@ -65,6 +65,9 @@ The validator covers, among other things:
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - InfoStack optional-button local popup ownership, state snapshot and selected-action bridge behaviour;
+- removal of Startup from both InfoStack menu surfaces, dedicated root-owned
+  Startup state/action transport, TOOLS menu ordering and bottom-positioned
+  Utilities grouping;
 - TOOLS sole-launcher enforcement: control-panel context menus retain only
   panel-specific Optional buttons and the Display context menu retains only its
   Display settings;
