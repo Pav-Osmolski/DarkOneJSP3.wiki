@@ -1,5 +1,17 @@
 # Release History
 
+## v1.0.18 — Third main layout and bottom-area appearance
+
+- Expanded the optional **LAYOUT** button to cycle through three persistent main views: `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist` and the new `InfoStack | Playlist` layout.
+- Added **TOOLS > Appearance > Bottom area depth** with **Flat** and **Soft** choices. Soft paints an in-place four-row edge—`#000000`, `#0F0F0F`, then two rows derived 20% brighter from the selected background—without moving or resizing the panels.
+- Added the optional **Background linear gradient**, which begins with the selected Bottom area background and ends 30% less bright across the three bottom columns. Nested JScript and JSplitter surfaces share the owning column's gradient coordinates so the effect remains continuous.
+- Added the default-on **Bottom side dividers** toggle. Disabling it hides both lower divider strips while preserving their selected colour for later restoration.
+- Kept depth, gradient and divider visibility independent: Flat/Soft works with either a solid or gradient background, and hiding the lower dividers does not alter their colour or the upper Album Art/Spectrum dividers.
+- Added safe migration for persistent v1–v3 bottom-area state and retained the visible highlight for existing gradient-enabled configurations by mapping them to Soft depth.
+- Restricted short-lived coordinated commits to the current v4 protocol and removed obsolete commit parsing and argument-count overloads. Stale or mixed-version transient commits are discarded and recover through the canonical state fallback.
+- Expanded static and runtime regression coverage for three-mode layout geometry, gradient derivation and continuity, exact Soft-edge painting, menu state, persistence, reset behaviour, durable state migration, current commit round-tripping and rejection of obsolete transient commits.
+- Advanced Control Left to **3.0.31**, Control Right to **3.0.36**, Display to **3.0.35**, Main Columns to **0.7.39**, colour helpers to **0.1.6**, JSplitter protocols to **0.2.6**, DarkOne Tools to **0.2.3**, sample reset bridge to **0.1.3**, bottom-area appearance to **0.2.19** and the release validator to **0.10.20**.
+
 ## v1.0.17 — Enhanced Spectrum Analyser reference preferences
 
 - Added the maintainer's complete **Enhanced Spectrum Analyser** reference setup to both installation guides, including the Peak gradient, RMS and Peak Max behaviour, background, overlay, tilt, refresh, FFT and averaging values.

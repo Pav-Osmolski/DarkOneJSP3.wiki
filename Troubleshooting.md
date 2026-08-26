@@ -189,6 +189,25 @@ The supported implementation resolves the whole composite bottom area to `#18181
 
 Both lower divider strips are painted by the Bottom Controls JSplitter, not by the JScript panels. Confirm JSplitter 05 loads the supplied Bottom Controls loader and controller, and confirm the shared state file timestamp changes when the menu selection changes.
 
+If the selected colour is retained but neither strip is visible, enable
+**TOOLS > Appearance > Bottom side dividers**. That toggle hides both strips
+without discarding their colour.
+
+### Bottom-area gradient restarts inside a panel
+
+Install one complete current package and restart foobar2000. The control panels,
+Display and nested Bottom Controls/Display-Waveform hosts must all use the same
+bottom-area state protocol so child surfaces sample the owning column's gradient
+coordinates rather than beginning a second gradient.
+
+### Soft bottom-area depth is missing or changes panel height
+
+Select **TOOLS > Appearance > Bottom area depth > Soft**. The current Soft edge
+is painted inside the existing surface as four rows—black, `#0F0F0F`, then two
+rows 20% brighter than the selected background—and must not alter panel size.
+Mixed controller versions can produce missing or inconsistent edges; replace
+the complete package together if that occurs.
+
 ### Display/Waveform Host background does not follow the bottom area
 
 Right-click the narrow host/spacer and select **Host background → Automatic — Bottom area background**. Fixed Host background choices deliberately ignore later shared bottom-background changes. Automatic is the default for new configurations and appearance resets.

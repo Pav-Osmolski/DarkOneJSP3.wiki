@@ -46,6 +46,12 @@ JS Playlist caches selection and playback state and reuses visible rows, control
 
 **Bottom area side divider colour** controls both lower vertical divider strips. Live background/divider changes are coordinated across the separate JSP3 and JSplitter hosts so the visible surfaces switch together. The scripted Quick Search uses its own configurable normal/error background and frame settings.
 
+**Bottom area depth** can be Flat or Soft. Soft paints a four-row in-place top
+edge without changing panel geometry. **Background linear gradient** optionally
+darkens the selected background by 30% from top to bottom, using continuous
+coordinates across nested surfaces. **Bottom side dividers** independently shows
+or hides both lower strips while retaining their selected colour.
+
 ## How do Custom colour and Set custom colour... work?
 
 **Custom colour** is a normal mode choice and immediately reapplies the last

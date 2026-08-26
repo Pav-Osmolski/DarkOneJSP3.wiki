@@ -167,8 +167,9 @@ limited to ten characters so they remain within the intended button area.
 
 DarkOneJSP3 internal view commands:
 
-- **LAYOUT** — `DarkOneJSP3/Layout/Toggle` toggles the upper area between
-  `InfoStack | ArtSpectrum | Playlist` and `ArtSpectrum | Playlist`.
+- **LAYOUT** — `DarkOneJSP3/Layout/Toggle` cycles the upper area through
+  `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist` and
+  `InfoStack | Playlist`. The selected layout persists.
 - **SPECTRUM** — `DarkOneJSP3/Visualiser/Toggle` shows or hides
   `DOJSP3.Spectrum`; Album Art receives the complete ArtSpectrum host when it
   is hidden.
@@ -184,8 +185,9 @@ DarkOneJSP3 internal view commands:
 
 These commands are entered through **Edit buttons**. Command style can be left
 at `0`; DarkOneJSP3 detects and caches them as internal style `4` commands.
-The two view states persist and Behaviour reset restores the standard layout
-with Spectrum visible. Appearance reset restores the InfoStack tab strip.
+The selected layout and Spectrum state persist. Behaviour reset restores the
+standard three-part layout with Spectrum visible. Appearance reset restores the
+InfoStack tab strip.
 
 ### Button appearance
 
@@ -292,6 +294,41 @@ Transparent / inherit parent resolves uniformly to DarkOne dark grey (`#181818`,
 
 This setting controls both lower vertical divider strips together. Transparent leaves the selected bottom-area background visible in their place. Quick Search has independent frame and normal/error background settings and is not affected by this divider-colour setting.
 
+#### Bottom area depth
+
+- Flat (default)
+- Soft
+
+Flat paints no top depth edge. Soft paints four rows at the top of the existing
+surface: the first is black (`#000000`), the second is `#0F0F0F`, and the third
+and fourth are derived 20% brighter from the selected Bottom area background,
+with RGB channels clamped at 255. All four rows are painted inside the panel, so
+positions and heights do not change. Depth is independent of the gradient: Soft
+remains visible with either a solid or gradient background.
+
+#### Background linear gradient
+
+- Disabled (default)
+- Enabled
+
+When enabled, the three bottom columns paint the selected Bottom area background
+from its chosen colour at the top to a colour 30% less bright at the bottom.
+Nested JScript and JSplitter surfaces sample the same full-height gradient
+coordinates instead of restarting the gradient within their own bounds, keeping
+the complete bottom area visually continuous. The effect does not alter Bottom
+area depth, the Bottom area side divider colour or Quick Search's independent
+frame and background settings.
+
+#### Bottom side dividers
+
+- Enabled (default)
+- Disabled
+
+This toggle appears after a separator beneath **Background linear gradient**.
+When disabled, both lower vertical divider strips are hidden while their selected
+colour remains saved. Re-enabling the toggle restores both strips with that same
+colour. It does not affect the upper Album Art/Spectrum dividers.
+
 For both menus, selecting **Custom colour** immediately reapplies the remembered custom value. **Set custom colour...** opens the native Windows colour picker and, when a different colour is accepted, stores it and selects Custom. Cancelling the picker, leaving it unchanged, or encountering a native picker failure is non-destructive.
 
 The shared properties are:
@@ -299,8 +336,11 @@ The shared properties are:
 ```text
 DARKONEJSP3.BOTTOM.BACKGROUND.MODE
 DARKONEJSP3.BOTTOM.BACKGROUND.CUSTOM.COLOUR
+DARKONEJSP3.BOTTOM.BACKGROUND.LINEAR.GRADIENT
 DARKONEJSP3.BOTTOM.DIVIDER.MODE
 DARKONEJSP3.BOTTOM.DIVIDER.CUSTOM.COLOUR
+DARKONEJSP3.BOTTOM.SIDE.DIVIDERS
+DARKONEJSP3.BOTTOM.DEPTH
 ```
 
 JScript Panel and JSplitter keep separate notification domains. DarkOneJSP3 mirrors this state through:
@@ -1284,10 +1324,6 @@ Display
   DARKONEJSP3.DISPLAY.ACCENT.CUSTOM.COLOUR
 
 Control appearance
-  DARKONEJSP3.BOTTOM.BACKGROUND.MODE
-  DARKONEJSP3.BOTTOM.BACKGROUND.CUSTOM.COLOUR
-  DARKONEJSP3.BOTTOM.DIVIDER.MODE
-  DARKONEJSP3.BOTTOM.DIVIDER.CUSTOM.COLOUR
   DARKONEJSP3.VOLUME.DRAG.REFRESH.MODE
   DARKONEJSP3.BUTTON.ROUNDNESS
   Buttons appearance preset
@@ -1296,6 +1332,19 @@ Control appearance
   DARKONEJSP3.BUTTON.HITBOX.SCALE
   DARKONEJSP3.ICON.SCALE
   DARKONEJSP3.DISPLAY.FONT.SCALE
+
+Main view modes
+  DARKONEJSP3.MAIN.LAYOUT.MODE
+  DARKONEJSP3.ARTSPECTRUM.LAYOUT.MODE
+
+Bottom area appearance
+  DARKONEJSP3.BOTTOM.BACKGROUND.MODE
+  DARKONEJSP3.BOTTOM.BACKGROUND.CUSTOM.COLOUR
+  DARKONEJSP3.BOTTOM.BACKGROUND.LINEAR.GRADIENT
+  DARKONEJSP3.BOTTOM.DIVIDER.MODE
+  DARKONEJSP3.BOTTOM.DIVIDER.CUSTOM.COLOUR
+  DARKONEJSP3.BOTTOM.SIDE.DIVIDERS
+  DARKONEJSP3.BOTTOM.DEPTH
 
 Album Art/Spectrum side dividers
   DARKONEJSP3.ART.SPECTRUM.DIVIDER.MODE

@@ -44,18 +44,28 @@ The validator covers, among other things:
 - the complete six-mode bottom-background matrix across both component hosts;
 - transparent inherited-background resolution and Display cache consistency;
 - coordinated Bottom-area commits with a 25 ms command-marker check, shared 50 ms apply target, 100 ms canonical-state fallback and 500 ms reset-command cadence under one cross-host polling owner;
-- divider-only update efficiency and single-application repaint behaviour;
+- gradient state migration, exact 30% brightness derivation, continuous nested
+  coordinates and cross-host persistence/reset behaviour;
+- strict current-version transient commits, obsolete-commit rejection and
+  canonical-state recovery without legacy argument-count overloads;
+- independent Flat/Soft depth state and the exact in-place four-row
+  `#000000` / `#0F0F0F` / two-row 20%-brighter painting contract;
+- default-on lower-divider visibility, saved-colour retention, divider-only
+  update efficiency and single-application repaint behaviour;
 - end-to-end execution of the real DarkOne Tools popup through the optional
   `DarkOneJSP3/Tools/Menu` button command, including top-level order,
   descriptive button-style labels, unique IDs, shared style/depth/roundness
-  propagation, malformed-property defaults and both bottom-area Custom commands;
+  propagation, malformed-property defaults, both bottom-area Custom commands,
+  Bottom area depth, Background linear gradient and Bottom side dividers;
 - signed native picker arguments, finite 32-bit return validation, selected-colour persistence, cancellation and failure preservation;
 - contextual picker diagnostics and exactly-once disposal of every generated
   popup object through success, cancellation, partial construction and failure
   paths;
 - runtime write failures, retries, migration and command acknowledgement;
 - Album Art wheel debounce, lazy blur generation, cancellation and bitmap disposal;
-- persistent LAYOUT/SPECTRUM view commands, standard/alternate divider rules, synchronous transition ordering and Album Art square-sizing geometry;
+- persistent LAYOUT/SPECTRUM view commands, three-mode layout cycling and
+  divider rules, synchronous transition ordering, InfoStack/Playlist geometry
+  and Album Art square-sizing geometry;
 - stale/malformed view-command acknowledgement and runtime-file package hygiene;
 - JS Playlist selection/playback caching, visible-row reuse, cached column geometry and native-call-free row painting;
 - JS Playlist fractional viewport-culling coverage so free/smooth scrolling always loads every row intersecting the visible panel without changing full-row scrollbar semantics;
