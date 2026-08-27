@@ -1085,9 +1085,10 @@ refreshing generated results.
 - Normal/Error foreground colours: Default or Custom
 - Normal background: Transparent / inherit parent, Black, DarkOne grey,
   DarkOne dark grey, Columns UI global background or Custom
+- Border: Default or Custom colour
 - Error background: existing dark-red Default plus the same shared background
   palette
-- Frame: None, Grey or Sunken
+- Frame: None, Enabled (2 px) or Sunken
 
 Automatic height uses all available lower-left space. Fixed 1-line and 2-line
 modes are preferred sizes that shrink safely when the foobar2000 window is too
@@ -1102,6 +1103,14 @@ custom-path setting.
 shared Bottom area background, including live preset, Columns UI and Custom
 changes. Error background retains its dedicated dark-red Default as a separate
 choice.
+
+The Border colour applies when Frame is Enabled or Sunken. Default preserves
+the original grey Enabled and two-tone Sunken shades. Custom uses the chosen
+colour for both pixels of the Enabled frame and derives the darker inner Sunken
+shade from the same colour. Enabled uses integer-aligned filled strips for a
+clean two-pixel edge; Sunken paints exact one-pixel outer and inner rings. Frame
+None is genuinely borderless. All three styles paint inside the same panel
+rectangle and keep its content geometry unchanged.
 
 History, favourites, custom tags, Autosearch, autocomplete and **Search for
 same** are available from the same menu. Search for same entries are integrated

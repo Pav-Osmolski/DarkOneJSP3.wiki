@@ -248,7 +248,9 @@ as the consolidated InfoStack child.
 6. Confirm that both upper dividers (Black by default) and the lower dividers
    align.
 7. Confirm that the display and waveform occupy the lower centre area.
-8. Confirm `DOJSP3.QuickSearch` loads the scripted Quick Search wrapper and resizes without overlapping the controls above.
+8. Confirm `DOJSP3.QuickSearch` loads the scripted Quick Search wrapper, resizes
+   without overlapping the controls above and offers None, Enabled and Sunken
+   under **Appearance > Frame**.
 9. Confirm Enhanced Spectrum Analyser uses the component preferences documented
    above.
 10. Confirm Waveform Minibar uses the component preferences documented above.

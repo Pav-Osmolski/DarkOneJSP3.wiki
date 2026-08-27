@@ -1,5 +1,16 @@
 # Release History
 
+## v1.0.20 — Configurable Quick Search border colour
+
+- Added **Appearance > Colours > Border** to the scripted Quick Search, with Default and Custom choices plus the native colour picker.
+- Replaced the three flat Frame commands with a dedicated **None**, **Enabled** and **Sunken** submenu.
+- Removed the compulsory parent-JSplitter grey frame and expanded the Quick Search child into the existing complete slot. Frame None is now genuinely borderless, while permanent two-pixel content insets keep the icon, text and status badge in the same positions for every frame choice.
+- Enabled paints an exact two-pixel in-place ring using the selected Border colour. Sunken uses the selected outer colour and a darker derived inner shade.
+- Preserved the former Enabled and Sunken shades in Default mode. Custom mode applies the chosen colour to Enabled and derives the darker Sunken inner shade from it.
+- Replaced centred outline strokes with integer-aligned filled edge strips, avoiding antialiasing and overlapping corner pixels.
+- Included the setting in persistent properties and appearance/complete resets, with coordinate-level regression coverage for borderless painting, exact Enabled/Sunken edges and corners, default compatibility, custom-colour persistence, unchanged content geometry and removal of the parent-owned frame.
+- Advanced Quick Search to **0.1.20** and the release validator to **0.10.26**.
+
 ## v1.0.19 — Queue-aware skip-to-track playback
 
 - Added **Skip to this track** to the scripted Queue Viewer context menu and made it the default double-click action inside DarkOneJSP3.

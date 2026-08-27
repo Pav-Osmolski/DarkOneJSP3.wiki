@@ -86,7 +86,7 @@ The validator covers, among other things:
   playlist-source snapshot preservation, transactional rollback success/failure
   and authoritative partial state publication, plus standalone fallback scan
   budgets, source-focus double-click and read-only behaviour;
-- scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
+- scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - one seven-field Bottom Controls paint snapshot, reusable JScript gradient
   brushes and cached/coalesced JSplitter gradient rows with geometry-aware

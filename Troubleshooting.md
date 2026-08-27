@@ -372,6 +372,15 @@ Reload both `DOJSP3.QuickSearch` and `DOJSP3.Controls`, then use the current
 Automatic, 1-line or 2-line height modes. The JSplitter parent caps fixed modes
 before they can overlap the controls above.
 
+### Frame None still shows a grey border
+
+Confirm `DOJSP3.QuickSearch` loads the current supplied wrapper and that
+`DOJSP3.Controls` uses the matching Bottom Controls controller. The current
+layout gives Quick Search its complete existing slot and does not paint a
+second parent-owned frame. Right-click Quick Search and select **Appearance >
+Frame > None**. Enabled should instead produce an exact two-pixel border, while
+Sunken uses separate one-pixel outer and inner shades.
+
 ### Custom PNG is unavailable
 
 Place a valid transparent PNG at
