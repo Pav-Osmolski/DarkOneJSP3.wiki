@@ -24,7 +24,8 @@ JSplitter controllers locate child panels by exact `DOJSP3.*` Columns UI custom 
 
 JScript Panel 3 and JSplitter use separate notification domains. Same-component notifications are used where possible, but they cannot be relied upon to cross between the two hosts.
 
-The shared bottom-area appearance therefore uses a canonical state file plus a short-lived coordinated commit marker:
+The shared bottom-area appearance therefore uses a revisioned canonical state
+file plus a short-lived coordinated commit marker:
 
 ```text
 js_data\darkonejsp3.bottom-area-state.txt
@@ -33,10 +34,17 @@ js_data\darkonejsp3.bottom-area-command.txt
 
 - The three bottom JScript panels read the canonical state once during initialisation.
 - Live changes are staged against one shared apply timestamp so JSP3 and JSplitter surfaces repaint together.
-- Bottom Controls is the sole cross-host polling owner: it checks for an active commit marker every 25 ms and retains the 100 ms canonical state check as the startup/recovery path.
+- Bottom Controls is the sole cross-host polling owner. One ordered scheduler
+  checks active commits every 25 ms, Quick Search and View commands every 100 ms,
+  and canonical state plus reset commands every 500 ms.
 - It relays the same coordinated commit to Display/Waveform inside the JSplitter domain.
 - `DOJSP3.DisplayStack` opts the native `DOJSP3.Waveform` child into JSplitter pseudo-transparency so Waveform Minibar can reveal the resolved host backing.
 - Rapid successive selections supersede older pending commits instead of flashing intermediate colours.
+- The current v5 state revision identifies its originating commit. If a
+  canonical write fails, the applied appearance is retained, bounded retries
+  repair the file, and only a provably newer revision may supersede it.
+- Persistent v1 state from the previous public release migrates directly to v5. The former
+  source-tree state file is removed after successful canonical persistence.
 
 Coordinated factory reset uses a second short-lived bridge:
 
@@ -44,7 +52,11 @@ Coordinated factory reset uses a second short-lived bridge:
 js_data\darkonejsp3.reset-command.txt
 ```
 
-The Bottom Controls host checks reset commands every 500 ms, validates each command ID and age, rebroadcasts the reset within the JSplitter domain, then removes or clears the processed file. Runtime bridge files are user state and are excluded from release archives.
+The Bottom Controls host checks reset commands every 500 ms, validates each
+command ID and age, rebroadcasts the reset within the JSplitter domain, then
+removes the processed file. Reset peers apply defaults locally and only the
+initiator publishes the coordinated bottom-area commit. Runtime bridge files
+are user state and are excluded from release archives.
 
 ## Playback Queue bridge
 
@@ -63,14 +75,21 @@ scanning every playlist row. The state advertises whether mutation is writable
 and which operations are supported.
 
 The JScript Panel writes generation-bound commands for remove, multi-remove,
-clear and reorder operations. `DOJSP3.Root` validates the active session and
-queue generation before applying them through JSplitter, then republishes the
-authoritative queue and acknowledges the command. Stale commands are rejected
-rather than applied to a changed queue. Duplicate occurrences are addressed by
-queue position. Before a reorder flushes the native playback queue, the bridge
+clear, reorder and skip operations. `DOJSP3.Root` validates the active session
+and queue generation before applying them through JSplitter, then republishes
+the authoritative queue and acknowledges the command. Stale commands are
+rejected rather than applied to a changed queue. Duplicate occurrences are
+addressed by queue position.
+
+Queue-aware skip removes only entries before the chosen position and invokes
+foobar2000's normal Next action, which consumes the target while preserving the
+remaining tail. Before any destructive reconstruction or skip, the bridge
 snapshots each entry's playlist source coordinates and handle. Playlist-backed
-entries are rebuilt with their source association intact, while entries whose
-original playlist source has disappeared are restored safely by handle.
+entries retain their source association, while entries whose original playlist
+source has disappeared remain recoverable by handle. If an operation fails,
+the bridge attempts a transactional rollback to the original queue and always
+publishes the authoritative final state—even if the host also rejects rollback
+and leaves a partial queue.
 
 The generic Enhanced Sample Library Queue Viewer does not depend on these files.
 Outside DarkOneJSP3 it remains read-only and uses its bounded
@@ -123,6 +142,9 @@ The rendering model reduces recurring native calls, temporary object allocation 
 - Dot Matrix values draw directly from cached Direct2D sprite sheets rather than rebuilding composite bitmaps whenever time, bitrate or track number changes.
 - InfoStack caches visible tabs, labels, rectangles and resolved colours until configuration or layout invalidates the model.
 - The scripted Queue Viewer enumerates and mutates the queue through the direct JSplitter bridge; the standalone sample retains bounded incremental scanning, early completion for non-empty queues and constant-time visible selection lookup.
+- Bottom Controls snapshots its seven appearance properties once per paint;
+  JScript gradient brushes and coalesced JSplitter gradient rows are reused until
+  colour or geometry changes.
 - Album Art creates blurred artwork only when a blur-using layout actually requests it and safely cancels or disposes pending resources.
 
 Shared Display calls are validated against the methods actually exported by `Object_DisplaySystem.js`, preventing stale compatibility calls from surviving refactors.

@@ -165,7 +165,11 @@ not open the picker; it immediately reapplies the remembered custom value. Use
 
 ### Bottom area colour changes only one panel or do not survive restart
 
-Install one complete current package and restart foobar2000. Live Bottom-area colour changes should now remain on the old colour very briefly and then switch together across the participating JSP3 and JSplitter surfaces. The coordination target is approximately 50 ms; the 100 ms canonical state path remains only as the startup/recovery fallback.
+Install one complete current package and restart foobar2000. Live Bottom-area
+colour changes should now remain on the old colour very briefly and then switch
+together across the participating JSP3 and JSplitter surfaces. The coordination
+target is approximately 50 ms; canonical state is checked every 500 ms as the
+startup/recovery fallback.
 
 Check that the canonical state file changes when a colour is selected:
 
@@ -179,7 +183,11 @@ During a live change, DarkOneJSP3 may also create the short-lived coordination m
 js_data\darkonejsp3.bottom-area-command.txt
 ```
 
-Do not edit it manually. Check the console for `[DarkOneJSP3] Unable to write...` messages, which include the attempted path and indicate a permission, read-only-directory or security-software problem.
+Do not edit it manually. Check the console for `[DarkOneJSP3] Unable to write...`
+messages, which include the attempted path and indicate a permission,
+read-only-directory or security-software problem. The sender makes up to eight
+bounded retries, while Bottom Controls retains the applied revision and repairs
+stale canonical state after a bounded deadline.
 
 ### Bottom area looks mixed when Transparent / inherit parent is selected
 
@@ -312,8 +320,8 @@ and load the DarkOneJSP3 wrapper rather than the generic sample entry:
 
 The DarkOneJSP3 wrapper enables queue mutation only after it has received a
 writable state from `DOJSP3.Root`. Right-click a queue entry and check for
-**Remove item from queue**, **Move up/down**, **Move to top/bottom**
-and **Clear playback queue**.
+**Skip to this track**, **Remove item from queue**, **Move up/down**,
+**Move to top/bottom** and **Clear playback queue**.
 
 If those commands are absent, confirm that the panel is loading the project
 wrapper rather than the generic `samples\Queue Viewer.txt` entry. The generic
@@ -324,6 +332,24 @@ changed before JSplitter consumed the command. The bridge intentionally rejects
 stale generations rather than applying an operation to the wrong queue. The
 viewer refreshes the authoritative state automatically; retry the command after
 that refresh.
+
+If a reorder fails after the native queue was flushed, the bridge first attempts
+to restore the captured original queue. The console distinguishes an initial
+rebuild failure from a rollback failure. In either case the viewer receives the
+actual final queue state; restart foobar2000 only if the component itself remains
+unable to accept queue additions.
+
+### Double-clicking a queued track clears the playback queue
+
+Confirm the panel loads the current DarkOneJSP3 Queue Viewer wrapper. In the
+project wrapper, double-click and **Skip to this track** remove only preceding
+queue entries, consume the chosen track through foobar2000's normal Next action
+and preserve every later entry.
+
+**Play source item now** is intentionally different: it launches the source
+playlist item directly and may clear the playback queue. The generic standalone
+Queue Viewer also remains read-only and retains source-focus on double-click
+because it has no project bridge.
 
 ### Queue Viewer reports jsp3EnhancedHandleSampleReset is undefined
 
@@ -543,7 +569,12 @@ inside panel** remains the non-cropping default.
 
 The reset writes explicit per-panel defaults before reloading each participating panel. It covers DarkOneJSP3-managed properties; unrelated upstream sample customisation is intentionally preserved.
 
-Cross-host reset uses `js_data\darkonejsp3.reset-command.txt`. The Bottom Controls host checks it every 500 ms, rebroadcasts the reset within JSplitter and removes or clears the processed command. Confirm the file can be written and that JSplitter 05 loads the supplied controller. Check the console for reset-command write warnings.
+Cross-host reset uses `js_data\darkonejsp3.reset-command.txt`. The Bottom
+Controls host checks it every 500 ms, rebroadcasts the reset within JSplitter and
+removes the processed command. Reset peers apply defaults locally and only the
+initiator publishes the coordinated bottom-area commit. Confirm the file can be
+written and that JSplitter 05 loads the supplied controller. Check the console
+for reset-command write warnings.
 
 ### Album Notes settings do not fully reset
 

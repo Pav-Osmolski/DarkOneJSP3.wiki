@@ -2,7 +2,7 @@
 ![foobar2000](https://img.shields.io/badge/foobar2000-v2.x-1f6feb?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-64--bit-555555?style=flat-square)
 ![JScript Panel 3](https://img.shields.io/badge/JScript%20Panel%203-3.8.5-8a2be2?style=flat-square)
-![JSplitter](https://img.shields.io/badge/JSplitter-4.1.12-7b68ee?style=flat-square)
+![JSplitter](https://img.shields.io/badge/JSplitter-4.1.14-7b68ee?style=flat-square)
 
 <p align="center">
   <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-social.jpg" alt="DarkOneJSP3">
@@ -32,7 +32,8 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
 - Improved playlist scrolling, playlist-manager filtering and queue handling.
 - Configurable playlist refresh cadence with custom overrides.
-- Scripted Queue Viewer with direct JSplitter queue enumeration and writable remove, multi-remove, clear and reorder controls.
+- Scripted Queue Viewer with direct JSplitter queue enumeration, writable queue
+  controls and queue-preserving double-click skip.
 - Scripted Quick Search with library/playlist scopes, persistent result modes, responsive sizing, history/favourites and protected Standard results playlists.
 - Persistent LAYOUT control cycling through three main views, plus a SPECTRUM
   toggle with responsive square Album Art handling.
@@ -51,7 +52,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 ## Supported environment
 
-This Wiki documents the current stable DarkOneJSP3 feature set and is tested with **JScript Panel 3.8.5** and **JSplitter 4.1.12**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package. Version-by-version changes are kept separately in [Release History](Release-History).
+This Wiki documents the current stable DarkOneJSP3 feature set and is tested with **JScript Panel 3.8.5** and **JSplitter 4.1.14**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package. Version-by-version changes are kept separately in [Release History](Release-History).
 
 ## Screenshots
 

@@ -7,7 +7,7 @@ Install these components before building or restoring the layout:
 - [foobar2000 v2 x64](https://www.foobar2000.org/windows)
 - [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns)
 - [JScript Panel 3.8.5](https://hydrogenaudio.org/index.php/topic,110516.msg1067716.html#msg1067716)
-- [JSplitter 4.x, tested with 4.1.12](https://github.com/dima-lur/jsplitter/releases)
+- [JSplitter 4.x, tested with 4.1.14](https://github.com/dima-lur/jsplitter/releases)
 - [Enhanced Spectrum Analyser](https://hydrogenaudio.org/index.php/topic,116014.msg1026710.html#msg1026710)
 - [Waveform Minibar (mod)](https://www.foobar2000.org/components/view/foo_wave_minibar_mod)
 

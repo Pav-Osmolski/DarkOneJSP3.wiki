@@ -6,7 +6,7 @@ No. It is an unofficial community continuation and does not imply endorsement by
 
 ## Which foobar2000 architecture is required?
 
-DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup uses **JScript Panel 3.8.5** and **JSplitter 4.1.12**.
+DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup uses **JScript Panel 3.8.5** and **JSplitter 4.1.14**.
 
 ## Should I import the included FCL?
 
@@ -82,7 +82,12 @@ Automatic follows the effective shared Bottom area background. It is the default
 
 ## Which Queue Viewer should I use?
 
-Use the DarkOneJSP3 scripted Queue Viewer. Its JScript Panel UI uses the always-running JSplitter root as a direct, writable queue bridge, providing fast enumeration plus remove, multi-remove, clear and reorder controls. The generic Enhanced Sample Library Queue Viewer stays read-only when used outside DarkOneJSP3 because the project bridge is not present.
+Use the DarkOneJSP3 scripted Queue Viewer. Its JScript Panel UI uses the
+always-running JSplitter root as a direct, writable queue bridge, providing fast
+enumeration, queue editing and queue-preserving skip by double-click or
+**Skip to this track**. The generic Enhanced Sample Library Queue Viewer stays
+read-only when used outside DarkOneJSP3 because the project bridge is not
+present.
 
 ## Why does Album Notes report an AllMusic HTTP 403?
 

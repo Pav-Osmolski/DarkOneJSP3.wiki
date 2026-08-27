@@ -349,11 +349,23 @@ JScript Panel and JSplitter keep separate notification domains. DarkOneJSP3 mirr
 js_data\darkonejsp3.bottom-area-state.txt
 ```
 
-The file is generated automatically and should not be edited. Existing state from `DarkOneJSP3\shared\bottom-area-state.txt` is migrated automatically.
+The file is generated automatically and should not be edited. Its v5 revision
+identifies the coordinated commit that produced the state. Persistent v1 state
+from the previous public release, including the former
+`DarkOneJSP3\shared\bottom-area-state.txt` location, is migrated directly to v5;
+the legacy file is retired after successful canonical persistence.
 
 Each JScript panel reads and applies the shared state once during initialisation, before its first paint. Live changes use a coordinated visual commit so the participating JScript Panel and JSplitter surfaces switch together instead of repainting in sequence. Divider-only changes still avoid rebuilding JScript button or Display rendering resources.
 
-A short-lived `js_data\darkonejsp3.bottom-area-command.txt` marker carries one shared apply timestamp. Bottom Controls checks for active commits every 25 ms and relays the same target time inside the JSplitter domain. The 100 ms canonical state-file check remains as the startup/recovery fallback and defers to any pending coordinated commit. Failed canonical-state writes are logged with the target path and retried once.
+A short-lived `js_data\darkonejsp3.bottom-area-command.txt` marker carries one
+shared apply timestamp. Bottom Controls checks for active commits every 25 ms
+and relays the same target time inside the JSplitter domain. One ordered
+scheduler also checks Quick Search and View commands every 100 ms, and canonical
+state every 500 ms. Failed canonical-state writes are logged with the target
+path and receive up to eight bounded retries. Bottom Controls retains the
+applied revision while the file is stale, repairs it after a bounded deadline
+and yields only to a provably newer revision, so a failed write cannot briefly
+restore the previous appearance.
 
 Factory reset uses a second short-lived runtime file:
 
@@ -361,7 +373,10 @@ Factory reset uses a second short-lived runtime file:
 js_data\darkonejsp3.reset-command.txt
 ```
 
-The same Bottom Controls timer checks that command every 500 ms, consumes it, removes or clears the processed file and rebroadcasts the reset notification to all JSplitter controllers.
+The same Bottom Controls scheduler checks that command every 500 ms, consumes
+and removes it, then rebroadcasts the reset notification to all JSplitter
+controllers. Reset peers apply defaults locally; only the initiating panel
+publishes the coordinated bottom-area commit.
 
 Fonts
 - Control-panel labels
@@ -946,6 +961,7 @@ session and generation, so a stale command is rejected instead of being applied
 to a queue that changed between the menu click and execution.
 
 Queue editing commands:
+- Skip to this track
 - Remove item from queue
 - Remove selected items from queue
 - Move up
@@ -961,7 +977,12 @@ not remove every matching source item. Before rebuilding a reordered queue,
 JSplitter snapshots each entry's playlist and item indices plus its handle.
 Playlist-backed entries therefore keep their source association, preserving
 Queue Viewer title formatting and playlist `%queue_index%` fields; detached
-entries whose source playlist no longer exists remain reorderable by handle.
+entries whose source playlist no longer exists remain reorderable and
+skippable by handle.
+If reconstruction fails after the native queue has been flushed, the bridge
+attempts a complete rollback to the captured original order. Whether rollback
+succeeds or the host rejects it too, the final authoritative queue is published
+so the viewer cannot remain on stale state.
 
 Selection and navigation:
 - Click: select one row
@@ -973,12 +994,14 @@ Selection and navigation:
 - Shift+Up/Down: extend the selection
 - Home/End: first or last row
 - Page Up/Page Down: move by the visible page
-- Enter or double-click: show the source playlist item
+- Enter: show the source playlist item
+- Double-click: skip playback to that queued track
 - Escape: clear selection
 - Delete: remove the selected queue entry or entries
 
 Source and utility commands:
 - Show source playlist item
+- Skip to this track
 - Play source item now
 - Open containing folder
 - Properties or Properties for selected items
@@ -986,6 +1009,17 @@ Source and utility commands:
 - Copy file path or selected file paths
 - Item display title formatting...
 - Re-scan playback queue
+
+**Skip to this track** is queue-aware: DarkOneJSP3 removes only the queued
+entries before the chosen position, advances through foobar2000's normal Next
+action and leaves every later entry queued in its existing order. It is also
+the default double-click action. If playback cannot advance after the earlier
+entries are removed, the bridge attempts to restore the complete original
+queue and republishes the authoritative result.
+
+**Play source item now** remains a separate direct playlist action. It follows
+foobar2000's normal source-play behaviour and may clear the playback queue, so
+use **Skip to this track** when the remaining queue should be preserved.
 
 The script also appends Font size, Page background colour and Configure... from
 the shared page controls. It has no Selection mode submenu because queue rows
@@ -1001,7 +1035,8 @@ active playlist are prioritised, results are published progressively, removals
 and playback advance use targeted cached-source refreshes, and `%queue_total%`
 allows a non-empty discovery scan to stop as soon as every queue position has
 been found. An empty queue still requires a complete fallback scan because
-JScript Panel 3 exposes no direct queue enumeration API.
+JScript Panel 3 exposes no direct queue enumeration API. In this standalone
+mode, double-click retains its original source-focus behaviour.
 
 ## 9. Quick Search and waveform area
 

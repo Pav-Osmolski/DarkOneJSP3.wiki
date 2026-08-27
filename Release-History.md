@@ -1,5 +1,15 @@
 # Release History
 
+## v1.0.19 — Queue-aware skip-to-track playback
+
+- Added **Skip to this track** to the scripted Queue Viewer context menu and made it the default double-click action inside DarkOneJSP3.
+- Removed only queued entries before the chosen position, then used foobar2000's normal Next action to consume the target while preserving every later queued entry in order.
+- Kept **Play source item now** as a separate direct source-play command because that native action may clear the playback queue.
+- Supported both playlist-backed and detached queue entries. The standalone read-only sample retains its original source-focus double-click behaviour outside DarkOneJSP3.
+- Added generation validation and complete queue rollback if playback advance fails after preceding entries have been removed.
+- Expanded regression coverage for context-menu and double-click dispatch, exact queue-position serialisation, tail preservation, detached targets, stale-generation rejection and failed-advance restoration.
+- Advanced Queue Viewer to **0.8.2**, the root controller to **0.7.40**, the direct queue bridge to **0.2.5** and the release validator to **0.10.23**.
+
 ## v1.0.18 — Third main layout and bottom-area appearance
 
 - Expanded the optional **LAYOUT** button to cycle through three persistent main views: `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist` and the new `InfoStack | Playlist` layout.
@@ -7,10 +17,19 @@
 - Added the optional **Background linear gradient**, which begins with the selected Bottom area background and ends 30% less bright across the three bottom columns. Nested JScript and JSplitter surfaces share the owning column's gradient coordinates so the effect remains continuous.
 - Added the default-on **Bottom side dividers** toggle. Disabling it hides both lower divider strips while preserving their selected colour for later restoration.
 - Kept depth, gradient and divider visibility independent: Flat/Soft works with either a solid or gradient background, and hiding the lower dividers does not alter their colour or the upper Album Art/Spectrum dividers.
-- Added safe migration for persistent v1–v3 bottom-area state and retained the visible highlight for existing gradient-enabled configurations by mapping them to Soft depth.
-- Restricted short-lived coordinated commits to the current v4 protocol and removed obsolete commit parsing and argument-count overloads. Stale or mixed-version transient commits are discarded and recover through the canonical state fallback.
-- Expanded static and runtime regression coverage for three-mode layout geometry, gradient derivation and continuity, exact Soft-edge painting, menu state, persistence, reset behaviour, durable state migration, current commit round-tripping and rejection of obsolete transient commits.
-- Advanced Control Left to **3.0.31**, Control Right to **3.0.36**, Display to **3.0.35**, Main Columns to **0.7.39**, colour helpers to **0.1.6**, JSplitter protocols to **0.2.6**, DarkOne Tools to **0.2.3**, sample reset bridge to **0.1.3**, bottom-area appearance to **0.2.19** and the release validator to **0.10.20**.
+- Replaced the unpublished bottom-area protocol with revisioned v5 state and commit payloads. Public v1 state from v1.0.17 migrates directly to v5 with gradient off, side dividers on and Flat depth; unpublished v2-v4 state and v1-v4 transient commits are rejected.
+- Retired the former source-tree state file after successful migration so stale settings cannot later reappear.
+- Hardened persistence failures with up to eight bounded JScript retries and an owner-side hold/repair path. Applied state no longer flashes backwards while canonical persistence is stale, and only a provably newer revision may supersede it.
+- Consolidated Bottom Controls runtime-file work into one ordered scheduler: active commits at 25 ms, Quick Search and View commands at 100 ms, and canonical-state/reset fallbacks at 500 ms. Together with a 50 ms root queue poll and absent-file guards, nominal idle bridge file operations fall from roughly 122 to 84 per second.
+- Added transactional playback-queue reorder recovery. Reconstruction failures attempt a full rollback, rollback failures are reported separately, and the authoritative final queue—including a partial queue—is always published.
+- Removed invalid, expired, empty and obsolete Queue, bottom-area, reset, Quick Search and View commands after one observation. Obsolete blank-file acknowledgement fallbacks were removed for the supported JSplitter 4.1.12 runtime.
+- Reduced Bottom Controls paint-time property access from as many as 28 reads to one seven-field snapshot. JScript gradient brushes and coalesced JSplitter gradient rows are cached until colour or geometry changes.
+- Preserved the exact Soft-depth edge in the centre Display/Waveform host during extreme short-height resizing without changing geometry.
+- Made reset peers apply bottom-area defaults locally while only the initiator publishes one coordinated commit.
+- Corrected the Smooth Playlist Manager input-box `launch_timer` cleanup typo and tightened commit identifier/apply-time validation.
+- Expanded static and runtime regression coverage for three-mode layout geometry, gradient derivation and continuity, exact Soft-edge painting, menu state, revisioned persistence and repair, reset behaviour, public state migration, command retirement, paint caching, queue rollback and authoritative state publication. The behavioural harness now runs 32 isolated suites.
+- Corrected the swapped Display/Control Right version labels in the layout manifest and added automatic source-header verification for every manifest panel that declares a version.
+- Advanced Control Left to **3.0.32**, Control Right to **3.0.37**, Display to **3.0.36**, the root controller to **0.7.39**, JSplitter protocols and shared bottom-area appearance to **0.3.0**, the direct queue bridge to **0.2.4** and the release validator to **0.10.22**.
 
 ## v1.0.17 — Enhanced Spectrum Analyser reference preferences
 

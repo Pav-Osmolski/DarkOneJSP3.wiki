@@ -29,7 +29,8 @@ Behavioural JavaScript tests are grouped by subsystem under `validation/js`. A s
 The validator covers, among other things:
 
 - required package, documentation, controller, wrapper, sample and bitmap files;
-- build metadata, durable layout-manifest contracts and version agreement;
+- build metadata, durable layout-manifest contracts, release-version agreement
+  and panel source-header version agreement;
 - exact custom titles and layout-manifest source resolution;
 - local `@import` resolution, batched JavaScript syntax, combined preprocessor
   execution-order checks and one isolated behavioural-suite harness;
@@ -43,11 +44,16 @@ The validator covers, among other things:
 - first-paint bottom-area persistence and one-time JScript initialisation;
 - the complete six-mode bottom-background matrix across both component hosts;
 - transparent inherited-background resolution and Display cache consistency;
-- coordinated Bottom-area commits with a 25 ms command-marker check, shared 50 ms apply target, 100 ms canonical-state fallback and 500 ms reset-command cadence under one cross-host polling owner;
-- gradient state migration, exact 30% brightness derivation, continuous nested
-  coordinates and cross-host persistence/reset behaviour;
-- strict current-version transient commits, obsolete-commit rejection and
-  canonical-state recovery without legacy argument-count overloads;
+- coordinated Bottom-area commits with a 25 ms command check, shared 50 ms
+  apply target, 100 ms Quick Search/View cadence and 500 ms canonical-state/reset
+  cadence under one ordered cross-host scheduler;
+- the supported public v1-to-v5 bottom-area state migration, rejection of
+  unpublished v2-v4 state, revision ordering, bounded write retry/repair, exact
+  30% gradient derivation, continuous nested coordinates and cross-host
+  persistence/reset behaviour;
+- strict v5 transient commits, unsafe-ID and apply-time rejection, obsolete
+  commit retirement and canonical-state recovery without legacy argument-count
+  overloads;
 - independent Flat/Soft depth state and the exact in-place four-row
   `#000000` / `#0F0F0F` / two-row 20%-brighter painting contract;
 - default-on lower-divider visibility, saved-colour retention, divider-only
@@ -61,7 +67,8 @@ The validator covers, among other things:
 - contextual picker diagnostics and exactly-once disposal of every generated
   popup object through success, cancellation, partial construction and failure
   paths;
-- runtime write failures, retries, migration and command acknowledgement;
+- runtime write failures, eight bounded retries, stale-state hold/repair,
+  migration and one-observation invalid/empty command retirement;
 - Album Art wheel debounce, lazy blur generation, cancellation and bitmap disposal;
 - persistent LAYOUT/SPECTRUM view commands, three-mode layout cycling and
   divider rules, synchronous transition ordering, InfoStack/Playlist geometry
@@ -71,9 +78,19 @@ The validator covers, among other things:
 - JS Playlist fractional viewport-culling coverage so free/smooth scrolling always loads every row intersecting the visible panel without changing full-row scrollbar semantics;
 - control-panel object reuse during resizing and Display font/value-measurement caching;
 - direct Dot Matrix sprite rendering without mutable composite bitmap rebuilding;
-- direct Queue Viewer state publication and writable command serialisation, processed-command acknowledgement/removal, bounded failed-publication retry, acknowledged-generation waiting, single/multi removal, clear, all four reorder variants across mixed playlist-backed/detached queues, stale-generation rejection, duplicate occurrences, pre-flush playlist-source snapshot preservation, plus standalone fallback scan budgets and read-only behaviour;
+- direct Queue Viewer state publication and writable command serialisation,
+  processed-command removal, bounded failed-publication retry,
+  acknowledged-generation waiting, queue-preserving skip, single/multi removal,
+  clear, all four reorder variants across mixed playlist-backed/detached queues,
+  stale-generation rejection, duplicate occurrences, pre-mutation
+  playlist-source snapshot preservation, transactional rollback success/failure
+  and authoritative partial state publication, plus standalone fallback scan
+  budgets, source-focus double-click and read-only behaviour;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
+- one seven-field Bottom Controls paint snapshot, reusable JScript gradient
+  brushes and cached/coalesced JSplitter gradient rows with geometry-aware
+  invalidation;
 - InfoStack optional-button local popup ownership, state snapshot and selected-action bridge behaviour;
 - removal of Startup from both InfoStack menu surfaces, dedicated root-owned
   Startup state/action transport, TOOLS menu ordering and bottom-positioned
