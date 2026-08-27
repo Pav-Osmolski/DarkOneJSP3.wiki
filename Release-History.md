@@ -9,6 +9,7 @@
 - Added generation validation and complete queue rollback if playback advance fails after preceding entries have been removed.
 - Expanded regression coverage for context-menu and double-click dispatch, exact queue-position serialisation, tail preservation, detached targets, stale-generation rejection and failed-advance restoration.
 - Advanced Queue Viewer to **0.8.2**, the root controller to **0.7.40**, the direct queue bridge to **0.2.5** and the release validator to **0.10.23**.
+- Updated the developed-and-tested JSplitter target to **4.1.14**.
 
 ## v1.0.18 — Third main layout and bottom-area appearance
 
