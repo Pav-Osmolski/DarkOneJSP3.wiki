@@ -1,5 +1,18 @@
 # Release History
 
+## v1.0.21 — Dynamic information-page colours
+
+- Consolidated Biography, Last.fm, Album Notes, Queue and Properties under a consistent **Colours** menu containing **Enable Dynamic**, **Page background** and **Text**. Each panel instance retains its independent fixed choices.
+- Added artwork-derived Dynamic palettes to every participating information page. Playback and artwork changes refresh background/text colours without overwriting the remembered fixed values, which return when Dynamic is disabled.
+- Added **Queue Viewer > Colours > Selected background**. Default preserves the previous translucent highlight; Custom uses the chosen opaque fill with automatic contrasting text, while Dynamic follows the artwork selection pair.
+- Recognised the project Queue bridge in older FCL-saved Queue wrappers, allowing Selected background to appear after upgrading without replacing the layout or manually reloading the current wrapper.
+- Added **Knob indicator colour** to the volume-knob context menu, with remembered Default and Custom modes plus **Set custom colour...**. Default restores the original `#404040` moving indicator without discarding Custom; blue drag and red mute feedback remain independent.
+- Made a normal left-click in empty Queue Viewer list space clear the current selection while preserving row, scrollbar and outside-panel click behaviour.
+- Corrected a page-background command-ID collision that could route **Set custom colour...** to Transparent instead of opening the picker.
+- Hardened Transparent page contrast against the inherited Columns UI colour, removed inactive enhanced-colour submenu allocations from generic panels, reused the resolved Queue selection colour during paint and suppressed transient Dynamic refreshes during intermediate playback stops.
+- Added persistent/reset defaults and expanded regression coverage for menu hierarchy, unique commands, Dynamic restoration, Queue selection painting and mouse geometry, older wrapper detection, volume-indicator persistence and the new hardening contracts. The behavioural harness remains at **33 isolated suites**.
+- Advanced Control Right to **3.0.39**, Queue Viewer to **0.8.5**, Album Notes to **0.6.9**, the page-colour helper to **0.1.7**, sample defaults to **0.1.1** and the release validator to **0.10.30**.
+
 ## v1.0.20 — Configurable Quick Search border colour
 
 - Added **Appearance > Colours > Border** to the scripted Quick Search, with Default and Custom choices plus the native colour picker.

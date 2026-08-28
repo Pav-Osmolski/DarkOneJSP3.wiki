@@ -27,6 +27,8 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 - Modern six-controller JSplitter layout with persistent panel settings.
 - Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
+- Artwork-derived Dynamic colours for every information page, with independent
+  page-background and text choices plus Queue selection colour.
 - Optional **TOOLS** button providing the sole, locally owned DarkOne Tools
   popup and shared button appearance controls for both control panels.
 - Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
@@ -44,6 +46,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Direct Dot Matrix sprite rendering, cached InfoStack layout and resize-time control reuse.
 - On-demand Album Art blur generation plus a bounded standalone Queue Viewer fallback scanner.
 - Synchronised bottom-area background and side-divider colours across JScript Panel and JSplitter hosts.
+- Configurable inactive volume-knob indicator colour.
 - Optional continuous vertical bottom-area gradient, Flat/Soft depth and
   independently switchable lower side dividers.
 - Automatic Display/Waveform host background that follows the shared bottom-area setting.

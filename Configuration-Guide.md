@@ -10,7 +10,11 @@ commands; those are identified where they are outside DarkOneJSP3's control.
 - [1. Menu conventions and shared page controls](#1-menu-conventions-and-shared-page-controls)
   - [Shared JScript Panel page controls](#shared-jscript-panel-page-controls)
   - [Font size](#font-size)
-  - [Page background colour](#page-background-colour)
+  - [Colours](#colours)
+  - [Enable Dynamic](#enable-dynamic)
+  - [Page background](#page-background)
+  - [Text](#text)
+  - [Selected background](#selected-background)
   - [Selection mode](#selection-mode)
   - [Configure...](#configure)
 - [2. DarkOne Tools and control panels](#2-darkone-tools-and-control-panels)
@@ -95,10 +99,20 @@ Available when the panel contains text, list or display objects:
 - 14
 - 16
 
-### Page background colour
+### Colours
 
-Available on Biography, Last.fm, Album Notes, Properties and the scripted
-Queue Viewer. Each panel instance stores its choice independently.
+Available on Biography, Last.fm, Album Notes, Properties and the recommended
+scripted Queue Viewer. Each panel instance stores its choice independently.
+
+### Enable Dynamic
+
+When enabled, the current artwork supplies the page background, text and
+selection palette. Artwork changes, playback changes and playback stopping
+refresh the palette automatically. Disabling Dynamic restores the page's saved
+background, text and selected-background choices; those values are not
+discarded while Dynamic is active.
+
+### Page background
 
 Choices:
 - Transparent / inherit parent
@@ -113,6 +127,26 @@ Selecting **Custom colour** immediately reapplies the remembered custom value. U
 
 Transparent / inherit parent reveals the InfoStack backing colour. Columns UI
 global background follows the active Columns UI background colour.
+
+### Text
+
+Choices:
+- Default: follows the active Columns UI or Default UI text colour
+- Custom: reapplies the remembered custom value
+- Set custom colour...
+
+### Selected background
+
+Available only in the recommended scripted Queue Viewer.
+
+Choices:
+- Default: preserves the original translucent selection highlight
+- Custom: uses the remembered opaque selection colour
+- Set custom colour...
+
+Custom selected backgrounds automatically receive a contrasting text colour.
+With Dynamic enabled, both selected background and selected text instead follow
+the current artwork palette.
 
 ### Selection mode
 
@@ -233,6 +267,17 @@ Right-click the volume knob for:
 - Set to -15 db
 - Set to -18 db
 - Set to -21 db
+- Knob indicator colour
+
+Knob indicator colour provides:
+- Default: restores the original `#404040` indicator
+- Custom: reapplies the remembered custom colour
+- Set custom colour...
+
+The setting changes the normally grey moving dot inside the knob. Selecting
+Default does not discard the remembered Custom value. The blue colour shown
+while dragging and red mute state remain fixed feedback colours and are not
+changed by this setting.
 
 The mouse wheel adjusts volume when the pointer is over the knob.
 
@@ -879,7 +924,7 @@ Panel-specific commands:
 - Show extra info
 - Open containing folder
 
-The panel then appends Font size, Page background colour, Selection mode and
+The panel then appends Font size, Colours, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ### Last.fm
@@ -915,7 +960,7 @@ Account and file commands:
 - Last.fm API key...
 - Open containing folder
 
-The panel then appends Font size, Page background colour, Selection mode and
+The panel then appends Font size, Colours, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ### Properties
@@ -929,7 +974,7 @@ Panel-specific commands:
 - Open containing folder
 
 Metadata, Location and Tech Info independently show or hide those sections.
-The panel then appends Font size, Page background colour, Selection mode and
+The panel then appends Font size, Colours, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ## 8. Queue Viewer
@@ -986,6 +1031,7 @@ so the viewer cannot remain on stale state.
 
 Selection and navigation:
 - Click: select one row
+- Click empty list space: clear selection
 - Ctrl+click: toggle rows
 - Shift+click: select a range
 - Ctrl+Shift+click: add a range
@@ -1021,9 +1067,14 @@ queue and republishes the authoritative result.
 foobar2000's normal source-play behaviour and may clear the playback queue, so
 use **Skip to this track** when the remaining queue should be preserved.
 
-The script also appends Font size, Page background colour and Configure... from
-the shared page controls. It has no Selection mode submenu because queue rows
-already represent explicit source playlist items.
+The script also appends Font size, Colours and Configure... from the shared page
+controls. Its Colours menu additionally includes Selected background. It has no
+Selection mode submenu because queue rows already represent explicit source
+playlist items.
+
+Existing DarkOneJSP3 layouts whose Queue wrapper was saved inside the FCL are
+recognised through the project queue bridge, so Selected background appears
+without replacing the layout or manually reloading the current wrapper.
 
 ### Standalone Enhanced Sample Library behaviour
 
@@ -1332,7 +1383,7 @@ js_data\darkonejsp3.network-state.json
 js_data\musicbrainz.artist-map.json
 ```
 
-The panel then appends Font size, Page background colour, Selection mode and
+The panel then appends Font size, Colours, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ## 11. Standalone metadata panels
@@ -1369,6 +1420,8 @@ Display
 
 Control appearance
   DARKONEJSP3.VOLUME.DRAG.REFRESH.MODE
+  DARKONEJSP3.VOLUME.KNOB.INDICATOR.MODE
+  DARKONEJSP3.VOLUME.KNOB.INDICATOR.COLOUR
   DARKONEJSP3.BUTTON.ROUNDNESS
   Buttons appearance preset
   Buttons depth preset
@@ -1407,6 +1460,11 @@ InfoStack
 Information-page controls (stored independently by each panel instance)
   DARKONEJSP3.PAGE.BACKGROUND.MODE
   DARKONEJSP3.PAGE.BACKGROUND.CUSTOM.COLOUR
+  DARKONEJSP3.PAGE.COLOURS.DYNAMIC.ENABLED
+  DARKONEJSP3.PAGE.TEXT.MODE
+  DARKONEJSP3.PAGE.TEXT.CUSTOM.COLOUR
+  DARKONEJSP3.PAGE.SELECTED.BACKGROUND.MODE
+  DARKONEJSP3.PAGE.SELECTED.BACKGROUND.CUSTOM.COLOUR
   2K3.PANEL.FONTS.SIZE
   2K3.PANEL.SELECTION
 

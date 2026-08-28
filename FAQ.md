@@ -40,6 +40,21 @@ The enhanced Album Art implementation deliberately waits 80 ms after the final w
 
 JS Playlist caches selection and playback state and reuses visible rows, control panels reuse objects while resizing, Dot Matrix values draw directly from cached sprite sheets, InfoStack reuses a cached render model, the project Queue Viewer uses direct JSplitter queue enumeration instead of playlist-wide discovery, and Album Art creates blurred artwork only when a blur-using layout requests it. The standalone Queue Viewer retains bounded yielding scans. These optimisations are automatic.
 
+## How do the information-page Colours settings work?
+
+Biography, Last.fm, Album Notes, Properties and the scripted Queue Viewer each
+remember independent **Page background** and **Text** choices. **Enable Dynamic**
+temporarily replaces them with a palette derived from the current artwork;
+disabling it restores the remembered fixed choices. Queue also provides
+**Selected background**, with Default, Custom and artwork-derived Dynamic modes.
+
+## Can I change the small grey dot inside the volume knob?
+
+Yes. Right-click the knob and open **Knob indicator colour**. Default restores
+the original `#404040`; Custom reapplies the remembered colour and **Set custom
+colour...** edits it. The blue drag and red mute indicators remain fixed feedback
+colours.
+
 ## How do the shared bottom-area colours work?
 
 **Bottom area background** is one setting shared by the bottom-left control panel, bottom-right control panel, centre Display panel, Bottom Controls backing and—when Automatic is selected—the Display/Waveform host.
@@ -87,7 +102,8 @@ always-running JSplitter root as a direct, writable queue bridge, providing fast
 enumeration, queue editing and queue-preserving skip by double-click or
 **Skip to this track**. The generic Enhanced Sample Library Queue Viewer stays
 read-only when used outside DarkOneJSP3 because the project bridge is not
-present.
+present. A normal click in empty Queue Viewer list space clears the current
+selection.
 
 ## Why does Album Notes report an AllMusic HTTP 403?
 

@@ -113,10 +113,10 @@ font is Arial Black with DirectWrite Black/900 weight.
 ### Information page background does not match the tab strip
 
 Right-click inside Biography, Last.fm, Album Notes, Properties or the scripted
-Queue Viewer and open Page background colour. Choose Transparent / inherit
-parent to reveal the InfoStack backing colour, Columns UI global background to
-follow the active Columns UI background colour, or select an explicit colour
-for that page. Each JScript Panel page remembers its own value.
+Queue Viewer and open **Colours > Page background**. Choose Transparent /
+inherit parent to reveal the InfoStack backing colour, Columns UI global
+background to follow the active Columns UI background colour, or select an
+explicit colour for that page. Each JScript Panel page remembers its own value.
 The Playlists page and other non-JScript child panels use their own appearance
 settings.
 
@@ -535,16 +535,30 @@ Double Track Line.
 ### Biography, Last.fm or Properties menu cannot be found
 
 Right-click empty content space inside the page. Panel-specific commands appear
-first, followed by the shared Font size, Page background colour, Selection mode
-and Configure... controls. Clicking directly on selectable text or a link can
+first, followed by the shared Font size, Colours, Selection mode and
+Configure... controls. Clicking directly on selectable text or a link can
 invoke that object's action instead.
 
-### Page background colour is missing from Queue
+### Colours or Selected background is missing from Queue
 
 The scripted Queue Viewer is a JScript Panel and should expose the shared
-**Page background colour** menu. If it does not, confirm that `DOJSP3.Queue`
-is loading `DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt` rather than
-the generic standalone sample.
+**Colours** menu, including **Selected background**. If it does not, confirm that
+`DOJSP3.Queue` is loading `DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt`
+rather than the generic standalone sample. The project bridge also enables the
+selection submenu for older FCL-saved Queue wrappers after the current shared
+scripts are installed.
+
+### Dynamic information-page colours do not change with artwork
+
+Confirm **Colours > Enable Dynamic** is checked in that specific information
+page. Each page stores the option independently. Reload the affected JScript
+Panel if its shared scripts were replaced while foobar2000 remained open.
+
+### Volume knob still uses the grey indicator
+
+Right-click directly on the volume knob, open **Knob indicator colour**, choose
+**Custom**, then use **Set custom colour...**. Selecting Default intentionally
+restores `#404040` while retaining the remembered Custom colour.
 
 ### Waveform host settings do not appear
 

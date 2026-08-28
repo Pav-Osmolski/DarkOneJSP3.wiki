@@ -23,6 +23,12 @@ The DarkOneJSP3 folder and its Columns UI layout are not required for standalone
 - `darkonejsp3_reset.js` remains a generated self-contained legacy adapter for saved entries created before the standalone refactor.
 - `enhanced_page_background` is the neutral `_panel` option; `darkonejsp3_page_background` remains a supported alias.
 - The component-local colour helper mirrors the canonical picker behaviour: native methods reported as host objects are supported, picker arguments are normalised to the required signed 32-bit form, returned values are range-checked, and cancellation or native failure is non-destructive.
+- Participating information pages expose a shared **Colours** menu containing
+  **Enable Dynamic**, **Page background** and **Text**. Dynamic uses the current
+  artwork palette without discarding each page's remembered fixed choices.
+- DarkOneJSP3's project Queue wrapper additionally enables **Selected background**;
+  the generic standalone Queue Viewer deliberately retains its neutral read-only
+  appearance outside the project bridge.
 - The standalone Queue Viewer remains read-only and deliberately uses its JScript Panel `%queue_indexes%` discovery path. DarkOneJSP3 enables its direct, writable JSplitter bridge only from the project-specific wrapper, so the generic component sample keeps no project-folder runtime dependency.
 
 ## Included enhanced panels
@@ -56,7 +62,7 @@ The standalone library uses the same rendering and efficiency improvements as Da
 - **JS Playlist:** caches selection and playback state, reuses visible rows during sequential scrolling, and caches column geometry and group-header measurements.
   When DarkOneJSP3 Quick Search is running, JS Playlist also consumes its small runtime bridge to expose **Search for same** for enabled tags. Standalone JS Playlist use remains independent and shows no Quick Search menu when that bridge is absent.
 - **Smooth Playlist Manager:** avoids querying `PlaylistCount` from the paint path and uses callback-maintained state.
-- **Queue Viewer:** uses constant-time selection lookup, short yielding scan slices, targeted refreshes for common queue changes and `%queue_total%` early completion when a non-empty queue is discovered.
+- **Queue Viewer:** uses constant-time selection lookup, short yielding scan slices, targeted refreshes for common queue changes, `%queue_total%` early completion when a non-empty queue is discovered, and clears selection when empty list space is clicked.
 - **Album Art:** retains the 80 ms wheel debounce, adds lazy blur generation and disposes active and pending bitmap resources explicitly.
 
 These changes are automatic and do not require new panel properties. Older compatible entry text continues to import the enhanced shared implementations.
@@ -67,7 +73,7 @@ DarkOneJSP3 uses these same standalone samples. Its project-specific code adds l
 
 ## Validation
 
-The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, generic context-menu routing without the colour helper loaded, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets and read-only standalone behaviour, and current Display API usage.
+The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, generic context-menu routing without inactive enhanced-colour allocations, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
 
 ## Benefits for other themes
 

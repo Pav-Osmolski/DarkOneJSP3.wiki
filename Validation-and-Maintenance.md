@@ -85,7 +85,14 @@ The validator covers, among other things:
   stale-generation rejection, duplicate occurrences, pre-mutation
   playlist-source snapshot preservation, transactional rollback success/failure
   and authoritative partial state publication, plus standalone fallback scan
-  budgets, source-focus double-click and read-only behaviour;
+  budgets, source-focus double-click, empty-space deselection and read-only
+  behaviour;
+- shared information-page Colours menus, unique command IDs, fixed-choice
+  restoration after Dynamic, artwork-derived page/text/selection palettes,
+  Transparent inherited-background contrast, older Queue-wrapper detection and
+  avoidance of inactive enhanced-colour submenu allocations;
+- configurable Queue selected-background painting and volume-knob indicator
+  Default/Custom persistence, reset behaviour and direct paint output;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - one seven-field Bottom Controls paint snapshot, reusable JScript gradient
