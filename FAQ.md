@@ -48,6 +48,14 @@ temporarily replaces them with a palette derived from the current artwork;
 disabling it restores the remembered fixed choices. Queue also provides
 **Selected background**, with Default, Custom and artwork-derived Dynamic modes.
 
+## Can the other InfoStack pages use a background wallpaper?
+
+Yes. Biography, Last.fm, Album Notes, Queue and Properties each provide an
+independent **Background Wallpaper** submenu matching Playlist Manager. Choose
+the playing track's front cover or a custom image, optionally enable Blur, and
+the page paints it below the header at 10% opacity. Relative custom paths are
+resolved from the foobar2000 profile directory.
+
 ## Can I change the small grey dot inside the volume knob?
 
 Yes. Right-click the knob and open **Knob indicator colour**. Default restores

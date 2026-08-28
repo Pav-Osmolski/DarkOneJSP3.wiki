@@ -91,6 +91,10 @@ The validator covers, among other things:
   restoration after Dynamic, artwork-derived page/text/selection palettes,
   Transparent inherited-background contrast, older Queue-wrapper detection and
   avoidance of inactive enhanced-colour submenu allocations;
+- shared information-page wallpaper None/front/custom sources, absolute and
+  profile-relative path resolution, 50-strength blur, crop geometry, 10%
+  opacity, artwork-only refreshes, hidden-page deferral, reset defaults and
+  source/bitmap/unload disposal without generic-panel submenu allocations;
 - configurable Queue selected-background painting and volume-knob indicator
   Default/Custom persistence, reset behaviour and direct paint output;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;

@@ -26,6 +26,10 @@ The DarkOneJSP3 folder and its Columns UI layout are not required for standalone
 - Participating information pages expose a shared **Colours** menu containing
   **Enable Dynamic**, **Page background** and **Text**. Dynamic uses the current
   artwork palette without discarding each page's remembered fixed choices.
+- The same participating pages expose Playlist Manager-compatible **Background
+  Wallpaper** controls for the playing front cover or an independent custom
+  image, with optional blur, hidden-page deferral and explicit native-resource
+  cleanup.
 - DarkOneJSP3's project Queue wrapper additionally enables **Selected background**;
   the generic standalone Queue Viewer deliberately retains its neutral read-only
   appearance outside the project bridge.
@@ -73,7 +77,7 @@ DarkOneJSP3 uses these same standalone samples. Its project-specific code adds l
 
 ## Validation
 
-The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, generic context-menu routing without inactive enhanced-colour allocations, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
+The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, shared wallpaper path/blur/render/disposal behaviour, generic context-menu routing without inactive enhanced submenus, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
 
 ## Benefits for other themes
 

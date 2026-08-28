@@ -29,6 +29,9 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
 - Artwork-derived Dynamic colours for every information page, with independent
   page-background and text choices plus Queue selection colour.
+- Independent Biography, Last.fm, Album Notes, Queue and Properties wallpapers
+  using the playing front cover or a custom image, with optional blur and
+  hidden-page work deferral.
 - Optional **TOOLS** button providing the sole, locally owned DarkOne Tools
   popup and shared button appearance controls for both control panels.
 - Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.

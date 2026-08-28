@@ -15,6 +15,7 @@ commands; those are identified where they are outside DarkOneJSP3's control.
   - [Page background](#page-background)
   - [Text](#text)
   - [Selected background](#selected-background)
+  - [Background Wallpaper](#background-wallpaper)
   - [Selection mode](#selection-mode)
   - [Configure...](#configure)
 - [2. DarkOne Tools and control panels](#2-darkone-tools-and-control-panels)
@@ -147,6 +148,30 @@ Choices:
 Custom selected backgrounds automatically receive a contrasting text colour.
 With Dynamic enabled, both selected background and selected text instead follow
 the current artwork palette.
+
+### Background Wallpaper
+
+Available on Biography, Last.fm, Album Notes, Properties and the recommended
+scripted Queue Viewer. Each panel instance stores its wallpaper independently.
+
+Choices:
+- None (default)
+- Front cover of playing track
+- Custom image
+- Custom image path...
+- Blur
+
+Front cover follows the currently playing track rather than the panel's
+Selection mode. Custom image accepts either a complete image path or a path
+relative to the foobar2000 profile directory. The wallpaper is cover-cropped
+below the page header and painted at 10% opacity over the selected fixed or
+Dynamic page background. Blur uses the same strength as Playlist Manager.
+
+Wallpaper images refresh when playback or artwork changes. They remain in place
+during the intermediate stop between tracks and are released when playback
+fully stops, the wallpaper is disabled, the source is replaced or the panel is
+unloaded. Hidden InfoStack pages defer image loading and blur until they next
+become visible.
 
 ### Selection mode
 
@@ -924,7 +949,7 @@ Panel-specific commands:
 - Show extra info
 - Open containing folder
 
-The panel then appends Font size, Colours, Selection mode and
+The panel then appends Font size, Colours, Background Wallpaper, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ### Last.fm
@@ -960,7 +985,7 @@ Account and file commands:
 - Last.fm API key...
 - Open containing folder
 
-The panel then appends Font size, Colours, Selection mode and
+The panel then appends Font size, Colours, Background Wallpaper, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ### Properties
@@ -974,7 +999,7 @@ Panel-specific commands:
 - Open containing folder
 
 Metadata, Location and Tech Info independently show or hide those sections.
-The panel then appends Font size, Colours, Selection mode and
+The panel then appends Font size, Colours, Background Wallpaper, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ## 8. Queue Viewer
@@ -1067,10 +1092,10 @@ queue and republishes the authoritative result.
 foobar2000's normal source-play behaviour and may clear the playback queue, so
 use **Skip to this track** when the remaining queue should be preserved.
 
-The script also appends Font size, Colours and Configure... from the shared page
-controls. Its Colours menu additionally includes Selected background. It has no
-Selection mode submenu because queue rows already represent explicit source
-playlist items.
+The script also appends Font size, Colours, Background Wallpaper and
+Configure... from the shared page controls. Its Colours menu additionally
+includes Selected background. It has no Selection mode submenu because queue
+rows already represent explicit source playlist items.
 
 Existing DarkOneJSP3 layouts whose Queue wrapper was saved inside the FCL are
 recognised through the project queue bridge, so Selected background appears
@@ -1383,7 +1408,7 @@ js_data\darkonejsp3.network-state.json
 js_data\musicbrainz.artist-map.json
 ```
 
-The panel then appends Font size, Colours, Selection mode and
+The panel then appends Font size, Colours, Background Wallpaper, Selection mode and
 Configure... from the shared page controls in section 1.
 
 ## 11. Standalone metadata panels
@@ -1465,6 +1490,9 @@ Information-page controls (stored independently by each panel instance)
   DARKONEJSP3.PAGE.TEXT.CUSTOM.COLOUR
   DARKONEJSP3.PAGE.SELECTED.BACKGROUND.MODE
   DARKONEJSP3.PAGE.SELECTED.BACKGROUND.CUSTOM.COLOUR
+  DARKONEJSP3.PAGE.WALLPAPER.MODE
+  DARKONEJSP3.PAGE.WALLPAPER.PATH
+  DARKONEJSP3.PAGE.WALLPAPER.BLURRED
   2K3.PANEL.FONTS.SIZE
   2K3.PANEL.SELECTION
 
@@ -1556,7 +1584,9 @@ performance-diagnostic options. Playlist Manager also resets those behaviour set
 width, row height and alternating-row option belong to appearance. Full reset
 additionally clears its saved scroll anchors. InfoStack appearance reset
 restores the automatic font base scale to 100%, DarkOne dark grey page backing
-and Black upper side dividers. Quick Search honours the same reset scopes:
+and Black upper side dividers. Information-page appearance reset also disables
+each page wallpaper, clears its custom path and restores Blur to off. Quick
+Search honours the same reset scopes:
 appearance resets sizing, font, icon, frame and colours; behaviour resets search
 and result preferences. Tag definitions, history and favourites survive scoped
 resets and are cleared only by the panel's explicit complete reset.
