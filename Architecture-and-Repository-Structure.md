@@ -39,6 +39,10 @@ js_data\darkonejsp3.bottom-area-command.txt
   and canonical state plus reset commands every 500 ms.
 - It relays the same coordinated commit to Display/Waveform inside the JSplitter domain.
 - `DOJSP3.DisplayStack` opts the native `DOJSP3.Waveform` child into JSplitter pseudo-transparency so Waveform Minibar can reveal the resolved host backing.
+- Waveform Minibar 1.2.69-patched independently observes native repaint events
+  across the host ancestor chain and refreshes its backing immediately. This
+  component-side event path needs no DarkOneJSP3-specific message or normal
+  polling; a guarded 100 ms fallback is used only if subscription setup fails.
 - Rapid successive selections supersede older pending commits instead of flashing intermediate colours.
 - The current v5 state revision identifies its originating commit. If a
   canonical write fails, the applied appearance is retained, bounded retries

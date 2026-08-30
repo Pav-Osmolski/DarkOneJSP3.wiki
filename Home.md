@@ -53,6 +53,9 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Optional continuous vertical bottom-area gradient, Flat/Soft depth and
   independently switchable lower side dividers.
 - Automatic Display/Waveform host background that follows the shared bottom-area setting.
+- Waveform Minibar 1.2.69-patched support with immediate event-driven
+  transparent-background refresh, host anti-flicker safeguards, persistent
+  cached-raster anti-aliasing and 25-144 FPS playback choices.
 - Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.
 - Cross-host coordinated factory reset with runtime-state hardening.
 - Standalone enhanced JScript Panel sample library compatible with older theme entries.
@@ -60,7 +63,13 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 ## Supported environment
 
-This Wiki documents the current stable DarkOneJSP3 feature set and is tested with **JScript Panel 3.8.5** and **JSplitter 4.1.14**. Use the repository's [latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the current package. Version-by-version changes are kept separately in [Release History](Release-History).
+This Wiki documents the current stable DarkOneJSP3 feature set and is tested
+with **JScript Panel 3.8.5**, **JSplitter 4.1.14** and [**Waveform Minibar
+1.2.69-patched**](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
+on Windows x64. Use the repository's [latest
+release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the
+current package. Version-by-version changes are kept separately in [Release
+History](Release-History).
 
 ## Screenshots
 

@@ -1,5 +1,14 @@
 # Release History
 
+## v1.0.23 — Patched Waveform Minibar integration
+
+- Updated the required component to the public Windows x64 **Waveform Minibar 1.2.69-patched** release and replaced the former foobar2000 component-page reference with the maintained [patched-release page](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases).
+- Documented all seven playback-rate choices—25, 30, 50, 60, 100, 120 and 144 FPS—the persistent default-on **Enable anti-aliasing** command and the performance trade-off between lower and high-refresh rates.
+- Documented immediate event-driven native ancestor repaint handling for pseudo-transparent solid and gradient backgrounds. The normal path requires no DarkOneJSP3-specific plugin communication or polling, with an automatic guarded 100 ms fallback if native subscription setup is unavailable.
+- Documented host child clipping and last-completed-composite retention, which prevent unrelated Playlist, Playlist Manager and InfoStack repaints from briefly covering or blanking the waveform.
+- Added troubleshooting for stale backgrounds, click-triggered flashes, anti-aliased colour-key fringes and high playback CPU use while preserving the existing JSplitter `SupportPseudoTransparency` host opt-in.
+- Hardened release validation around the patched component URL, version, FPS set, anti-aliasing control and event-driven refresh contract; advanced the release validator to **0.10.32**.
+
 ## v1.0.22 — Shared InfoStack background wallpapers
 
 - Ported Playlist Manager's **Background Wallpaper** controls to Biography, Last.fm, Album Notes, Queue and Properties. Each page independently remembers None, Front cover of playing track or Custom image.

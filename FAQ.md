@@ -99,6 +99,16 @@ JScript Panel and JSplitter child windows expose different native backings when 
 
 Automatic follows the effective shared Bottom area background. It is the default for new configurations and appearance resets. Existing explicitly stored fixed Host background modes remain fixed until Automatic is selected.
 
+## Which Waveform Minibar build should I use?
+
+Use [Waveform Minibar 1.2.69-patched](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
+on Windows x64. It updates pseudo-transparent backgrounds from native ancestor
+repaint events, prevents unrelated host paints from flashing over the waveform
+and adds persistent **Enable anti-aliasing** plus 25-144 FPS choices. Start at
+60 FPS; use 25 or 30 FPS when lower steady-state CPU use matters more than
+smoother cursor motion. Anti-aliasing affects cached waveform generation rather
+than every playback frame.
+
 ## What are the files in `js_data` beginning with `darkonejsp3.`?
 
 `darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.bottom-area-command.txt` is the short-lived coordinated colour-commit marker. `darkonejsp3.reset-command.txt` is the factory-reset bridge. The queue bridge additionally uses `darkonejsp3.queue-state.json`, `darkonejsp3.queue-command.json` and `darkonejsp3.queue-command-result.json` for direct enumeration and writable queue commands. These files are generated at runtime, excluded from releases and should not be edited manually.
