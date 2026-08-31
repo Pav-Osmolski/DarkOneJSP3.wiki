@@ -32,6 +32,8 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Independent Biography, Last.fm, Album Notes, Queue and Properties wallpapers
   using the playing front cover or a custom image, with optional blur and
   hidden-page work deferral.
+- Optional Biography/artist-image and Album Notes/album-art compositions with
+  collapsible artwork, independent image backgrounds and configurable borders.
 - Optional **TOOLS** button providing the sole, locally owned DarkOne Tools
   popup and shared button appearance controls for both control panels.
 - Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
@@ -42,7 +44,8 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 - Scripted Quick Search with library/playlist scopes, persistent result modes,
   responsive sizing, configurable border colour and frame style,
   history/favourites and protected Standard results playlists.
-- Persistent LAYOUT control cycling through three main views, plus a SPECTRUM
+- Persistent LAYOUT control cycling through four main views, including
+  Playlist-priority and expanded InfoStack/Playlist modes, plus a SPECTRUM
   toggle with responsive square Album Art handling.
 - Debounced Album Art wheel navigation to avoid repeated synchronous image decoding.
 - Cached JS Playlist selection/playback state, reused visible rows and cached column geometry.

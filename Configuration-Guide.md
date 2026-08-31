@@ -16,6 +16,7 @@ commands; those are identified where they are outside DarkOneJSP3's control.
   - [Text](#text)
   - [Selected background](#selected-background)
   - [Background Wallpaper](#background-wallpaper)
+  - [Combined image layouts](#combined-image-layouts)
   - [Selection mode](#selection-mode)
   - [Configure...](#configure)
 - [2. DarkOne Tools and control panels](#2-darkone-tools-and-control-panels)
@@ -102,8 +103,9 @@ Available when the panel contains text, list or display objects:
 
 ### Colours
 
-Available on Biography, Last.fm, Album Notes, Properties and the recommended
-scripted Queue Viewer. Each panel instance stores its choice independently.
+Available on Biography, Last.fm, Album Notes, Properties, the two combined
+image layouts and the recommended scripted Queue Viewer. Each panel instance
+stores its choice independently.
 
 ### Enable Dynamic
 
@@ -151,8 +153,9 @@ the current artwork palette.
 
 ### Background Wallpaper
 
-Available on Biography, Last.fm, Album Notes, Properties and the recommended
-scripted Queue Viewer. Each panel instance stores its wallpaper independently.
+Available on Biography, Last.fm, Album Notes, Properties, the two combined
+image layouts and the recommended scripted Queue Viewer. Each panel instance
+stores its wallpaper independently.
 
 Choices:
 - None (default)
@@ -172,6 +175,55 @@ during the intermediate stop between tracks and are released when playback
 fully stops, the wallpaper is disabled, the source is replaced or the panel is
 unloaded. Hidden InfoStack pages defer image loading and blur until they next
 become visible.
+
+### Combined image layouts
+
+The optional **Last.fm Bio + Images** and **Album Notes + Album Art** samples
+add controls for their displayed artwork before the content-specific commands:
+
+- **Display images** / **Display album art** shows or hides the foreground
+  image. Hiding it gives the complete image region back to the text instead of
+  leaving empty space.
+- **Image background > Use displayed image as background** independently draws
+  the current artist or album image across the panel. Disable it to reveal the
+  selected page colour or generic **Background Wallpaper**.
+- **Image background > Blur image background** controls blur. Light, Medium and
+  Dark select the backing-image shade.
+- **Image border** selects None, Solid or Sunken. Default colour uses grey;
+  Custom colour reapplies the remembered value; **Set custom colour...** opens
+  the picker.
+
+Right-click the text region to restore a hidden foreground image. Right-click
+the image region for orientation and image-specific commands. Ctrl+wheel over
+either region changes the image-to-text ratio.
+
+Last.fm Bio + Images also provides **Download now** and **Automatic downloads**.
+With Automatic downloads enabled, a visible panel using **Prefer now playing**
+requests the playing artist when its local image folder is empty. One request
+can be active at a time, and failed or empty attempts use a maximum of three
+tries separated by at least 30 seconds. Download now bypasses that wait;
+clicking it again while the same artist request is active does not start a
+duplicate.
+
+Before acquisition begins, an empty local folder is labelled **No images
+downloaded**. While either the Last.fm page or its image files are being
+retrieved, the empty image region centres **Downloading images...**. Retryable
+request, parsing or file failures remain visible with retry/error text, while a
+successful Last.fm response with no usable images is reported as **No images
+available**. The JScript Panel console records request starts, returned image
+counts, queued and saved files, failures and the completion summary.
+
+The downloader reads the normal Last.fm gallery structure first and can recover
+current gallery URLs directly from the raw page markup if JScript Panel's DOM
+conversion returns no usable nodes. A successful request containing neither a
+recognised gallery nor a confirmed-empty marker is labelled **Last.fm page could
+not be read** and remains distinct from **No images available**.
+
+**Hide if no images available** appears immediately below Download now. When
+enabled, it returns the image region to the biography only after Last.fm has
+successfully confirmed that no usable images are present. Network and parsing
+failures do not collapse the region. Download now reveals it again while the
+manual retry is active.
 
 ### Selection mode
 
@@ -227,8 +279,13 @@ limited to ten characters so they remain within the intended button area.
 DarkOneJSP3 internal view commands:
 
 - **LAYOUT** — `DarkOneJSP3/Layout/Toggle` cycles the upper area through
-  `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist` and
-  `InfoStack | Playlist`. The selected layout persists.
+  `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist`,
+  `InfoStack | Playlist` (Playlist priority) and
+  `Expanded InfoStack | Playlist` (InfoStack priority). The first two-column
+  InfoStack view keeps InfoStack at its standard left-column width; the second
+  keeps Playlist at its standard right-column width. Only horizontal allocation
+  changes, so the InfoStack tab font and tab-area height remain identical. The
+  selected layout persists.
 - **SPECTRUM** — `DarkOneJSP3/Visualiser/Toggle` shows or hides
   `DOJSP3.Spectrum`; Album Art receives the complete ArtSpectrum host when it
   is hidden.
@@ -387,7 +444,9 @@ Nested JScript and JSplitter surfaces sample the same full-height gradient
 coordinates instead of restarting the gradient within their own bounds, keeping
 the complete bottom area visually continuous. The effect does not alter Bottom
 area depth, the Bottom area side divider colour or Quick Search's independent
-frame and background settings.
+frame. Quick Search backgrounds remain independent when an explicit colour is
+chosen; either background set to **Transparent / inherit parent** reproduces
+the matching slice of this gradient.
 
 #### Bottom side dividers
 
@@ -1177,8 +1236,10 @@ custom-path setting.
 
 **Transparent / inherit parent** for either background follows the effective
 shared Bottom area background, including live preset, Columns UI and Custom
-changes. Error background retains its dedicated dark-red Default as a separate
-choice.
+changes. With **Background linear gradient** enabled, Quick Search paints its
+exact parent-space slice through the full panel and input field instead of
+reducing it to a flat colour. Error background retains its dedicated dark-red
+Default as a separate choice.
 
 The Border colour applies when Frame is Enabled or Sunken. Default preserves
 the original grey Enabled and two-tone Sunken shades. Custom uses the chosen
@@ -1512,6 +1573,7 @@ InfoStack
   DarkOneJSP3.InfoStack.BackgroundMode
   DarkOneJSP3.InfoStack.BackgroundColour
   DarkOneJSP3.InfoStack.TabAreaHeight
+  DarkOneJSP3.InfoStack.TabStripVisible
   DarkOneJSP3.InfoStack.TabColourMode
   DarkOneJSP3.InfoStack.TabCustomColour
 
@@ -1528,6 +1590,30 @@ Information-page controls (stored independently by each panel instance)
   DARKONEJSP3.PAGE.WALLPAPER.BLURRED
   2K3.PANEL.FONTS.SIZE
   2K3.PANEL.SELECTION
+
+Last.fm Bio + Images
+  2K3.LASTFM.BIO.IMAGES.DISPLAY
+  2K3.LASTFM.BIO.IMAGES.BACKGROUND.ENABLED
+  2K3.LASTFM.BIO.IMAGES.BACKGROUND.BLURRED
+  2K3.LASTFM.BIO.IMAGES.BACKGROUND.DARKNESS
+  2K3.LASTFM.BIO.IMAGES.BORDER.STYLE
+  2K3.LASTFM.BIO.IMAGES.BORDER.COLOUR.MODE
+  2K3.LASTFM.BIO.IMAGES.BORDER.COLOUR.CUSTOM
+  2K3.LASTFM.BIO.IMAGES.HIDE.IF.NO.IMAGES
+  2K3.IMAGES.AUTO.DOWNLOAD
+  2K3.IMAGES.LAYOUT
+  2K3.IMAGES.RATIO
+
+Album Notes + Album Art
+  2K3.ALBUM.NOTES.ART.DISPLAY
+  2K3.ALBUM.NOTES.ART.BACKGROUND.ENABLED
+  2K3.ALBUM.NOTES.ART.BACKGROUND.BLURRED
+  2K3.ALBUM.NOTES.ART.BACKGROUND.DARKNESS
+  2K3.ALBUM.NOTES.ART.BORDER.STYLE
+  2K3.ALBUM.NOTES.ART.BORDER.COLOUR.MODE
+  2K3.ALBUM.NOTES.ART.BORDER.COLOUR.CUSTOM
+  2K3.ARTREADER.LAYOUT
+  2K3.ARTREADER.RATIO
 
 Playlist scrolling
   JSPLAYLIST.Enable Smooth Scrolling

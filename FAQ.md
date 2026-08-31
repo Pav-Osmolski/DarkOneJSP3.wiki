@@ -56,6 +56,15 @@ the playing track's front cover or a custom image, optionally enable Blur, and
 the page paints it below the header at 10% opacity. Relative custom paths are
 resolved from the foobar2000 profile directory.
 
+## Can the combined Biography and Album Notes samples hide their images?
+
+Yes. **Display images** or **Display album art** collapses the complete
+foreground image region and gives that space to the text. Right-click the text
+region to restore it. The independent **Image background** can remain enabled
+when the foreground is hidden, or be disabled to reveal the page's normal
+colour or **Background Wallpaper**. Borders can be None, Solid or Sunken with a
+default or custom colour.
+
 ## Can I change the small grey dot inside the volume knob?
 
 Yes. Right-click the knob and open **Knob indicator colour**. Default restores

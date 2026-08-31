@@ -81,8 +81,10 @@ enumeration and mutation.
 The optional control-panel buttons can invoke these DarkOneJSP3 internal commands:
 
 - `DarkOneJSP3/Layout/Toggle` — typically labelled **LAYOUT**. It cycles through
-  `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist` and
-  `InfoStack | Playlist`; the selected layout persists.
+  `InfoStack | ArtSpectrum | Playlist`, `ArtSpectrum | Playlist`,
+  `InfoStack | Playlist` (Playlist priority) and
+  `Expanded InfoStack | Playlist` (InfoStack priority); the selected layout
+  persists.
 - `DarkOneJSP3/Visualiser/Toggle` — typically labelled **SPECTRUM**. This
   shows or hides `DOJSP3.Spectrum`; when hidden, Album Art receives the full
   ArtSpectrum host.
@@ -96,9 +98,11 @@ When the ArtSpectrum/Playlist layout and art-only mode are combined, ArtSpectrum
 uses a square-leading width based on the available main-area height so Album Art
 can remain 1:1 while Playlist consumes the remaining width. The standard
 three-part layout retains both upper side dividers; ArtSpectrum/Playlist draws
-only the right ArtSpectrum divider; InfoStack/Playlist draws only the right
-InfoStack divider. Layout changes are applied synchronously to avoid exposing
-intermediate panel geometry.
+only the right ArtSpectrum divider; both InfoStack/Playlist width priorities
+draw only the right InfoStack divider. The expanded InfoStack mode changes only
+horizontal allocation, retaining the standard tab font and tab-area height.
+Layout changes are applied synchronously to avoid exposing intermediate panel
+geometry.
 
 ## Title rules
 

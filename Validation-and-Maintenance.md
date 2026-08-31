@@ -22,7 +22,11 @@ The Python checks are separated by responsibility:
 - `static_checks.py` is the small orchestrator for those focused modules; and
 - `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
 
-Behavioural JavaScript tests are grouped by subsystem under `validation/js`. A shared harness executes every registered suite in its own VM context with a named failure and bounded timeout. Syntax and behavioural validation therefore require only two Node processes while preserving isolation between tests.
+The 35 behavioural JavaScript tests are grouped by subsystem under
+`validation/js`. A shared harness executes every registered suite in its own VM
+context with a named failure and bounded timeout. Syntax and behavioural
+validation therefore require only two Node processes while preserving isolation
+between tests.
 
 ## What the validator checks
 
@@ -70,9 +74,10 @@ The validator covers, among other things:
 - runtime write failures, eight bounded retries, stale-state hold/repair,
   migration and one-observation invalid/empty command retirement;
 - Album Art wheel debounce, lazy blur generation, cancellation and bitmap disposal;
-- persistent LAYOUT/SPECTRUM view commands, three-mode layout cycling and
-  divider rules, synchronous transition ordering, InfoStack/Playlist geometry
-  and Album Art square-sizing geometry;
+- persistent LAYOUT/SPECTRUM view commands, four-mode layout cycling and
+  divider rules, synchronous transition ordering, both InfoStack/Playlist width
+  priorities, invariant InfoStack tab sizing and Album Art square-sizing
+  geometry;
 - stale/malformed view-command acknowledgement and runtime-file package hygiene;
 - JS Playlist selection/playback caching, visible-row reuse, cached column geometry and native-call-free row painting;
 - JS Playlist fractional viewport-culling coverage so free/smooth scrolling always loads every row intersecting the visible panel without changing full-row scrollbar semantics;
@@ -95,9 +100,15 @@ The validator covers, among other things:
   profile-relative path resolution, 50-strength blur, crop geometry, 10%
   opacity, artwork-only refreshes, hidden-page deferral, reset defaults and
   source/bitmap/unload disposal without generic-panel submenu allocations;
+- combined-artwork Display toggles and collapsed geometry, independent
+  displayed-image backgrounds, blur and Light/Medium/Dark shading,
+  None/Solid/Sunken borders, default/custom border colours, visible Last.fm
+  automatic acquisition, in-flight de-duplication, bounded retry, centred
+  lifecycle status, console diagnostics, raw-gallery fallback, unreadable-page
+  classification and confirmed-empty-only collapse;
 - configurable Queue selected-background painting and volume-knob indicator
   Default/Custom persistence, reset behaviour and direct paint output;
-- scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;
+- scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, exact parent-space gradient continuation through the panel and input field, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;
 - InfoStack render-model caching and Playlist Manager paint-path state reuse;
 - one seven-field Bottom Controls paint snapshot, reusable JScript gradient
   brushes and cached/coalesced JSplitter gradient rows with geometry-aware

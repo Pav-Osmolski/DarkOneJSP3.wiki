@@ -40,12 +40,12 @@ The DarkOneJSP3 folder and its Columns UI layout are not required for standalone
 The standalone library provides upgraded implementations used directly by DarkOneJSP3, including:
 
 - Album Art — Enhanced
-- Album Notes and MusicBrainz metadata panels
+- Album Notes and MusicBrainz metadata panels, including Album Notes + Album Art
 - JS Playlist
 - Smooth Playlist Manager
 - Queue Viewer
 - Properties
-- Last.fm Biography
+- Last.fm Biography, including Last.fm Bio + Images
 - Last.fm Artist Information
 - Shared colour, reset, performance and UI-cadence utilities
 
@@ -58,6 +58,45 @@ Album Art also provides **Panel sizing** with **Fit square inside panel** and **
 Pending wheel work is cancelled when metadata changes or the script unloads. During unload, active normal and blurred Direct2D bitmaps are explicitly disposed. Blurred artwork is generated lazily only when a blur-using layout paints, and repeated blur requests are coalesced into one deferred operation.
 
 Existing compatible panel entries receive the runtime improvement from the shared `samples\js\albumart.js` file. Loading the current `Album Art.txt` entry also updates the displayed sample name and version.
+
+## Combined image layouts
+
+`Last.fm Bio + Images.txt` places downloaded Last.fm artist imagery beside the
+Biography panel. A visible playing-artist view automatically requests missing
+images without relying on one exact playback second, prevents duplicate active
+requests and retries failed or empty results at a bounded cadence. Completed
+downloads refresh immediately; hidden panels suspend periodic image work and
+unload releases timers, request bookkeeping and Direct2D resources. The empty
+image region centres downloading, retry/error or confirmed-unavailable status,
+and the JScript Panel console records each request, result, file and completion.
+Gallery extraction supports the normal DOM path plus a raw-markup fallback for
+current Last.fm pages. Unrecognised verification, consent or truncated responses
+remain error/retry states and cannot be mistaken for a confirmed-empty gallery.
+
+`Album Notes + Album Art.txt` provides the same two-region presentation for the
+consolidated Album Notes providers and current album artwork. It preserves the
+source, cache, MusicBrainz and diagnostic commands while reusing Album Art's
+lazy blur and resource-lifecycle implementation.
+
+Both samples provide:
+
+- the shared **Colours** and **Background Wallpaper** menus;
+- **Display images** / **Display album art**, which collapses the complete
+  foreground image region when disabled;
+- an independent displayed-image background with enable, blur and
+  Light/Medium/Dark shade controls;
+- None, Solid and Sunken foreground borders with default or custom colours;
+- left/right and top/bottom orientation plus Ctrl+wheel ratio adjustment.
+
+The displayed-image background sits above the generic page background. Disable
+**Image background > Use displayed image as background** to reveal the selected
+page colour or generic wallpaper. When the foreground image is hidden, the same
+appearance controls remain available by right-clicking the text region.
+
+Last.fm Bio + Images places **Hide if no images available** directly below
+Download now. It collapses the region only after a successful Last.fm response
+confirms there are no usable artist images. Network and parsing failures remain
+visible, and a manual retry restores the region while it is active.
 
 ## Rendering and efficiency improvements
 
@@ -77,7 +116,7 @@ DarkOneJSP3 uses these same standalone samples. Its project-specific code adds l
 
 ## Validation
 
-The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, shared wallpaper path/blur/render/disposal behaviour, generic context-menu routing without inactive enhanced submenus, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
+The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, shared wallpaper path/blur/render/disposal behaviour, generic context-menu routing without inactive enhanced submenus, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. Combined-layout tests additionally cover collapsed image geometry, independent image backgrounds, blur/shade choices, all border styles and colours, visible Last.fm automatic acquisition, in-flight request de-duplication and bounded retry. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
 
 ## Benefits for other themes
 

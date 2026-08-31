@@ -1,13 +1,26 @@
 # Release History
 
-## v1.0.23 — Patched Waveform Minibar integration
+## v1.1.0 — Combined information, artwork and waveform integration
 
+- Added **Album Notes + Album Art**, combining the consolidated multi-provider Album Notes panel with current album artwork and left/right or top/bottom ratio controls.
+- Modernised **Last.fm Bio + Images** to the current Biography baseline with complete author metadata, reset compatibility, bounded small-panel geometry and deterministic cleanup.
+- Added the enhanced **Colours** and **Background Wallpaper** menus to both combined entries. Their displayed artwork is an independent full-panel background layer with enable, blur and Light/Medium/Dark controls; disabling it reveals the selected page colour or generic wallpaper.
+- Added **Display images** / **Display album art** commands that collapse the foreground image region completely, plus None, Solid and Sunken foreground borders with default or custom colours. The controls remain accessible from the text region while the image is hidden.
+- Made visible Last.fm combined panels request missing playing-artist imagery without depending on one exact playback second. Active requests are de-duplicated, failed or empty results use at most three attempts separated by 30 seconds, and **Download now** remains immediate.
+- Refreshed completed artist-image downloads immediately, suspended periodic image work while hidden, and released image-cycle timers, request bookkeeping and normal/blurred Direct2D bitmaps deterministically.
+- Added centred Last.fm image acquisition states for downloading, retry/error and confirmed-unavailable results, plus request/result/file/completion diagnostics in the JScript Panel console.
+- Added raw-markup recovery for current Last.fm galleries when JScript Panel DOM conversion yields no nodes. Unrecognised verification, consent or truncated responses now remain retryable errors and cannot be misreported as **No images available**.
+- Added **Hide if no images available** below Download now. It collapses the region only after a successful empty Last.fm result, keeps temporary failures visible and restores the region during a manual retry. Repeated Download now clicks no longer duplicate an active artist request.
+- Expanded **LAYOUT** to four persistent modes with an InfoStack-priority two-column view. The earlier InfoStack/Playlist mode keeps InfoStack at its standard width; the new mode keeps Playlist at its standard right-column width and expands InfoStack into the remainder.
+- Kept InfoStack's automatic tab font, padding and tab-area height identical in the expanded layout by supplying its real main-area reference width.
+- Fixed Quick Search's Normal and Error **Transparent / inherit parent** backgrounds so they reproduce the exact Bottom-area surface instead of flattening it to one colour. The optional linear gradient now continues through both the complete panel and the input field at the correct parent-space offset.
+- Extended the bottom-area geometry message with Quick Search's offset, retained backward parsing and made gradient-only state changes repaint inherited Quick Search surfaces immediately.
 - Updated the required component to the public Windows x64 **Waveform Minibar 1.2.69-patched** release and replaced the former foobar2000 component-page reference with the maintained [patched-release page](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases).
 - Documented all seven playback-rate choices—25, 30, 50, 60, 100, 120 and 144 FPS—the persistent default-on **Enable anti-aliasing** command and the performance trade-off between lower and high-refresh rates.
 - Documented immediate event-driven native ancestor repaint handling for pseudo-transparent solid and gradient backgrounds. The normal path requires no DarkOneJSP3-specific plugin communication or polling, with an automatic guarded 100 ms fallback if native subscription setup is unavailable.
 - Documented host child clipping and last-completed-composite retention, which prevent unrelated Playlist, Playlist Manager and InfoStack repaints from briefly covering or blanking the waveform.
 - Added troubleshooting for stale backgrounds, click-triggered flashes, anti-aliased colour-key fringes and high playback CPU use while preserving the existing JSplitter `SupportPseudoTransparency` host opt-in.
-- Hardened release validation around the patched component URL, version, FPS set, anti-aliasing control and event-driven refresh contract; advanced the release validator to **0.10.32**.
+- Expanded required-file, documentation, source-contract, lifecycle and runtime regression coverage for the patched Waveform Minibar contract, combined appearance controls, Last.fm acquisition and raw-gallery recovery, explicit Album Art composition mode, all four main layouts and aligned Quick Search gradient inheritance. Advanced Last.fm Bio + Images to **0.1.7**, Album Notes + Album Art to **0.6.11**, Album Art to **0.1.4**, Main Columns to **0.7.41**, InfoStack to **0.6.33**, Quick Search to **0.1.21**, sample defaults to **0.1.4**, the combined-artwork helper to **0.1.0**, shared bottom-area appearance to **0.3.1** and the release validator to **0.10.38**.
 
 ## v1.0.22 — Shared InfoStack background wallpapers
 
