@@ -78,6 +78,14 @@ consolidated Album Notes providers and current album artwork. It preserves the
 source, cache, MusicBrainz and diagnostic commands while reusing Album Art's
 lazy blur and resource-lifecycle implementation.
 
+Both combined titles reserve their full font height before the upper scroll
+arrow in either orientation, including at larger fonts and DPI.
+`header_gap = _scale(0)` is the visually aligned baseline; increasing it adds
+display-scaled spacing. The separate two-pixel control inset compensates for the
+arrow glyph's built-in top padding. The Biography text region remains bounded
+to the visible panel in both orientations, so its lower scroll arrow appears
+whenever additional text is available.
+
 Both samples provide:
 
 - the shared **Colours** and **Background Wallpaper** menus;

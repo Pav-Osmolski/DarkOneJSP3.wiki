@@ -197,6 +197,11 @@ Right-click the text region to restore a hidden foreground image. Right-click
 the image region for orientation and image-specific commands. Ctrl+wheel over
 either region changes the image-to-text ratio.
 
+The combined entries use `header_gap = _scale(0)` as the visually aligned title
+and upper-scroll-arrow baseline. Increase the value near the top of an entry
+script to add display-scaled spacing. The separate two-pixel scroll-button inset
+accounts for the arrow glyph's built-in top padding.
+
 Last.fm Bio + Images also provides **Download now** and **Automatic downloads**.
 With Automatic downloads enabled, a visible panel using **Prefer now playing**
 requests the playing artist when its local image folder is empty. One request
@@ -1444,6 +1449,13 @@ When AllMusic is the active note source, its additional actions include:
 
 These tools provide manual recovery when automatic page lookup is blocked or a
 specific edition URL is required.
+
+Automatic retrieval first checks AllMusic's dedicated review response. If that
+response contains no review body, the full album page is tried only as a strict
+fallback: it must expose a semantic or recognised editorial-review container.
+Streaming/account prompts, navigation, section labels and footer text are
+ignored. Page-shell text cached by an earlier test build is removed
+automatically when that album is next loaded.
 
 ### MusicBrainz Releases and Links views
 

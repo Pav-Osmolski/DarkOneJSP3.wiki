@@ -105,7 +105,9 @@ The validator covers, among other things:
   None/Solid/Sunken borders, default/custom border colours, visible Last.fm
   automatic acquisition, in-flight de-duplication, bounded retry, centred
   lifecycle status, console diagnostics, raw-gallery fallback, unreadable-page
-  classification and confirmed-empty-only collapse;
+  classification and confirmed-empty-only collapse, plus zero-baseline title
+  clearance with explicit scroll-arrow top-inset compensation and bounded
+  Last.fm Biography height that keeps the lower scroll control visible;
 - configurable Queue selected-background painting and volume-knob indicator
   Default/Custom persistence, reset behaviour and direct paint output;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, exact parent-space gradient continuation through the panel and input field, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;

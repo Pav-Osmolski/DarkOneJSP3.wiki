@@ -1,5 +1,14 @@
 # Release History
 
+## v1.1.1 — Album-review and combined-header corrections
+
+- Hardened the AllMusic full-album-page fallback so it accepts only a semantic or recognised editorial-review container. Generic streaming/account prompts, navigation, section labels and footer text can no longer be saved when an album has no review.
+- Added conservative removal of page-shell text cached by earlier builds while preserving bare review-endpoint fragments. Console diagnostics now distinguish a genuinely missing review from ignored page chrome.
+- Reserved the complete title-line height before the upper scroll control in **Album Notes + Album Art**, **Last.fm Bio + Images** and the legacy **AllMusic + Album Art** composition.
+- Made `header_gap = _scale(0)` the visually aligned baseline and accounted separately for the arrow glyph's two-pixel top inset. Positive gap values now add spacing intuitively without requiring a negative default.
+- Corrected Last.fm Bio + Images text-region height after reserving the header. Its lower scroll button now stays inside the visible top/bottom layout and the down arrow appears whenever more biography text is available.
+- Expanded parser, cache-rejection, combined-panel title-clearance and scroll-control validation. Advanced Last.fm Bio + Images to **0.1.10**, AllMusic to **0.6.5**, AllMusic + Album Art to **0.6.6**, Album Notes to **0.6.11**, Album Notes + Album Art to **0.6.13**, the legacy AllMusic-slot entry to **0.6.7** and the release validator to **0.10.43**.
+
 ## v1.1.0 — Combined information, artwork and waveform integration
 
 - Added **Album Notes + Album Art**, combining the consolidated multi-provider Album Notes panel with current album artwork and left/right or top/bottom ratio controls.
