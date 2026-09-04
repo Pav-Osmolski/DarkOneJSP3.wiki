@@ -218,6 +218,14 @@ successful Last.fm response with no usable images is reported as **No images
 available**. The JScript Panel console records request starts, returned image
 counts, queued and saved files, failures and the completion summary.
 
+The downloader classifies HTTP errors before gallery parsing. Transport
+failures, HTTP 408/425/429 and 5xx responses remain retryable; permanent HTTP
+errors stop automatic retries until **Download now** is used. Console diagnostics
+include the HTTP reason, response length, selected content/CDN headers and a
+short sanitised response preview. A successful response containing neither a
+recognised gallery nor a confirmed-empty marker remains **Last.fm page could not
+be read**, distinct from **No images available**.
+
 The downloader reads the normal Last.fm gallery structure first and can recover
 current gallery URLs directly from the raw page markup if JScript Panel's DOM
 conversion returns no usable nodes. A successful request containing neither a

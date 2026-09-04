@@ -105,9 +105,17 @@ The validator covers, among other things:
   None/Solid/Sunken borders, default/custom border colours, visible Last.fm
   automatic acquisition, in-flight de-duplication, bounded retry, centred
   lifecycle status, console diagnostics, raw-gallery fallback, unreadable-page
-  classification and confirmed-empty-only collapse, plus zero-baseline title
+  classification and confirmed-empty-only collapse; the observed 136-character
+  HTTP 502 response is checked for transient status classification, selected
+  safe-header reporting and sanitised preview output, while permanent HTTP
+  errors suppress automatic retry without disabling **Download now**; plus zero-baseline title
   clearance with explicit scroll-arrow top-inset compensation and bounded
-  Last.fm Biography height that keeps the lower scroll control visible;
+  Last.fm Biography height that keeps the lower scroll control visible, plus
+  shared single-render text-edge fading that composites a reusable transparent
+  TextLayout surface through a cached continuous alpha mask only where the
+  corresponding up/down arrow is visible and leaves the arrow glyph outside the
+  faded draw path;
+- InfoStack geometry changes stay on the lightweight resize path; scroll-edge fade validation requires the single-render `DrawImageWithMask` path with a cached continuous vertical alpha mask, and rejects the former per-pixel TextLayout redraw loop;
 - configurable Queue selected-background painting and volume-knob indicator
   Default/Custom persistence, reset behaviour and direct paint output;
 - scripted Quick Search result-mode persistence, persistent-GUID-plus-mask Standard-results lock ownership/refresh and rename/target cleanup, scoped reset behaviour, responsive defaults, fixed-path custom PNG safeguards, shared Normal/Error background inheritance, exact parent-space gradient continuation through the panel and input field, configurable Border colour, genuinely borderless Frame None, integer-aligned coordinates for exact Enabled/Sunken edges and corners, rejection of centred outline-stroke regressions and conditional JS Playlist **Search for same** bridge behaviour;

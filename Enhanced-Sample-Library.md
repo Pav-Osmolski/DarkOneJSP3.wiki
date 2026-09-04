@@ -72,6 +72,11 @@ and the JScript Panel console records each request, result, file and completion.
 Gallery extraction supports the normal DOM path plus a raw-markup fallback for
 current Last.fm pages. Unrecognised verification, consent or truncated responses
 remain error/retry states and cannot be mistaken for a confirmed-empty gallery.
+HTTP status and headers are retained so non-2xx responses never enter the
+gallery parser. Transient transport, 408/425/429 and 5xx failures remain
+retryable; diagnostics record the HTTP reason, response length, selected safe
+headers and a short sanitised body preview. Permanent HTTP errors require a
+manual **Download now** retry.
 
 `Album Notes + Album Art.txt` provides the same two-region presentation for the
 consolidated Album Notes providers and current album artwork. It preserves the
@@ -84,7 +89,15 @@ arrow in either orientation, including at larger fonts and DPI.
 display-scaled spacing. The separate two-pixel control inset compensates for the
 arrow glyph's built-in top padding. The Biography text region remains bounded
 to the visible panel in both orientations, so its lower scroll arrow appears
-whenever additional text is available.
+whenever additional text is available. Scrollable DirectWrite text also fades
+linearly over a small display-scaled band only at edges where the matching
+scroll arrow is visible. The scrolled TextLayout is rendered once to a reusable
+transparent surface and composited through a cached continuous vertical alpha
+mask, so the fade stays smooth at high DPI without repeatedly redrawing the
+full layout for every fade pixel. The text alpha fades out while the arrow glyph
+itself stays fully opaque. The same shared rendering is used by Album
+Notes/AllMusic, Last.fm Biography, Play Log, Console and Text Reader; styled
+Console ranges keep their individual colours while fading.
 
 Both samples provide:
 
@@ -124,7 +137,7 @@ DarkOneJSP3 uses these same standalone samples. Its project-specific code adds l
 
 ## Validation
 
-The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, shared wallpaper path/blur/render/disposal behaviour, generic context-menu routing without inactive enhanced submenus, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. Combined-layout tests additionally cover collapsed image geometry, independent image backgrounds, blur/shade choices, all border styles and colours, visible Last.fm automatic acquisition, in-flight request de-duplication and bounded retry. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
+The release validator stages `user-components-x64` by itself, with no DarkOneJSP3 directory, and resolves every distributed sample entry import. It also checks legacy `helpers.txt` fallbacks, neutral and legacy reset notifications, property compatibility, the optional page-background alias, Dynamic page-colour restoration, shared wallpaper path/blur/render/disposal behaviour, generic context-menu routing without inactive enhanced submenus, native colour-picker conversion and return validation, Album Art wheel behaviour, lazy blur lifecycle and explicit bitmap disposal. Combined-layout tests additionally cover collapsed image geometry, independent image backgrounds, blur/shade choices, all border styles and colours, visible Last.fm automatic acquisition, in-flight request de-duplication and bounded retry, plus the single-render masked text-edge fade, cached vertical gradient mask and arrow-visibility binding. It also validates native-call-free playlist painting, row/geometry reuse, Queue Viewer fallback scan budgets, empty-space deselection and read-only standalone behaviour, and current Display API usage.
 
 ## Benefits for other themes
 

@@ -1,5 +1,15 @@
 # Release History
 
+## v1.1.2 — Last.fm diagnostics and scroll-edge text fading
+
+- Forwarded HTTP status and response headers through both Last.fm image entry points. Non-2xx responses are classified before gallery parsing, so Last.fm's observed 136-character **502 Bad Gateway** response is identified as an upstream failure rather than an unrecognised gallery.
+- Added bounded HTTP diagnostics with reason, response length, selected non-sensitive content/CDN headers and a sanitised short body preview. Transient transport, 408/425/429 and 5xx failures remain retryable and can honour `Retry-After`; permanent HTTP errors require **Download now**.
+- Added a small display-scaled linear alpha fade to scrollable DirectWrite text wherever the matching up/down arrow is visible. Only text fades; the arrow glyphs remain fully opaque, so partially clipped lines no longer end at a hard edge while scrolling.
+- Applied the shared treatment to Album Notes and its AllMusic provider, Last.fm Biography, Play Log, Console and Text Reader, including the Last.fm Bio + Images and legacy AllMusic + Album Art overrides. Styled Console colour ranges retain their colours while their existing alpha is multiplied by the fade.
+- Fixed high-DPI fade banding exposed when the InfoStack tab strip changes the active page height. The overall fade remains display-scaled, but now uses a native continuous alpha-gradient mask so a partially clipped line stays smooth regardless of page-height alignment. No forced child repaint is required.
+- Removed the expensive per-pixel DirectWrite redraw loop from the fade path. The scrolled TextLayout is rendered once into a reusable transparent surface and then composited through a cached one-pixel-wide vertical mask, preventing rapid wheel scrolling in the combined text/artwork panels from monopolising the foobar2000 UI thread.
+- Extended release validation for the masked single-render fade path and arrow-visibility binding, including rejection of the old per-band TextLayout loop. Advanced Last.fm Bio + Images to **0.1.12**, Last.fm Bio to **0.1.5**, AllMusic to **0.6.6**, AllMusic + Album Art to **0.6.7**, Album Notes to **0.6.12**, Album Notes + Album Art to **0.6.14**, the legacy AllMusic-slot entry to **0.6.8**, the InfoStack controller to **0.6.34** and the release validator to **0.10.48**.
+
 ## v1.1.1 — Album-review and combined-header corrections
 
 - Hardened the AllMusic full-album-page fallback so it accepts only a semantic or recognised editorial-review container. Generic streaming/account prompts, navigation, section labels and footer text can no longer be saved when an album has no review.
@@ -7,7 +17,7 @@
 - Reserved the complete title-line height before the upper scroll control in **Album Notes + Album Art**, **Last.fm Bio + Images** and the legacy **AllMusic + Album Art** composition.
 - Made `header_gap = _scale(0)` the visually aligned baseline and accounted separately for the arrow glyph's two-pixel top inset. Positive gap values now add spacing intuitively without requiring a negative default.
 - Corrected Last.fm Bio + Images text-region height after reserving the header. Its lower scroll button now stays inside the visible top/bottom layout and the down arrow appears whenever more biography text is available.
-- Expanded parser, cache-rejection, combined-panel title-clearance and scroll-control validation. Advanced Last.fm Bio + Images to **0.1.10**, AllMusic to **0.6.5**, AllMusic + Album Art to **0.6.6**, Album Notes to **0.6.11**, Album Notes + Album Art to **0.6.13**, the legacy AllMusic-slot entry to **0.6.7** and the release validator to **0.10.43**.
+- Advanced AllMusic to **0.6.5**, AllMusic + Album Art to **0.6.6**, Album Notes to **0.6.11**, Album Notes + Album Art to **0.6.13**, the legacy AllMusic-slot entry to **0.6.7** and Last.fm Bio + Images through the v1.1.1 combined-header revisions.
 
 ## v1.1.0 — Combined information, artwork and waveform integration
 
