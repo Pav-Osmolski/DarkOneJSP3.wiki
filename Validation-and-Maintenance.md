@@ -22,7 +22,7 @@ The Python checks are separated by responsibility:
 - `static_checks.py` is the small orchestrator for those focused modules; and
 - `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
 
-The 35 behavioural JavaScript tests are grouped by subsystem under
+The 36 behavioural JavaScript tests are grouped by subsystem under
 `validation/js`. A shared harness executes every registered suite in its own VM
 context with a named failure and bounded timeout. Syntax and behavioural
 validation therefore require only two Node processes while preserving isolation
@@ -32,6 +32,12 @@ between tests.
 
 The validator covers, among other things:
 
+- explicit release-file inventory and bitmap headers/payload bounds;
+- recursive sample entry checks, including `samples/basic`;
+- complete six-controller/fourteen-panel title, source, type and version contracts;
+- executed Waveform geometry and scroll-fade replacement/unload lifecycles;
+- bounded Last.fm image history, missing-callback deadlines and late-callback isolation;
+- per-suite timer cleanup and an outer 60-second Node process deadline;
 - required package, documentation, controller, wrapper, sample and bitmap files;
 - build metadata, durable layout-manifest contracts, release-version agreement
   and panel source-header version agreement;
@@ -82,6 +88,7 @@ The validator covers, among other things:
 - JS Playlist selection/playback caching, visible-row reuse, cached column geometry and native-call-free row painting;
 - JS Playlist fractional viewport-culling coverage so free/smooth scrolling always loads every row intersecting the visible panel without changing full-row scrollbar semantics;
 - control-panel object reuse during resizing and Display font/value-measurement caching;
+- proportional `DOJSP3.Waveform` vertical inset within `DOJSP3.DisplayStack`, with rejection of the retired fixed 20 px spacer;
 - direct Dot Matrix sprite rendering without mutable composite bitmap rebuilding;
 - direct Queue Viewer state publication and writable command serialisation,
   processed-command removal, bounded failed-publication retry,
@@ -135,7 +142,9 @@ The validator covers, among other things:
 - compatibility-mirror and generated-adapter synchronisation;
 - playlist rendering, scrolling and refresh-cadence safeguards;
 - Album Notes source, identity, cache and request-state behaviour;
-- documentation headings, links, current version and installation paths;
+- documentation headings, current version and installation paths;
+- clickable Installation/Configuration/Troubleshooting Contents links with GitHub-style heading-anchor validation;
+- Markdown-only `DarkOneJSP3/docs` packaging, canonical document filenames, retired `.txt` reference rejection, local file/heading-link integrity and fixed-width fenced-structure protection;
 - one-layout FCL metadata requiring the scripted queue and search panels;
 - rejection of obsolete external queue/search dependency and alternate-layout
   references throughout distributed text, source and metadata files;
@@ -175,6 +184,31 @@ js_data\darkonejsp3.quicksearch-context-tags.json
 
 The repository `.gitignore` and validator both enforce this boundary.
 
+## Validate and build both packages
+
+Keep the Wiki checkout separate from the full release tree. From the package root:
+
+```text
+python DarkOneJSP3/tools/validate_release.py . --wiki ../wiki
+python DarkOneJSP3/tools/test_validation.py
+python DarkOneJSP3/tools/build_release.py . --wiki ../wiki --output ../release-output
+```
+
+The builder requires both trees to pass, then writes the full ZIP, Wiki ZIP and a
+JSON report containing archive and per-file SHA-256 hashes. It normalises member
+order, timestamps and permissions and checks the actual ZIP members against the
+validated source. Use a fresh output directory; existing outputs are not overwritten.
+Byte-identical output assumes the same Python/zlib toolchain and input bytes.
+
+`release-inventory.json` is a reviewed path allowlist, not an automatically updated
+list of whatever happens to be present. Update it deliberately when adding or
+removing release files. The optional FCL is excluded from semantic validation;
+packaging only copies and hashes its bytes without changing them.
+
+The mutation tests intentionally damage temporary copies and confirm rejection.
+They do not modify the supplied release tree. These automated checks do not replace
+live Windows/foobar2000 testing of rendering, resizing, menus and network callbacks.
+
 ## Compatibility mirrors
 
 Some files intentionally provide legacy aliases or component-local mirrors. One canonical source is used, and the synchronisation utility plus validator ensure generated or mirrored copies remain consistent where required.
@@ -209,9 +243,7 @@ Before opening a focused pull request:
 
 ## Source documents
 
-- [Validation report](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/VALIDATION_REPORT.txt)
+- [Validation report](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/VALIDATION_REPORT.md)
 - [Release validator](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/validate_release.py)
 - [Mirror synchronisation utility](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/sync_mirrors.py)
 - [Issue tracker](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
-
-- Waveform child pseudo-transparency enables `SupportPseudoTransparency` on `DOJSP3.Waveform` and is covered by runtime/static validation.

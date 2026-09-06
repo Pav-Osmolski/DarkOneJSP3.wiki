@@ -8,6 +8,7 @@ use [Installation and Upgrading](Installation-and-Upgrading). For exact current 
 
 ## Original DarkOne2021 structure
 
+```text
 Panel Stack Splitter 01
   Panel Stack Splitter 02
     Panel Stack Splitter 03
@@ -23,6 +24,7 @@ Panel Stack Splitter 01
       Display
       Waveform Minibar
     Right Controls
+```
 
 DarkOneJSP3 replaces each numbered Panel Stack Splitter with the corresponding
 numbered JSplitter controller.
@@ -30,15 +32,15 @@ numbered JSplitter controller.
 ## Architectural changes
 
 - PSS title-format scripts became ordinary JavaScript controllers.
-- Numeric child indexes became stable DOJSP3.* custom-title identifiers.
+- Numeric child indexes became stable `DOJSP3.*` custom-title identifiers.
 - PSS global variables became persistent JSplitter/JScript Panel properties.
-- $movepanel/$showpanel operations became PanelObject.Move/Show calls.
+- `$movepanel`/`$showpanel` operations became `PanelObject.Move`/`Show` calls.
 - GDI resources were migrated to JScript Panel 3 DirectWrite/Direct2D handling.
 - ActiveX and WScript dependencies were removed.
 - State owned by a panel remains with that panel instead of being duplicated in
   the root layout script.
 - Deliberate compatibility mirrors have one canonical source and are checked
-  by tools\sync_mirrors.py and the release validator.
+  by `tools/sync_mirrors.py` and the release validator.
 
 ## Preserved behaviour
 
@@ -53,10 +55,10 @@ numbered JSplitter controller.
 
 ## Important migration rules
 
-- The fourth InfoStack child is DOJSP3.AlbumNotes and loads Album Notes.txt.
+- The fourth InfoStack child is `DOJSP3.AlbumNotes` and loads `Album Notes.txt`.
 - Rebuild migrated layouts against the exact current hierarchy and titles.
 - Visible InfoStack labels can be customised independently from custom titles.
-- Hotfixes do not update DarkOneJSP3.fcl. Verify any imported file against the
+- Hotfixes do not update `DarkOneJSP3.fcl`. Verify any imported file against the
   current panel map and export a fresh local backup after migration.
 - Existing persistent settings are generally retained. Where property names
   changed, DarkOneJSP3 performs targeted migration when supported.

@@ -1,5 +1,18 @@
 # DarkOneJSP3 Troubleshooting
 
+## Contents
+
+1. [Before troubleshooting](#1-before-troubleshooting)
+2. [Layout and startup](#2-layout-and-startup)
+3. [Display, controls and InfoStack](#3-display-controls-and-infostack)
+4. [Playlists and queue](#4-playlists-and-queue)
+5. [Quick Search and waveform](#5-quick-search-and-waveform)
+6. [Album Notes, AllMusic and MusicBrainz](#6-album-notes-allmusic-and-musicbrainz)
+7. [Finding panel menus and settings](#7-finding-panel-menus-and-settings)
+8. [Factory reset](#8-factory-reset)
+9. [Performance and smoothness](#9-performance-and-smoothness)
+10. [Diagnostics to include in a bug report](#10-diagnostics-to-include-in-a-bug-report)
+
 ## 1. Before troubleshooting
 
 1. Restart foobar2000.
@@ -647,6 +660,19 @@ request is active. If Last.fm successfully returns no usable images, the panel
 shows **No images available**. Enable **Hide if no images available** to give
 that region back to the biography; the setting does not hide temporary
 failures, and Download now reveals the region during another manual attempt.
+
+### Image download remains pending or times out
+
+An HTTP request without a callback expires after 45 seconds; a file-download
+batch expires after 120 seconds. Deadlines continue while the panel is hidden.
+The console reports the timeout, and eligible automatic retries wait at least
+another 30 seconds. A late callback cannot finish a newer request.
+
+Because the native file callback identifies only its destination path, a timed-out
+path is not queued again until that callback arrives. Other image paths can still
+be downloaded. If the safety limit of 256 outstanding/quarantined file paths is
+reached, allow native transfers to finish before reloading the panel. Reloading
+clears the in-memory bookkeeping; it does not cancel native transfers.
 
 ### Combined sample image area is missing
 

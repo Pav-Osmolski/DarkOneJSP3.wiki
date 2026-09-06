@@ -87,5 +87,5 @@ History](Release-History).
 - [Repository](https://github.com/Pav-Osmolski/DarkOneJSP3)
 - [Latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest)
 - [Issues](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
-- [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.txt)
+- [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.md)
 - [Credits and attribution](Credits-and-Attribution)

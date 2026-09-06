@@ -1,5 +1,15 @@
 # DarkOneJSP3 Installation and Upgrading
 
+## Contents
+
+1. [Requirements](#1-requirements)
+2. [Back up first](#2-back-up-first)
+3. [Fresh installation](#3-fresh-installation)
+4. [Building or restoring the Columns UI layout](#4-building-or-restoring-the-columns-ui-layout)
+5. [Post-install checklist](#5-post-install-checklist)
+6. [Upgrading and hotfixes](#6-upgrading-and-hotfixes)
+7. [Rollback](#7-rollback)
+
 ## 1. Requirements
 
 Install these components before building or restoring the layout:

@@ -1,5 +1,19 @@
 # Release History
 
+## v1.1.3 — Markdown documentation and release hardening
+
+- Rebalanced **DOJSP3.Waveform** vertically inside **DOJSP3.DisplayStack**. Waveform Minibar uses roughly the upper two-thirds of its child surface for visible waveform content, so the host now uses a proportional quarter-of-lower-region inset instead of the legacy fixed 20 px spacer. This produces matching apparent breathing room above and below and scales naturally with the bottom-area height.
+- Converted the complete maintained `DarkOneJSP3/docs` set from legacy `.txt` files to native Markdown (`.md`). Existing underline-style headings were normalised to ATX Markdown headings for consistent GitHub and editor rendering.
+- Updated repository links, documentation cross-references, layout-manifest metadata and validator expectations to use the new Markdown filenames. No maintained `.txt` documentation remains under `DarkOneJSP3/docs`.
+- Corrected whitespace-sensitive structures exposed by GitHub rendering after the conversion. Layout trees, script/controller assignments, folder maps, profile paths, persistent-property groups and other fixed-width examples now use explicit fenced `text` blocks rather than TXT-era spacing.
+- Made `INSTALLATION.md`, `CONFIGURATION_GUIDE.md` and `TROUBLESHOOTING.md` Contents entries clickable against their matching GitHub heading anchors. The Installation and Troubleshooting Wiki pages now include the same high-level navigation.
+- Hardened release validation so the canonical Markdown document set is required, retired documentation filenames cannot be reintroduced or referenced by current package material, local file/heading links must resolve, numbered Contents entries must be clickable and fixed-width fenced structures cannot silently collapse back into ordinary paragraphs.
+- Added explicit replacement/unload disposal for scroll-fade images while retaining unchanged-cache reuse and single-render compositing.
+- Bounded Last.fm image history to 256 artists and concurrent downloads to 32 artists. HTTP requests expire after 45 seconds and file batches after 120 seconds, including while hidden. Late callbacks cannot complete newer requests; expired file paths remain quarantined until completion, with at most 256 tracked paths.
+- Added executed Waveform geometry and fade-lifecycle tests, recursive basic-sample checks, exact manifest contracts, malformed-JSON diagnostics, process deadlines and timer cleanup. Split source contracts by subsystem and added validator mutation tests.
+- Added an explicit release inventory, shared full-documentation/Wiki checks and reproducible archive packaging with per-file SHA-256 reports. Corrected component-link formatting, the migration-tree fence and an orphan validation bullet.
+- Advanced the release validator to **0.10.52**. The bundled FCL remains byte-for-byte unchanged; the shared enhanced-sample helpers include the lifecycle and download hardening above.
+
 ## v1.1.2 — Last.fm diagnostics and scroll-edge text fading
 
 - Forwarded HTTP status and response headers through both Last.fm image entry points. Non-2xx responses are classified before gallery parsing, so Last.fm's observed 136-character **502 Bad Gateway** response is identified as an upstream failure rather than an unrecognised gallery.
@@ -424,7 +438,7 @@ Superseded test builds used while diagnosing native picker detection, signatures
 
 The repository contains the complete project history:
 
-- [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.txt)
+- [Full changelog](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/docs/CHANGELOG.md)
 - [GitHub releases](https://github.com/Pav-Osmolski/DarkOneJSP3/releases)
 
 The GitHub Releases page is the source of truth for the current published package and any releases newer than this history page.
