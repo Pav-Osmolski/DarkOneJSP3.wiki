@@ -5,6 +5,7 @@
 - [Installation and Upgrading](Installation-and-Upgrading)
 - [Layout and Panel Map](Layout-and-Panel-Map)
 - [Configuration Guide](Configuration-Guide)
+- [Theme Manager](Theme-Manager)
 - [Enhanced Sample Library](Enhanced-Sample-Library)
 - [Architecture and Repository Structure](Architecture-and-Repository-Structure)
 - [Troubleshooting](Troubleshooting)

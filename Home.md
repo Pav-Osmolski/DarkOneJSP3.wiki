@@ -27,6 +27,8 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 - Modern six-controller JSplitter layout with persistent panel settings.
 - Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
+- Optional v1.2.0 Theme Manager page with readable JSON themes, protected
+  defaults and coordinated panel styling.
 - Artwork-derived Dynamic colours for every information page, with independent
   page-background and text choices plus Queue selection colour.
 - Independent Biography, Last.fm, Album Notes, Queue and Properties wallpapers

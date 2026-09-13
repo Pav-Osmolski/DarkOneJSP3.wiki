@@ -336,7 +336,7 @@ Button depth
 - Medium
 - Strong
 
-Button roundness
+Button roundness (%)
 - Automatic / follow button style
 - Square (0%)
 - Subtle (20%)
@@ -403,8 +403,31 @@ volume-write frequency above the protected 16 ms maximum cadence.
 ### DarkOne Tools
 
 DarkOne Tools is available only from the optional **TOOLS** button described
-above. Its top-level menu places **Buttons** immediately after **Appearance**
-for shorter access to shared button appearance.
+above. Its first command is **Theme Manager**, followed by **Appearance** and
+**Buttons**.
+
+### Theme Manager
+
+Menu path: DarkOne Tools > Theme Manager
+
+Selects the optional `DOJSP3.ThemeManager` InfoStack page. It manages readable
+JSON themes under `DarkOneJSP3\themes`; see [Theme Manager](Theme-Manager).
+**Capture current** refreshes its unsaved draft from available DarkOneJSP3
+panels while reporting and preserving any conflicting shared field. Its
+file-backed bridge includes JSplitter-owned settings, and Theme availability
+cannot substitute for the saved **Theme tab visible** preference.
+The InfoStack label is **Theme**. Its horizontal tab can be hidden independently
+while TOOLS and INFOSTACK access remain available. The Manager category controls
+the Theme Manager's own font size and automatic base scale.
+The Colours category provides independent Custom, Dynamic and Off types and
+colour values for JS Playlist and Playlist Manager. Controls includes dedicated
+Quick Search text, background and border colours, plus its independent fixed
+font size and automatic base scale. InfoStack's similarly named controls affect
+only the tab strip.
+Theme Apply preserves the resolved Theme child's structural availability and
+uses the same coordinated bottom-area commit as the direct Appearance menu.
+The matching cross-host theme command shares that boundary and updates Bottom
+Controls in place, avoiding a delayed replay or host reload.
 
 ### Appearance
 

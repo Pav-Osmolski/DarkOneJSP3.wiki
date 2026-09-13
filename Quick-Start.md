@@ -43,7 +43,8 @@ The recommended method is to build the Columns UI hierarchy from the exact [Layo
 
 After restarting foobar2000:
 
-1. Confirm all six InfoStack tabs work.
+1. Confirm all six original InfoStack tabs work. For the v1.2.0 WIP, also add
+   and test the optional [Theme Manager](Theme-Manager) page.
 2. Confirm Album Notes loads without a child-panel error.
 3. Confirm `DOJSP3.Queue` loads `DarkOneJSP3\jscript\DarkOneJSP3 - Queue Viewer.txt`.
 4. Right-click a queue entry and confirm the writable remove and reorder commands are available when the queue is non-empty.

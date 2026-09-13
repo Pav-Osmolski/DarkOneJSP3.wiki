@@ -132,6 +132,23 @@ DarkOneJSP3\jsplitter\loaders\JSplitter 06 - Display and Waveform.txt
 Each loader enables the intended draw mode and imports its maintained external
 controller script.
 
+### Add Theme Manager for the v1.2.0 WIP
+
+The bundled FCL predates Theme Manager and is intentionally unchanged. Add a
+seventh JScript Panel 3 child to `DOJSP3.InfoStack`, title it exactly
+`DOJSP3.ThemeManager`, and load:
+
+```text
+DarkOneJSP3\jscript\DarkOneJSP3 - Theme Manager.txt
+```
+
+See [Theme Manager](Theme-Manager). Without the optional child, existing
+layouts work normally and TOOLS > Theme Manager displays setup instructions.
+InfoStack discovers the child through its availability announcement or a
+short-lived presence beacon, avoiding blind startup probes, missing-panel
+errors and delays in the stock six-child layout. TOOLS > Theme Manager remains
+an authoritative guarded lookup if startup discovery has not completed.
+
 ### Optional FCL convenience
 
 The full package contains a maintainer-exported convenience file at:
@@ -269,7 +286,8 @@ as the consolidated InfoStack child.
 ## 5. Post-install checklist
 
 1. Restart foobar2000.
-2. Confirm that all six InfoStack tabs can be selected.
+2. Confirm the six original InfoStack tabs. If Theme Manager was added, confirm
+   its optional seventh tab and TOOLS command too.
 3. Confirm that Album Notes opens without a child-panel error.
 4. Confirm that `DOJSP3.Queue` is a JScript Panel 3 instance loading the
    DarkOneJSP3 Queue Viewer wrapper.

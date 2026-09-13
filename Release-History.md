@@ -1,5 +1,138 @@
 # Release History
 
+## v1.2.0 — Theme Manager
+
+- Final release review fixed an in-flight Apply/draft-edit race, blocked Capture
+  during Apply, handled capture timer failures and preserved reset/delete error
+  statuses. Theme Manager is 0.1.14.
+
+- JS Playlist scrolling dialogs preserve unchanged values, reject blank and
+  non-finite input, and retain Automatic (0) free-scroll distance on OK.
+  Its smoothness path already updated in place without reloading.
+
+- Smooth Playlist Manager smoothness and wheel row-step dialogs update live
+  without reloading. Repeated OK is a no-op; cancelled, blank or invalid input
+  leaves preferences unchanged. Regression tests preserve non-Compact row
+  spacing and disabled alternate-row shading through repeated changes.
+
+- Consolidated each bottom panel's theme/background commit into one timer and
+  deferred wider theme delivery until the four JScript bottom panels and the
+  Bottom Controls backing acknowledge their paint callbacks. This reduces
+  contention from other panels reloading during the bottom update.
+- Fixed identical rapid Apply requests discarding pending cache refreshes.
+  Superseding requests retain dirty property names; stale paint receipts cannot
+  release a newer request. Failed acknowledgement writes retain the request for
+  retry instead of starting an unacknowledged apply.
+- Removed duplicate repaint requests and redundant Display colour refreshes.
+  Background-only changes no longer rebuild button geometry or the volume knob.
+  Quick Search uses the commit's parent background and retains its user state.
+  Display/Waveform theme background changes also refresh without native reload.
+- Added bounded recovery for missing paint receipts and failed timers, plus
+  opt-in `DARKONEJSP3.THEME.DEBUG.TIMING` console traces for preparation, commit
+  and paint callback. Timing is disabled by default.
+- Extended existing regression suites for identical supersession, dirty-name
+  preservation, commit/watchdog ownership, mismatched revisions, failed
+  acknowledgement writes and request-bound paint completion. Updated obsolete
+  validation contracts and excluded new runtime receipt files from releases.
+- The seven-Apply recording of the preceding build still showed child-panel
+  spreads up to 50 ms and exposed backing delays around 217–283 ms. These changes
+  target those paths; perfect native frame synchronisation is not yet verified.
+  Paint receipts confirm script callbacks, not Windows compositor presentation.
+- Fixed theme Apply changing the resolved Theme entry to unavailable in the
+  persisted InfoStack menu snapshot. InfoStack appearance now refreshes in
+  place without resetting structural optional-child state.
+- Replaced segmented bottom-colour updates with the existing revisioned 50 ms
+  commit used by TOOLS. Every JScript and JSplitter bottom surface stages the
+  same state and repaints at one absolute boundary; the wider theme notification
+  is delayed to that boundary rather than revealing the new colour early.
+- Separated Quick Search and InfoStack automatic font scales during Apply and
+  Capture current. Quick Search now exposes dedicated fixed-size and automatic
+  base-scale fields, while InfoStack labels explicitly refer to the tab strip.
+- Fixed saved themes leaving the bottom area split between the new colour and
+  the previous custom colour, with TOOLS still checked as Custom. Apply now
+  publishes canonical bottom-area state before panel reloads and cancels its
+  command if that required state cannot be written.
+- Fixed Capture current rejecting every JS Playlist value when the optional
+  wallpaper path was empty. Rating and the other dedicated playlist colours now
+  pass strict response validation, and Reset default can clear an existing
+  wallpaper path.
+- Fixed Playlist Manager `Overflow` errors when opening its custom Text,
+  Background or Selected background picker after applying a theme. Playlist
+  Manager and JS Playlist now route every custom-colour command through the
+  signed JScript Panel native-picker adapter.
+- Added independent JS Playlist and Playlist Manager colour types and custom
+  colours to the Theme Manager. Custom, Dynamic and Off are stored as readable
+  JSON values and map to deterministic, mutually exclusive panel switches.
+- Added dedicated Quick Search text, background and border custom colours.
+  Playlist and Quick Search settings no longer collide with shared palette
+  fields during Capture current; older WIP JSON retains compatibility fallbacks.
+- Fixed **Capture current** for JSplitter-owned settings by adding a bounded
+  file-backed query/response bridge through Bottom Controls. Hidden Theme-tab
+  state is now read from its saved visibility property and can no longer be
+  inferred from Theme Manager availability.
+- Restricted captured responses to each role's exact mapped theme paths and
+  normalised value rules. Requests and responses are size-limited, expire after
+  five seconds, retain the first response per role, clean up only their own
+  runtime files and report missing core JSplitter responders instead of silently
+  preserving a potentially stale draft value.
+- Added **Capture current**, which reads live DarkOneJSP3-owned appearance
+  settings from available panels into the unsaved draft without applying or
+  saving it automatically.
+- Added reverse mappings for project and enhanced-sample roles, including
+  readable colour conversion and recovery of properties omitted from manually
+  trimmed JSON themes.
+- Detects divergent values for shared theme fields and leaves those fields
+  unchanged, avoiding nondeterministic last-response-wins behaviour.
+- Clipped scrolled Theme Manager rows and hit targets below the fixed category
+  description, eliminating header overlap.
+- Preserved a remembered Theme selection until optional-child discovery
+  completes, then restored Theme as both the visible and internal active page.
+- Made `available` authoritative in both InfoStack menus: unresolved Theme is
+  omitted, resolved Theme is configured like other pages, and `visible`
+  continues to control only its horizontal tab.
+- Added a short-lived presence beacon alongside the notification handshake for
+  deterministic bounded discovery without blind probes in six-child layouts.
+- Replaced the raw Theme Manager roundness number with **Button roundness (%)**
+  and the same Automatic/preset/custom menu used by TOOLS. Automatic no longer
+  exposes its internal `-1` sentinel, and existing JSON themes remain valid.
+- Matched Theme Manager button outlines to their rounded fills and replaced the
+  colour-row's conflicting fixed/percentage positions with one scaled layout.
+  Hexadecimal values now remain cleanly to the left of right-anchored preview
+  swatches throughout the 50–200% Manager scale range.
+- Fixed false missing-panel reports when `DOJSP3.ThemeManager` exists but its
+  cross-component availability notification is missed or arrives during child
+  initialisation. Resolution now receives bounded deferred retries and explicit
+  Theme access performs one guarded recovery lookup.
+- Kept TOOLS as the explicit missing-child recovery route. Restore Defaults now
+  retains the shortened **Theme** label.
+- Made Save as transactional, made the Apply notification a best-effort fast
+  path after reliable command persistence, refreshed Manager scaling after
+  external theme applies and corrected scaled theme-list positioning.
+- Renamed the seventh InfoStack page label to **Theme**, added it to the
+  optional INFOSTACK-button menu and separated direct page access from visual
+  tab visibility. A hidden Theme tab remains accessible through TOOLS and
+  INFOSTACK without its preference being changed.
+- Added a sixth **Manager** category with fixed font-size and automatic
+  base-scale controls that resize typography and interface geometry together.
+- Removed an action-ID collision between Theme selection and the InfoStack
+  side-divider custom-colour editor.
+- Guarded every JScript-panel theme callback so a missing or stale optional
+  theme engine cannot stop Control Left, Control Right, Display, Quick Search
+  or Queue Viewer.
+- Added notification-based optional-child discovery. The stock six-child
+  InfoStack no longer probes, draws or waits for a missing Theme Manager, and
+  any other missing child is logged once while the remaining UI starts in a
+  usable degraded state.
+- Added optional `DOJSP3.ThemeManager` as a seventh InfoStack page, opened from
+  **TOOLS > Theme Manager**.
+- Added a responsive dark interface for JSON load/apply/save, Save as, rename,
+  delete and protected reset through `themes\Default.json`.
+- Added strict format validation, allow-listed cross-panel property mappings,
+  safe numeric clamping and an expiring, deduplicated JScript Panel-to-JSplitter
+  command bridge.
+- Kept the bundled FCL byte-for-byte unchanged; the optional child is added manually.
+- Expanded behavioural regression coverage from 36 to 41 suites.
+
 ## v1.1.3 — Markdown documentation and release hardening
 
 - Rebalanced **DOJSP3.Waveform** vertically inside **DOJSP3.DisplayStack**. Waveform Minibar uses roughly the upper two-thirds of its child surface for visible waveform content, so the host now uses a proportional quarter-of-lower-region inset instead of the legacy fixed 20 px spacer. This produces matching apparent breathing room above and below and scales naturally with the bottom-area height.
