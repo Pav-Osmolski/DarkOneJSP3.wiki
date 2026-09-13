@@ -6,8 +6,8 @@ opens from **TOOLS > Theme Manager** and manages readable JSON files under
 
 ## Add the page
 
-The bundled maintainer-exported FCL is preserved byte-for-byte and predates
-this page. Add a seventh JScript Panel 3 child to `DOJSP3.InfoStack`, set its
+The updated maintainer-exported FCL includes this page. To add it to an older
+layout, add a seventh JScript Panel 3 child to `DOJSP3.InfoStack`, set its
 exact custom title to:
 
 ```text
@@ -158,7 +158,7 @@ fixed font size (0 = auto)** and **Quick Search automatic base scale (%)**.
 InfoStack's separate equivalents are labelled **Fixed tab font size (0 =
 auto)** and **Tab automatic base scale (%)**. Dedicated playlist and Quick
 Search paths avoid shared-field conflicts during Capture current. Earlier
-v1.2.0 WIP themes still apply through compatibility fallbacks and are migrated
+Themes saved by earlier development builds still apply through compatibility fallbacks and are migrated
 to the dedicated paths by Capture current.
 
 Native Enhanced Spectrum Analyser and Waveform Minibar preferences remain in
@@ -174,7 +174,7 @@ are allowed; cancelling keeps the previous text. Author supports up to 160
 characters and description up to 2,048; longer entries are rejected without
 truncating the existing text. Use **Save as** for edits to the protected default.
 
-The supplied presets are `Default.json` (display name **New Default**) and
-`DarkOne v4 Revival.json` (display name **DarkOne v4 Modern**). Their filenames
+The supplied presets are `Default.json` (display name **Default**) and
+`DarkOne v4 Revival.json` (display name **DarkOne v4 Revival**). Their filenames
 and embedded names are preserved as supplied. **Reset default** still loads
 `Default.json`.

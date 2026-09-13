@@ -19,7 +19,7 @@ Column
    │  │  ├─ JScript Panel 3 04          DOJSP3.AlbumNotes
    │  │  ├─ JScript Panel 3 05          DOJSP3.Queue
    │  │  ├─ JScript Panel 3 06          DOJSP3.Properties
-   │  │  └─ JScript Panel 3 07          DOJSP3.ThemeManager (optional v1.2 WIP)
+   │  │  └─ JScript Panel 3 07          DOJSP3.ThemeManager (optional)
    │  ├─ JSplitter 04                   DOJSP3.ArtSpectrum
    │  │  ├─ JScript Panel 3 08          DOJSP3.AlbumArt
    │  │  └─ Enhanced Spectrum Analyser  DOJSP3.Spectrum

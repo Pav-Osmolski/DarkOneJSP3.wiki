@@ -2,6 +2,14 @@
 
 ## v1.2.0 — Theme Manager
 
+- Finalised release documentation, removed obsolete development-status labels
+  and corrected the remaining bundled-FCL setup instructions. Added a shared
+  release-documentation status check; validator is **0.11.24**.
+
+- Included the latest maintainer-exported FCL with Theme Manager and the final
+  Default and DarkOne v4 Revival presets. Existing layouts can be upgraded
+  manually without importing the replacement layout.
+
 - Added editable theme author and description under Manager, with cancellation
   and length guards. Included the updated Default and DarkOne v4 Revival
   presets. Theme Manager is **0.1.15**; validator is **0.11.23**.
@@ -81,7 +89,7 @@
   JSON values and map to deterministic, mutually exclusive panel switches.
 - Added dedicated Quick Search text, background and border custom colours.
   Playlist and Quick Search settings no longer collide with shared palette
-  fields during Capture current; older WIP JSON retains compatibility fallbacks.
+  fields during Capture current; older development JSON retains compatibility fallbacks.
 - Fixed **Capture current** for JSplitter-owned settings by adding a bounded
   file-backed query/response bridge through Bottom Controls. Hidden Theme-tab
   state is now read from its saved visibility property and can no longer be
@@ -146,7 +154,8 @@
 - Added strict format validation, allow-listed cross-panel property mappings,
   safe numeric clamping and an expiring, deduplicated JScript Panel-to-JSplitter
   command bridge.
-- Kept the bundled FCL byte-for-byte unchanged; the optional child is added manually.
+- The updated bundled FCL includes Theme Manager; older layouts can add the
+  optional child manually.
 - Expanded behavioural regression coverage from 36 to 41 suites.
 
 ## v1.1.3 — Markdown documentation and release hardening
