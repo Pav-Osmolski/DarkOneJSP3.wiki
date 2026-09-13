@@ -2,6 +2,12 @@
 
 ## v1.2.0 — Theme Manager
 
+- Fixed disappearing JS Playlist settings tabs after live Theme Apply. Tab
+  buttons now rebuild with their replacement image, retaining the selected
+  page, page scroll and unfinished text edits. Added executed regression
+  coverage for repeated Apply, tab selection and resize. JS Playlist is
+  **0.6.9**; release validator is **0.11.22**.
+
 - Improved Apply during playback by refreshing JS Playlist, Playlist Manager,
   Main Columns and Art/Spectrum without native reload. Colour-only updates
   preserve playlist position and unchanged wallpaper. Added opt-in Apply
