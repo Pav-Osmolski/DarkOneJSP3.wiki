@@ -2,6 +2,12 @@
 
 ## v1.2.0 — Theme Manager
 
+- Improved Apply during playback by refreshing JS Playlist, Playlist Manager,
+  Main Columns and Art/Spectrum without native reload. Colour-only updates
+  preserve playlist position and unchanged wallpaper. Added opt-in Apply
+  timing and skipped redundant property writes. Native pause reduction remains
+  subject to recording-based confirmation.
+
 - Final release review fixed an in-flight Apply/draft-edit race, blocked Capture
   during Apply, handled capture timer failures and preserved reset/delete error
   statuses. Theme Manager is 0.1.14.
