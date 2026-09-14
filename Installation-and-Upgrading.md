@@ -112,11 +112,31 @@ binaries are not supplied by this package.
 
 ## 4. Building or restoring the Columns UI layout
 
-### Recommended: manual layout setup
+### Quick setup: FCL import
 
-Recreate the exact hierarchy and custom titles in [Layout and Panel Map](Layout-and-Panel-Map).
-This is the recommended setup because it creates component instances directly
-for the local installation and makes every script assignment visible.
+The easiest setup method is to import the included maintainer-exported FCL snapshot:
+
+```text
+DarkOneJSP3\fcl\DarkOneJSP3.fcl
+```
+
+The bundled FCL contains one saved layout, `DarkOneJSP3`, configured with the scripted Queue Viewer, Quick Search, and Theme Manager.
+
+Import it via:
+
+```text
+foobar2000 > Preferences > Display > Columns UI > Import configuration...
+```
+
+After importing, compare the resulting layout against the documented hierarchy, custom panel titles, and script assignments in [Layout and Panel Map](Layout-and-Panel-Map). The panel map remains the canonical reference for the supported layout.
+
+FCL files can contain component-instance metadata that may vary between installations. If the imported layout does not match your installed components, or if no FCL is present, use the manual setup method below.
+
+After confirming the layout, export a fresh local FCL for backup.
+
+### Manual setup: advanced users
+
+For a fully manual setup, recreate the exact hierarchy and custom panel titles documented in [Layout and Panel Map](Layout-and-Panel-Map). This method creates component instances directly for the local installation and makes every script assignment visible.
 
 Load these files in the six numbered JSplitter instances:
 
@@ -129,47 +149,29 @@ DarkOneJSP3\jsplitter\loaders\JSplitter 05 - Bottom Controls.txt
 DarkOneJSP3\jsplitter\loaders\JSplitter 06 - Display and Waveform.txt
 ```
 
-Each loader enables the intended draw mode and imports its maintained external
-controller script.
+Each loader enables the intended draw mode and imports its maintained external controller script.
 
 ### Add Theme Manager to an existing layout
 
-The updated bundled FCL includes Theme Manager. For an older layout without
-it, add a seventh JScript Panel 3 child to `DOJSP3.InfoStack`, title it exactly
-`DOJSP3.ThemeManager`, and load:
+The updated bundled FCL already includes Theme Manager. For an older layout without it, add a seventh JScript Panel 3 child to `DOJSP3.InfoStack`, title it exactly:
+
+```text
+DOJSP3.ThemeManager
+```
+
+Then load:
 
 ```text
 DarkOneJSP3\jscript\DarkOneJSP3 - Theme Manager.txt
 ```
 
-See [Theme Manager](Theme-Manager). Without the optional child, existing
-layouts work normally and TOOLS > Theme Manager displays setup instructions.
-InfoStack discovers the child through its availability announcement or a
-short-lived presence beacon, avoiding blind startup probes, missing-panel
-errors and delays in the stock six-child layout. TOOLS > Theme Manager remains
-an authoritative guarded lookup if startup discovery has not completed.
+See [Theme Manager](Theme-Manager).
 
-### Optional FCL convenience
+Without the optional child, existing layouts continue to work normally and `TOOLS > Theme Manager` displays setup instructions. InfoStack discovers the child through its availability announcement or short-lived presence beacon, avoiding blind startup probes, missing-panel errors, and delays in the stock six-child layout. `TOOLS > Theme Manager` remains an authoritative guarded lookup if startup discovery has not completed.
 
-The full package contains a maintainer-exported convenience file at:
+### FCL maintenance note
 
-```text
-DarkOneJSP3\fcl\DarkOneJSP3.fcl
-```
-
-Importing it is optional and is not the primary setup method. The bundled FCL
-contains one saved layout, `DarkOneJSP3`, using the scripted Queue Viewer and
-scripted JScript Panel 3 Quick Search.
-
-FCL files contain component-instance metadata that can vary between
-installations. After import, verify the complete hierarchy, custom titles and
-script assignments against [Layout and Panel Map](Layout-and-Panel-Map). Project
-tooling does not patch or generate the FCL; a new copy is included only when the
-maintainer deliberately exports and replaces the convenience snapshot.
-
-When no FCL is present, or when an imported layout does not match the installed
-components, use the manual layout method above. After confirming either method,
-export a fresh local FCL for backup.
+Project tooling does not patch or generate the bundled FCL. A new copy is included only when the maintainer deliberately exports and replaces the convenience snapshot.
 
 ### Scripted queue panel
 

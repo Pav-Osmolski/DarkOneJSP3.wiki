@@ -156,12 +156,7 @@ Shared Display calls are validated against the methods actually exported by `Obj
 ## Repository structure
 
 ```text
-assets/
-├── darkonejsp3-logo.png                    Repository artwork
-├── darkonejsp3-social.jpg                  Promotional artwork used by the Wiki
-├── darkonejsp3-screenshot-albumnotes.webp  Album Notes and InfoStack screenshot
-├── darkonejsp3-screenshot-main.webp        Main interface screenshot
-└── darkonejsp3-screenshot-wide.webp        Wide interface screenshot
+assets/                    Repository artwork and screenshots
 
 DarkOneJSP3/
 ├── docs/                  Documentation, changelog, credits and guides
@@ -171,6 +166,7 @@ DarkOneJSP3/
 ├── jsplitter/             JSplitter controllers, loaders and shared helpers
 ├── reference/             Original DarkOne2021 migration reference
 ├── shared/                Shared project scripts and reset support
+├── themes/                Bundled Theme Manager JSON theme files
 ├── tools/                 Validator and compatibility-mirror utilities
 ├── build-info.json        Release metadata
 └── darkonejsp3-layout-manifest.json

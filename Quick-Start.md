@@ -37,7 +37,29 @@ Do not install duplicate copies in both the portable root and a `profile` subdir
 
 ## 4. Create or restore the layout
 
-The recommended method is to build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map). The package also includes a maintainer-exported FCL as an optional convenience snapshot; it is not the authoritative setup method. The FCL contains one `DarkOneJSP3` layout using the scripted Queue Viewer and scripted Quick Search.
+Choose one of the following setup methods.
+
+### Quick setup: FCL import
+
+For the easiest setup, import the included maintainer-exported FCL snapshot:
+
+[`DarkOneJSP3/fcl/DarkOneJSP3.fcl`](DarkOneJSP3/fcl/DarkOneJSP3.fcl)
+
+The FCL contains one saved layout, `DarkOneJSP3`, configured with the scripted Queue Viewer, Quick Search, and Theme Manager.
+
+Import it via:
+
+```text
+foobar2000 > Preferences > Display > Columns UI > Import configuration...
+```
+
+After importing, compare the resulting layout against the documented panel titles and script assignments. The panel map remains the canonical reference for the supported layout.
+
+### Manual setup: advanced users
+
+For a fully manual setup, build the Columns UI hierarchy from the exact [Layout and Panel Map](Layout-and-Panel-Map), then assign the documented panel titles and scripts.
+
+Use the manual method if you are customising the layout, troubleshooting panel assignments, or want to verify the structure from scratch.
 
 ## 5. Restart and check the console
 
