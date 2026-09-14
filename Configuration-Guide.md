@@ -26,6 +26,7 @@ commands; those are identified where they are outside DarkOneJSP3's control.
   - [Volume knob](#volume-knob)
   - [Volume drag refresh rate](#volume-drag-refresh-rate)
   - [DarkOne Tools](#darkone-tools)
+  - [Theme Manager](#theme-manager)
   - [Appearance](#appearance)
 - [3. Centre display, Album Art and Spectrum](#3-centre-display-album-art-and-spectrum)
   - [Centre display](#centre-display)
@@ -408,26 +409,70 @@ above. Its first command is **Theme Manager**, followed by **Appearance** and
 
 ### Theme Manager
 
-Menu path: DarkOne Tools > Theme Manager
+Menu path: **TOOLS > Theme Manager**
 
-Selects the optional `DOJSP3.ThemeManager` InfoStack page. It manages readable
-JSON themes under `DarkOneJSP3\themes`; see [Theme Manager](Theme-Manager).
-**Capture current** refreshes its unsaved draft from available DarkOneJSP3
-panels while reporting and preserving any conflicting shared field. Its
-file-backed bridge includes JSplitter-owned settings, and Theme availability
-cannot substitute for the saved **Theme tab visible** preference.
-The InfoStack label is **Theme**. Its horizontal tab can be hidden independently
-while TOOLS and INFOSTACK access remain available. The Manager category controls
-the Theme Manager's own font size and automatic base scale.
-The Colours category provides independent Custom, Dynamic and Off types and
-colour values for JS Playlist and Playlist Manager. Controls includes dedicated
-Quick Search text, background and border colours, plus its independent fixed
-font size and automatic base scale. InfoStack's similarly named controls affect
-only the tab strip.
-Theme Apply preserves the resolved Theme child's structural availability and
-uses the same coordinated bottom-area commit as the direct Appearance menu.
-The matching cross-host theme command shares that boundary and updates Bottom
-Controls in place, avoiding a delayed replay or host reload.
+Theme Manager brings supported DarkOneJSP3 appearance settings together in one
+place. Use it to customise the layout's appearance, save a personal theme or
+capture changes you have made through individual panel menus.
+
+#### Start with a theme
+
+1. Open **TOOLS > Theme Manager** and choose **Load** to select a theme. The
+   included presets are **Default** and **DarkOne v4 Revival**.
+2. Edit the settings in the categories below, then click **Apply** to preview
+   the draft across the available panels.
+3. Choose **Save as** to name and save your own theme. Use **Save** for later
+   changes to that personal theme.
+
+Loading, applying and saving are separate actions: **Apply** changes the live
+appearance; **Save** keeps the draft in a JSON file. Theme files are stored in
+`DarkOneJSP3/themes/`.
+
+#### Capture your current appearance
+
+If you have already customised individual panels, click **Capture current**
+to read their supported appearance settings into the draft. Review the result,
+then use **Save as** to keep it as a personal theme.
+
+Capture does not apply or save automatically. If panels disagree about a shared
+setting, that field stays unchanged and the status line reports the conflict.
+Missing responses are also reported; capture cannot read settings from panels
+that are not available.
+
+#### Settings categories
+
+| Category | What you can customise |
+| --- | --- |
+| **Colours** | Shared palette and independent JS Playlist and Playlist Manager colours, with Custom, Dynamic and Off modes. |
+| **Typography** | Font families, weights and scaling for supported panels. |
+| **Controls** | Buttons, bottom controls and Quick Search colours, border, font size and automatic base scale. |
+| **InfoStack** | Tab labels and visibility, tab-strip fonts, backgrounds and information-page appearance. |
+| **Layout** | Panel arrangements, playlist presentation and artwork options. |
+| **Manager** | Theme author and description, plus the Theme Manager interface's own font size and automatic base scale. |
+
+Quick Search's font controls affect Quick Search only. InfoStack's font controls
+apply to the tab strip, while Manager's controls affect Theme Manager itself.
+
+#### Manage saved themes
+
+- **Rename** changes the selected personal theme's name and filename.
+- **Delete** removes the selected personal theme after confirmation.
+- **Reset default** loads and applies `Default.json`.
+- **Theme author** and **Theme description**, under **Manager**, edit the theme's
+  details. Use **Save** or **Save as** to keep those edits.
+
+`Default.json` is protected from renaming and deletion. **Save** opens **Save as**
+when the default is selected, so personal edits do not overwrite it.
+
+#### Show or hide the Theme tab
+
+The page is labelled **Theme** in InfoStack. Use **Tab settings > Visible tabs >
+Theme** to show or hide its horizontal tab. Hiding it does not remove the page:
+**TOOLS > Theme Manager** and the optional **INFOSTACK** menu can still open it.
+
+The bundled FCL includes Theme Manager. If you retain an older layout without
+that page, follow the setup steps in [Theme Manager](Theme-Manager) for adding it manually.
+That guide also covers the JSON format and advanced troubleshooting.
 
 ### Appearance
 
