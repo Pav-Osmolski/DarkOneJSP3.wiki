@@ -1,6 +1,6 @@
 # Theme Manager
 
-Theme Manager is an optional seventh InfoStack page in v1.2.1. It
+Theme Manager is an optional seventh InfoStack page. It
 opens from **TOOLS > Theme Manager** and manages readable JSON files under
 `DarkOneJSP3\themes`.
 

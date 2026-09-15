@@ -22,7 +22,7 @@ The Python checks are separated by responsibility:
 - `static_checks.py` is the small orchestrator for those focused modules; and
 - `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
 
-The 42 behavioural JavaScript tests are grouped by subsystem under
+The 44 behavioural JavaScript tests are grouped by subsystem under
 `validation/js`. A shared harness executes every registered suite in its own VM
 context with a named failure and bounded timeout. Syntax and behavioural
 validation therefore require only two Node processes while preserving isolation
@@ -256,7 +256,22 @@ capture, AllMusic artwork property isolation, and capability replies. Theme
 Manager tests cover text-only and mixed reader layouts, stale replies, the
 no-response fallback and preservation of the theme draft during filtering.
 
-This rebuild passes 42 behavioural suites and audits 232 files with zero
-warnings. The FCL, supplied themes, screenshots, README and installation guide
+This rebuild passes 44 behavioural suites and audits 232 files with zero
+warnings. The FCL, supplied themes, screenshots and installation guide
 are preserved byte-for-byte from the maintainer's revised baseline. Native
 foobar2000 testing of the new compatibility paths remains outstanding.
+
+## Startup theme backing
+
+Startup backing tests use the bundled Revival theme to check the bottom-area
+colour and gradient, black readiness/preview curtains, malformed or missing state,
+legacy state fallback and absence of file reads in paint callbacks. Native startup
+visual verification of this fix remains outstanding.
+
+## Icon font compatibility
+
+Automated checks cover Fluent preference, MDL2 fallback, missing fonts, font-probe
+exceptions, cached font selection, unchanged icon mappings with Fluent/MDL2,
+readable emergency symbols and preservation of text-format control characters.
+The five shared icon consumers are checked for use of the selected font.
+Native Windows 10 visual verification remains outstanding.
