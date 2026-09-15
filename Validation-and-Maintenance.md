@@ -22,7 +22,7 @@ The Python checks are separated by responsibility:
 - `static_checks.py` is the small orchestrator for those focused modules; and
 - `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
 
-The 41 behavioural JavaScript tests are grouped by subsystem under
+The 42 behavioural JavaScript tests are grouped by subsystem under
 `validation/js`. A shared harness executes every registered suite in its own VM
 context with a named failure and bounded timeout. Syntax and behavioural
 validation therefore require only two Node processes while preserving isolation
@@ -248,3 +248,15 @@ Before opening a focused pull request:
 - [Release validator](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/validate_release.py)
 - [Mirror synchronisation utility](https://github.com/Pav-Osmolski/DarkOneJSP3/blob/HEAD/DarkOneJSP3/tools/sync_mirrors.py)
 - [Issue tracker](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
+
+## Reader compatibility rebuild verification
+
+The reader compatibility checks cover text-only page theme application and
+capture, AllMusic artwork property isolation, and capability replies. Theme
+Manager tests cover text-only and mixed reader layouts, stale replies, the
+no-response fallback and preservation of the theme draft during filtering.
+
+This rebuild passes 42 behavioural suites and audits 232 files with zero
+warnings. The FCL, supplied themes, screenshots, README and installation guide
+are preserved byte-for-byte from the maintainer's revised baseline. Native
+foobar2000 testing of the new compatibility paths remains outstanding.

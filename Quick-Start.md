@@ -43,7 +43,7 @@ Choose one of the following setup methods.
 
 For the easiest setup, import the included maintainer-exported FCL snapshot:
 
-[`DarkOneJSP3/fcl/DarkOneJSP3.fcl`](DarkOneJSP3/fcl/DarkOneJSP3.fcl)
+`DarkOneJSP3/fcl/DarkOneJSP3.fcl` (included in the full build archive)
 
 The FCL contains one saved layout, `DarkOneJSP3`, configured with the scripted Queue Viewer, Quick Search, and Theme Manager.
 
