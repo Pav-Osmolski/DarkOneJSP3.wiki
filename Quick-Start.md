@@ -26,6 +26,8 @@ Close foobar2000 and back up:
 
 ## 3. Merge both package directories
 
+Ensure that the components listed under Requirements are fully installed before proceeding.
+
 Copy both top-level package directories into the location used by `%fb2k_profile_path%`:
 
 ```text
@@ -50,10 +52,16 @@ The FCL contains one saved layout, `DarkOneJSP3`, configured with the scripted Q
 Import it via:
 
 ```text
-foobar2000 > Preferences > Display > Columns UI > Import configuration...
+foobar2000 > Preferences > Display > Columns UI > (Setup tab) Import configuration...
 ```
 
 After importing, compare the resulting layout against the documented panel titles and script assignments. The panel map remains the canonical reference for the supported layout.
+
+If you see extra Columns UI toolbars at the top, disable them via:
+
+```text
+foobar2000 > Preferences > Display > Columns UI > (Main window tab) Show toolbars
+```
 
 ### Manual setup: advanced users
 
