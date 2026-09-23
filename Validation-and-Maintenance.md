@@ -22,7 +22,7 @@ The Python checks are separated by responsibility:
 - `static_checks.py` is the small orchestrator for those focused modules; and
 - `runtime_checks.py` handles staging, syntax, mirror integrity, Python compilation and behavioural execution.
 
-The 44 behavioural JavaScript tests are grouped by subsystem under
+The 45 behavioural JavaScript tests are grouped by subsystem under
 `validation/js`. A shared harness executes every registered suite in its own VM
 context with a named failure and bounded timeout. Syntax and behavioural
 validation therefore require only two Node processes while preserving isolation
@@ -256,7 +256,7 @@ capture, AllMusic artwork property isolation, and capability replies. Theme
 Manager tests cover text-only and mixed reader layouts, stale replies, the
 no-response fallback and preservation of the theme draft during filtering.
 
-This rebuild passes 44 behavioural suites and audits 232 files with zero
+This rebuild passes 45 behavioural suites and audits 232 files with zero
 warnings. The FCL, supplied themes, screenshots and installation guide
 are preserved byte-for-byte from the maintainer's revised baseline. Native
 foobar2000 testing of the new compatibility paths remains outstanding.

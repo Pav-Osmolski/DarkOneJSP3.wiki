@@ -6,7 +6,7 @@ No. It is an unofficial community continuation and does not imply endorsement by
 
 ## Which foobar2000 architecture is required?
 
-DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup uses **JScript Panel 3.8.5** and **JSplitter 4.1.14**.
+DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup uses **JScript Panel 3.8.5** and **JSplitter 4.2.1**.
 
 ## Should I import the included FCL?
 

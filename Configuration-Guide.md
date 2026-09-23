@@ -1812,3 +1812,11 @@ resets and are cleared only by the panel's explicit complete reset.
 ---
 
 [Back to Home](Home) · [Repository](https://github.com/Pav-Osmolski/DarkOneJSP3)
+
+## Controller diagnostics
+
+Choose TOOLS > Diagnostics to open a local JSplitter controller report. It includes
+session callback timings, available memory/system details and whether routine
+layout-width updates use BroadcastChannel or the legacy fallback. Details are
+also written to the foobar2000 console. This does not profile the separate JScript
+Panel 3 samples. No settings are changed by requesting a report.

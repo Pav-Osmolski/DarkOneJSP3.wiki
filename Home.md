@@ -2,7 +2,7 @@
 ![foobar2000](https://img.shields.io/badge/foobar2000-v2.x-1f6feb?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-64--bit-555555?style=flat-square)
 ![JScript Panel 3](https://img.shields.io/badge/JScript%20Panel%203-3.8.5-8a2be2?style=flat-square)
-![JSplitter](https://img.shields.io/badge/JSplitter-4.1.17-7b68ee?style=flat-square)
+![JSplitter](https://img.shields.io/badge/JSplitter-4.2.1-7b68ee?style=flat-square)
 
 <p align="center">
   <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-social.jpg" alt="DarkOneJSP3">
@@ -69,7 +69,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 ## Supported environment
 
 This Wiki documents the current stable DarkOneJSP3 feature set and is tested
-with **JScript Panel 3.8.5**, **JSplitter 4.1.17** and [**Waveform Minibar
+with **JScript Panel 3.8.5**, **JSplitter 4.2.1** and [**Waveform Minibar
 1.2.69-patched**](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
 on Windows x64. Use the repository's [latest
 release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the
