@@ -73,6 +73,12 @@ For a fully manual setup, build the Columns UI hierarchy from the exact [Layout 
 
 Use the manual method if you are customising the layout, troubleshooting panel assignments, or want to verify the structure from scratch.
 
+Panel 02 (`DOJSP3.LastfmBio`) accepts `samples\Last.fm Bio.txt` or
+`samples\Last.fm Bio + Images.txt`. Panel 04 (`DOJSP3.AlbumNotes`) accepts
+`samples\Album Notes.txt` or `samples\Album Notes + Album Art.txt`.
+Choose one script per panel: the plain versions provide text, while the combined
+versions add images. Keep the same custom title and position for either choice.
+
 ## 5. Restart and check the console
 
 After restarting foobar2000:
