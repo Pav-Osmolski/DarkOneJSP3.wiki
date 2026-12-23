@@ -2,7 +2,7 @@
 ![foobar2000](https://img.shields.io/badge/foobar2000-v2.x-1f6feb?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-64--bit-555555?style=flat-square)
 ![JScript Panel 3](https://img.shields.io/badge/JScript%20Panel%203-3.8.5-8a2be2?style=flat-square)
-![JSplitter](https://img.shields.io/badge/JSplitter-4.2.1-7b68ee?style=flat-square)
+![JSplitter](https://img.shields.io/badge/JSplitter-4.4.8-7b68ee?style=flat-square)
 
 <p align="center">
   <img src="https://github.com/Pav-Osmolski/DarkOneJSP3/raw/HEAD/assets/darkonejsp3-social.jpg" alt="DarkOneJSP3">
@@ -10,7 +10,7 @@
 
 # DarkOneJSP3 Wiki
 
-DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foobar2000 theme. It replaces the legacy Panel Stack Splitter architecture with a scripted layout built around **Columns UI**, **JSplitter 4.x** and **JScript Panel 3**.
+DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foobar2000 theme. It replaces the legacy Panel Stack Splitter architecture with a scripted layout built around **Columns UI**, **JSplitter** and **JScript Panel 3**.
 
 > [!IMPORTANT]
 > DarkOneJSP3 is an unofficial community continuation. It is not an official release by tedGo, marc2003, Br3tt/Falstaff, dima-lur, Peter Pawlowski or the authors of the third-party components it uses.
@@ -25,6 +25,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 
 ## Highlights
 
+- TOOLS now includes fullscreen, window controls and installation diagnostics.
 - Modern six-controller JSplitter layout with persistent panel settings.
 - Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
 - Optional Theme Manager page with readable JSON themes, protected
@@ -69,7 +70,7 @@ DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foob
 ## Supported environment
 
 This Wiki documents the current stable DarkOneJSP3 feature set and is tested
-with **JScript Panel 3.8.5**, **JSplitter 4.2.1** and [**Waveform Minibar
+with **JScript Panel 3.8.5**, **JSplitter 4.4.8 or later** and [**Waveform Minibar
 1.2.69-patched**](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
 on Windows x64. Use the repository's [latest
 release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the

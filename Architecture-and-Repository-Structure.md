@@ -36,7 +36,10 @@ js_data\darkonejsp3.bottom-area-command.txt
 - Live changes are staged against one shared apply timestamp so JSP3 and JSplitter surfaces repaint together.
 - Bottom Controls is the sole cross-host polling owner. One ordered scheduler
   checks active commits every 25 ms, Quick Search and View commands every 100 ms,
-  and canonical state plus reset commands every 500 ms.
+  and canonical state plus reset commands every 500 ms. After five quiet
+  seconds the recovery state interval rises to 2 s and hidden View and Quick
+  Search command checks run every 200 ms. Root checks queue commands every
+  50 ms, easing to 200 ms while hidden or minimised and idle.
 - It relays the same coordinated commit to Display/Waveform inside the JSplitter domain.
 - `DOJSP3.DisplayStack` opts the native `DOJSP3.Waveform` child into JSplitter pseudo-transparency so Waveform Minibar can reveal the resolved host backing.
 - Waveform Minibar 1.2.69-patched independently observes native repaint events
