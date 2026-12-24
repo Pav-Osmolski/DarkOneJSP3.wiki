@@ -1,3 +1,1 @@
----
-
-DarkOneJSP3 documentation · Unofficial community continuation · Back up your foobar2000 profile before installation or upgrade. · [Repository](https://github.com/Pav-Osmolski/DarkOneJSP3) · [Credits](Credits-and-Attribution)
+[Home](Home) · [Install or upgrade](Installation-and-Upgrading) · [Troubleshooting](Troubleshooting) · [Latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) · [Repository](https://github.com/Pav-Osmolski/DarkOneJSP3) · [Credits](Credits-and-Attribution)

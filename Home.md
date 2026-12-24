@@ -10,72 +10,42 @@
 
 # DarkOneJSP3 Wiki
 
-DarkOneJSP3 is an unofficial modern x64 continuation of the classic DarkOne foobar2000 theme. It replaces the legacy Panel Stack Splitter architecture with a scripted layout built around **Columns UI**, **JSplitter** and **JScript Panel 3**.
+DarkOneJSP3 is an unofficial community continuation of the DarkOne theme for foobar2000. This wiki covers installation, customisation and troubleshooting.
 
-> [!IMPORTANT]
-> DarkOneJSP3 is an unofficial community continuation. It is not an official release by tedGo, marc2003, Br3tt/Falstaff, dima-lur, Peter Pawlowski or the authors of the third-party components it uses.
+**New here?** [Download the full release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) and follow [Quick Start](Quick-Start). [Watch the installation video](https://www.youtube.com/watch?v=evxQxIQNOq8).
 
 ## Start here
 
-- **New installation:** [Quick Start](Quick-Start) → [Installation and Upgrading](Installation-and-Upgrading)
-- **Building the layout:** [Layout and Panel Map](Layout-and-Panel-Map)
-- **Customising the theme:** [Configuration Guide](Configuration-Guide)
-- **Problems or errors:** [Troubleshooting](Troubleshooting) and [FAQ](FAQ)
-- **Using the upgraded samples in another theme:** [Enhanced Sample Library](Enhanced-Sample-Library)
+| I want to… | Start here |
+| --- | --- |
+| Install DarkOneJSP3 for the first time | [Install the components and theme](Installation-and-Upgrading) |
+| Update a working setup | [Upgrade without rebuilding your layout](Installation-and-Upgrading#6-upgrading-and-hotfixes) |
+| Fix blank panels, missing icons or script errors | [Find the symptom](Troubleshooting) |
+| Change the colours or save my own preset | [Use Theme Manager](Theme-Manager) |
+| Find a setting or add a TOOLS button | [Find the right menu](Configuration-Guide#menu-notation) |
+| Set up the panels manually | [Match panel titles and scripts](Layout-and-Panel-Map) |
+| Use an enhanced sample in a different theme | [Install standalone samples](Enhanced-Sample-Library) |
+| Move from DarkOne2021 | [Plan the migration](Migration-from-DarkOne2021) |
+| See what changed | [Read the release history](Release-History) |
 
 ## Highlights
 
-- TOOLS now includes fullscreen, window controls and installation diagnostics.
-- Modern six-controller JSplitter layout with persistent panel settings.
-- Configurable InfoStack tabs, titles, dimensions, backgrounds and colours.
-- Optional Theme Manager page with readable JSON themes, protected
-  defaults and coordinated panel styling.
-- Artwork-derived Dynamic colours for every information page, with independent
-  page-background and text choices plus Queue selection colour.
-- Independent Biography, Last.fm, Album Notes, Queue and Properties wallpapers
-  using the playing front cover or a custom image, with optional blur and
-  hidden-page work deferral.
-- Optional Biography/artist-image and Album Notes/album-art compositions with
-  collapsible artwork, independent image backgrounds and configurable borders.
-- Optional **TOOLS** button providing the sole, locally owned DarkOne Tools
-  popup and shared button appearance controls for both control panels.
-- Consolidated Album Notes with configurable providers, caching, diagnostics and dedicated MusicBrainz views.
-- Improved playlist scrolling, playlist-manager filtering and queue handling.
-- Configurable playlist refresh cadence with custom overrides.
-- Scripted Queue Viewer with direct JSplitter queue enumeration, writable queue
-  controls and queue-preserving double-click skip.
-- Scripted Quick Search with library/playlist scopes, persistent result modes,
-  responsive sizing, configurable border colour and frame style,
-  history/favourites and protected Standard results playlists.
-- Persistent LAYOUT control cycling through four main views, including
-  Playlist-priority and expanded InfoStack/Playlist modes, plus a SPECTRUM
-  toggle with responsive square Album Art handling.
-- Debounced Album Art wheel navigation to avoid repeated synchronous image decoding.
-- Cached JS Playlist selection/playback state, reused visible rows and cached column geometry.
-- Direct Dot Matrix sprite rendering, cached InfoStack layout and resize-time control reuse.
-- On-demand Album Art blur generation plus a bounded standalone Queue Viewer fallback scanner.
-- Synchronised bottom-area background and side-divider colours across JScript Panel and JSplitter hosts.
-- Configurable inactive volume-knob indicator colour.
-- Optional continuous vertical bottom-area gradient, Flat/Soft depth and
-  independently switchable lower side dividers.
-- Automatic Display/Waveform host background that follows the shared bottom-area setting.
-- Waveform Minibar 1.2.69-patched support with immediate event-driven
-  transparent-background refresh, host anti-flicker safeguards, persistent
-  cached-raster anti-aliasing and 25-144 FPS playback choices.
-- Uniform resolved inheritance for the composite bottom area, avoiding mixed native component backings.
-- Cross-host coordinated factory reset with runtime-state hardening.
-- Standalone enhanced JScript Panel sample library compatible with older theme entries.
-- Release validation, compatibility-mirror checks and maintenance utilities.
+- Switch between four layouts with **LAYOUT** and toggle the spectrum with **SPECTRUM**.
+- Choose text-only or image views for artist biographies and album notes.
+- Save a colour scheme as a theme, search the library and edit the playback queue.
+- Use **TOOLS > Diagnostics** to check the installation or investigate slow resizing.
 
 ## Supported environment
 
-This Wiki documents the current stable DarkOneJSP3 feature set and is tested
-with **JScript Panel 3.8.5**, **JSplitter 4.4.8 or later** and [**Waveform Minibar
-1.2.69-patched**](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
-on Windows x64. Use the repository's [latest
-release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest) for the
-current package. Version-by-version changes are kept separately in [Release
-History](Release-History).
+- [foobar2000 v2 x64](https://www.foobar2000.org/windows)
+- [Columns UI](https://www.foobar2000.org/components/view/foo_ui_columns)
+- [JScript Panel 3.8.5](https://hydrogenaudio.org/index.php/topic,110516.msg1067716.html#msg1067716)
+- [JSplitter 4.4.8 or later](https://github.com/dima-lur/jsplitter/releases)
+- [Enhanced Spectrum Analyser v1.9.2.0](https://hydrogenaudio.org/index.php/topic,116014.msg1026710.html#msg1026710)
+  - Optional [Enhanced build patcher](https://github.com/Pav-Osmolski/foo_enhanced_spectrum_analyzer/releases/)
+- [Waveform Minibar (mod) 1.2.69-patched](https://github.com/Pav-Osmolski/foo_wave_minibar_mod-patched/releases)
+
+Install the x64 components separately. The original Enhanced Spectrum Analyser works without the patcher.
 
 ## Screenshots
 

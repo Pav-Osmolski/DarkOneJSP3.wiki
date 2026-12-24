@@ -1,22 +1,27 @@
-**DarkOneJSP3 Wiki**
+**[DarkOneJSP3](Home)**
 
-- [Home](Home)
-- [Quick Start](Quick-Start)
-- [Installation and Upgrading](Installation-and-Upgrading)
-- [Layout and Panel Map](Layout-and-Panel-Map)
-- [Configuration Guide](Configuration-Guide)
+**Get started**
+
+- [Quick start](Quick-Start)
+- [Install or upgrade](Installation-and-Upgrading)
+- [Layout and panel map](Layout-and-Panel-Map)
+- [Move from DarkOne2021](Migration-from-DarkOne2021)
+
+**Customise**
+
+- [Menus and settings](Configuration-Guide)
 - [Theme Manager](Theme-Manager)
-- [Enhanced Sample Library](Enhanced-Sample-Library)
-- [Architecture and Repository Structure](Architecture-and-Repository-Structure)
+- [Enhanced samples](Enhanced-Sample-Library)
+
+**Get help**
+
 - [Troubleshooting](Troubleshooting)
-- [FAQ](FAQ)
-- [Migration from DarkOne2021](Migration-from-DarkOne2021)
-- [Validation and Maintenance](Validation-and-Maintenance)
-- [Release History](Release-History)
-- [Credits and Attribution](Credits-and-Attribution)
+- [Frequently asked questions](FAQ)
+- [Report an issue](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
 
----
+**Project**
 
-[Repository](https://github.com/Pav-Osmolski/DarkOneJSP3)  
-[Latest release](https://github.com/Pav-Osmolski/DarkOneJSP3/releases/latest)  
-[Report an issue](https://github.com/Pav-Osmolski/DarkOneJSP3/issues)
+- [Release history](Release-History)
+- [Architecture and files](Architecture-and-Repository-Structure)
+- [Validation and maintenance](Validation-and-Maintenance)
+- [Credits](Credits-and-Attribution)

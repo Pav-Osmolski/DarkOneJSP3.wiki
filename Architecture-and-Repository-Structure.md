@@ -1,5 +1,18 @@
 # Architecture and Repository Structure
 
+Use the [panel map](Layout-and-Panel-Map) to set up the layout. This page explains which part of the project controls each feature and where to look when investigating a problem.
+
+| Feature | Start with | What to check |
+| --- | --- | --- |
+| Startup and queue actions | `DOJSP3.Root` | Startup timing, queue contents and responses to queue commands |
+| Main layout | `DOJSP3.Main` | Which columns are visible and how much space each receives |
+| Information pages | `DOJSP3.InfoStack` | Selected page, tab visibility and the optional Theme Manager |
+| Album cover and spectrum | `DOJSP3.ArtSpectrum` | How the two panels share the column |
+| Lower buttons and search | `DOJSP3.Controls` | Panel positions and messages shared between components |
+| Display and waveform | `DOJSP3.DisplayStack` | Waveform visibility, spacing and inherited background |
+
+[Runtime layout](#runtime-architecture) · [Queue communication](#playback-queue-bridge) · [Rendering](#rendering-and-allocation-model) · [Files](#repository-structure)
+
 ## Runtime architecture
 
 DarkOneJSP3 replaces the six numbered Panel Stack Splitter instances used by DarkOne2021 with six numbered JSplitter controllers:
@@ -50,7 +63,7 @@ js_data\darkonejsp3.bottom-area-command.txt
 - The current v5 state revision identifies its originating commit. If a
   canonical write fails, the applied appearance is retained, bounded retries
   repair the file, and only a provably newer revision may supersede it.
-- Persistent v1 state from the previous public release migrates directly to v5. The former
+- Legacy v1 state migrates directly to v5. The former
   source-tree state file is removed after successful canonical persistence.
 
 Coordinated factory reset uses a second short-lived bridge:
@@ -141,6 +154,14 @@ saved entry text.
 - Composite surfaces explicitly resolve inherited colours where native child-window transparency cannot provide a uniform result.
 
 ## Rendering and allocation model
+
+### Reading resize statistics
+
+Open **TOOLS > Diagnostics > Reset performance statistics**, drag an edge and then open **Performance statistics**. A controller’s layout time can include a child’s move time. Adding those numbers together counts some work twice.
+
+A width change can leave every visible playlist row in place. Changing height can add or remove rows. Compare those two actions separately and check the final row after you release the mouse. The [diagnostics guide](Configuration-Guide#controller-diagnostics) explains the counters.
+
+### What the panels reuse
 
 The rendering model reduces recurring native calls, temporary object allocation and Direct2D bitmap churn without changing user-facing layout behaviour:
 

@@ -1,5 +1,15 @@
 # Frequently Asked Questions
 
+**Common questions** · [Installation](#should-i-import-the-included-fcl) · [Upgrades](#does-an-upgrade-require-a-factory-reset) · [Images](#can-the-combined-biography-and-album-notes-samples-hide-their-images) · [Queue](#which-queue-viewer-should-i-use) · [Rollback](#how-do-i-roll-back)
+
+## Why did several panels stop working after installing JScript Panel?
+
+Check **Preferences > Components** for JScript Panel 3.8.5. Installing the component can put back stock sample files. [Restore the enhanced files](Troubleshooting#restore-the-enhanced-files) and restart before changing any panel settings.
+
+## Where is Theme Manager?
+
+Choose **TOOLS > Theme Manager** or the **Theme** tab. A hidden tab can still open through TOOLS. If you see setup instructions, [check the optional panel](Theme-Manager#add-the-page).
+
 ## Is DarkOneJSP3 an official DarkOne release?
 
 No. It is an unofficial community continuation and does not imply endorsement by the original theme, component or sample authors.
@@ -10,7 +20,7 @@ DarkOneJSP3 targets **foobar2000 v2 x64** with Columns UI. The documented setup 
 
 ## Should I import the included FCL?
 
-The FCL is optional. The package includes a maintainer-exported convenience snapshot, but the authoritative setup reference remains the [Layout and Panel Map](Layout-and-Panel-Map). Manual layout construction is recommended because it creates component instances for the local installation and makes every title and script assignment visible. The FCL contains one `DarkOneJSP3` layout using the scripted Queue Viewer and scripted Quick Search.
+For a new installation, [importing the supplied FCL](Installation-and-Upgrading#quick-setup-fcl-import) is the quickest way to start. It includes the scripted Queue Viewer, Quick Search and Theme Manager. If you already have a layout you like, keep it and use the [panel map](Layout-and-Panel-Map) to check the assignments.
 
 ## Does an upgrade require a factory reset?
 
@@ -30,7 +40,7 @@ It may replace matching files in `foo_jscript_panel3\samples` and `helpers.txt`.
 
 ## Why does the Display panel report `resetRenderedImages` is unsupported?
 
-That error indicates mixed or outdated Display files. The current Display system no longer exports `resetRenderedImages()` and refreshes through its current colour and sprite-rendering APIs. Install one complete current package, replace both `Config_Global_Script.js` and the Display modules, then restart foobar2000.
+The display and its shared configuration script are out of sync. Close the player and merge `DarkOneJSP3` and `user-components-x64` from the same full package. Restart and [check the console](Troubleshooting#1-before-troubleshooting).
 
 ## Why does Album Art wheel navigation no longer load every intermediate image?
 
@@ -38,7 +48,9 @@ The enhanced Album Art implementation deliberately waits 80 ms after the final w
 
 ## How is rendering performance optimised?
 
-JS Playlist caches selection and playback state and reuses visible rows, control panels reuse objects while resizing, Dot Matrix values draw directly from cached sprite sheets, InfoStack reuses a cached render model, the project Queue Viewer uses direct JSplitter queue enumeration instead of playlist-wide discovery, and Album Art creates blurred artwork only when a blur-using layout requests it. The standalone Queue Viewer retains bounded yielding scans. These optimisations are automatic.
+The playlist reuses rows and graphics during a drag. Closed settings pages stay idle. The display reuses its digit images, and Album Art builds a blurred background only when needed. These optimisations run automatically.
+
+If the window still stutters, [compare side, bottom and corner drags](Troubleshooting#slow-window-resizing).
 
 ## How do the information-page Colours settings work?
 
@@ -120,7 +132,7 @@ than every playback frame.
 
 ## What are the files in `js_data` beginning with `darkonejsp3.`?
 
-`darkonejsp3.bottom-area-state.txt` stores shared bottom appearance across the separate JScript Panel and JSplitter hosts. `darkonejsp3.bottom-area-command.txt` is the short-lived coordinated colour-commit marker. `darkonejsp3.reset-command.txt` is the factory-reset bridge. The queue bridge additionally uses `darkonejsp3.queue-state.json`, `darkonejsp3.queue-command.json` and `darkonejsp3.queue-command-result.json` for direct enumeration and writable queue commands. These files are generated at runtime, excluded from releases and should not be edited manually.
+Some store preferences, including the shared bottom-area appearance. Others pass queue commands, theme changes and diagnostic snapshots between panels. Leave them in place in your active profile. Exclude them when preparing a public build. See [runtime files](Validation-and-Maintenance#runtime-files-and-package-hygiene).
 
 ## Which Queue Viewer should I use?
 
@@ -158,8 +170,8 @@ Right-click location matters. Playlist rows, empty panel areas, scrollbars, the 
 
 ## What should I include in a bug report?
 
-Include component versions, the exact panel or script, reproduction steps, console output, screenshots when useful, and confirmation that the issue occurs on the current stable release. Run the validator where possible.
+Use the [bug report template](Troubleshooting#10-diagnostics-to-include-in-a-bug-report). Include the first error, what you clicked and the component versions. Remove API keys and personal information from screenshots and logs.
 
 ## How do I roll back?
 
-Close foobar2000 and restore the backed-up `DarkOneJSP3` folder and JScript Panel sample files. Re-import the backed-up Columns UI layout only when the layout itself changed.
+Close foobar2000. Restore your backed-up `DarkOneJSP3` folder, samples and `helpers.txt` together. If the layout changed, [restore your exported FCL](Installation-and-Upgrading#7-rollback).
